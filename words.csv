@@ -109,7 +109,7 @@ b959004d-9d58-419e-ad46-bece4fe42256,夢,ゆめ,dream,n,N4,,False,2026-10-20
 db465d04-efd8-4405-a77e-13fd3b813a47,親切,しんせつ,kind,adj-na,N5,,False,2026-10-20
 2b7cb1c9-94de-45e1-bfe2-23b3c8d0d99c,便利,べんり,convenient,adj-na,N5,,False,2026-10-20
 33c713bd-3fc9-4941-8ce0-aff36ad31180,素敵,すてき,lovely/nice,adj-na,N4,,False,2026-10-20
-900b5df3-5af8-4255-9c49-cbfbd03eb24e,大きい,おおきな,big,adj,N5,,True,2026-10-20
+900b5df3-5af8-4255-9c49-cbfbd03eb24e,大きい,おおきな,big,adj,N5,,False,2026-10-20
 8952a4bf-2d10-4faa-98c6-25fd035e9070,小さい,ちいさな,small,adj,N5,,False,2026-10-20
 f2770af3-54f2-4063-9b39-3e314b025750,いい,いい,good,adj,N5,,False,2026-10-20
 4865b019-61bd-4e0c-9929-a02747db839e,悪い,わるい,bad,adj,N5,,False,2026-10-20
@@ -314,7 +314,7 @@ b88e0433-2a8c-4f1f-9033-d4af3fa48082,付ける,つける,to attach / to add,v,N4
 458d816a-2b57-46d2-95cd-f4d26eb203dd,月曜日,げつようび,Monday,n,N5,,False,2026-10-23
 dc03c447-6ecc-46d7-8d20-82aff6320402,動画,どうが,video,n,N4,,False,2026-10-23
 3b7a16e5-a607-4509-b82f-5e78ea17a5d5,語彙,ごい,vocabulary,n,N3,,False,2026-10-23
-3dee99ea-158f-49e0-8312-70d98baef49e,嫌い,きらい,dislike,adj,N5,,False,2026-10-23
+3dee99ea-158f-49e0-8312-70d98baef49e,嫌い,きらい,"dislike, hate",na-adj,N5,,False,2026-10-23
 a5bd3fe0-ba45-44a5-8aa3-4ce1c977dedc,下手,へた,unskillful,adj,N5,,False,2026-10-23
 d77c504f-1c96-409d-b97d-6d491d735cf3,ダンス,だんす,dance,n,N4,,False,2026-10-23
 17ec7a18-8b13-45b6-a391-ad9861d95c5b,字,じ,character / letter,n,N5,,False,2026-10-23
@@ -434,7 +434,7 @@ a5e83f58-4f97-4d86-b8ce-79abb31e4436,人生,じんせい,life,n,N4,,False,2026-1
 35345f85-a7bb-42e8-b8fe-70a9ca4c0bc4,相談,そうだん,consultation,n,N4,,False,2026-10-26
 aecb8643-87c3-4872-bfdd-911091cc3a63,塗る,ぬる,to paint/apply,v,N4,,False,2026-10-26
 93eb991b-075d-4455-9faf-9e313dda0cb3,変える,かえる,to change,v,N4,,False,2026-10-26
-2c789bd4-60b8-43b3-8573-f1d4591684b4,大逸,たいいつ,great/extraordinary,adj,,,False,2026-10-26
+2c789bd4-60b8-43b3-8573-f1d4591684b4,大逸,たいいつ,great deviation or omission,n,,,False,2026-10-26
 62fc9f2f-5a98-42c6-90da-e58337507a13,俳優,はいゆう,actor,n,N4,,False,2026-10-26
 2a26acdd-51aa-44d9-bcce-bffe67b083cb,成る,なる,to become,v,N5,,False,2026-10-26
 827c11d8-dbed-4d68-8c61-20084d38ff89,インターネット,インターネット,internet,n,N4,,False,2026-10-26
@@ -1009,3 +1009,6 @@ cd439781-8dbc-4ea7-b8c6-e84b933a9abe,体,からだ,body,n,N5,,False,2026-11-26
 97efb35d-291c-4133-8586-170b5f67b438,家賃,やちん,rent,n,N4,,False,2026-11-26
 0e74fa09-30d2-4fad-a177-502e8945d320,親しい,したしい,intimate,adj,N3,,False,2026-11-27
 d258fd99-9b00-4307-8eea-d7a9797ea3e3,雑談,ざつだん,chat,n,N3,,False,2026-11-27
+ac2d397d-8ab2-4f99-a337-6ac9308e00db,逸脱,いつだつ,deviation,n,N1,,False,2026-11-29
+0bc0b49e-7ed1-4e42-b2c2-b0e750493a65,脱落,だつらく,omission or dropping out,n,N2,,False,2026-11-29
+6e2f188b-1c7f-4a55-bcb1-640a555cf85a,逸する,いっする,to miss or deviate,v,N1,,False,2026-11-29
