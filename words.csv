@@ -891,7 +891,6 @@ b24bfd42-3fa3-4cdf-8358-a29b59853626,説明書,せつめいしょ,instruction ma
 cc34e2d1-8c40-478b-b734-39c9c6a6e61e,順序,じゅんじょ,"order, sequence",n,,False,2026-11-11
 83fffdff-a46d-4774-b4d7-f480f863aeea,日常生活,にちじょうせいかつ,daily life,n,,False,2026-11-11
 0a60c331-6b73-4212-a754-95d45dfd3473,行動,こうどう,"action, conduct, behavior",n,,False,2026-11-11
-63861e14-e3c4-4021-ba9f-ca908673204c,体,からだ,body,n,,False,2026-11-11
 c8c53be4-41d3-417a-874c-5dd5591cd97f,お腹,おなか,"stomach, belly",n,,False,2026-11-11
 ef8ee93d-a41f-4ef1-a22f-72ed9bc7e266,頭,あたま,head,n,,False,2026-11-11
 cdb9fa59-0eaa-40f3-a3cd-15bb20a775cc,目,め,eye,n,,False,2026-11-11
@@ -990,3 +989,23 @@ bdaa9940-8d12-4af5-90ff-9e40a4a693b2,近所,きんじょ,neighborhood,n,,False,2
 c40413a5-7e16-48d9-9797-19c0a7e08604,外す,はずす,"to remove, to unfasten",v,,False,2026-11-24
 a6b6da17-ec93-44c5-8680-cb6d658f3739,外れる,はずれる,"to be disconnected, to miss",v,,False,2026-11-24
 40dbc261-5ed4-4032-a5e8-10f8b6c957cf,一人旅,ひとりたび,traveling alone,n,,False,2026-11-24
+95928905-8784-4aea-a8d7-8a1629923a23,挨拶,あいさつ,greeting,n,,False,2026-11-26
+e049b132-c31f-4505-a0f2-6a44c9d598fe,気温,きおん,air temperature,n,,False,2026-11-26
+d438e1af-b22d-4461-9b57-b4dd066cf4d0,変化,へんか,change,n,,False,2026-11-26
+a601e604-fadd-4b0e-8c25-dda590238128,お互い,おたがい,each other,n,,False,2026-11-26
+5dde172a-a3e5-40f3-9773-77a50b7894a7,眠い,ねむい,sleepy,adj,,False,2026-11-26
+47a1984d-e6a7-429c-9e3c-7f61b1f3b1b4,強い,つよい,strong,adj,,False,2026-11-26
+de3e80a6-eeaf-4b2a-8d98-09b64925871c,弱い,よわい,weak,adj,,False,2026-11-26
+1d27456d-9c7b-4500-bf52-6446e863adfa,調子,ちょうし,condition,n,,False,2026-11-26
+93af319c-503e-492f-95ef-1f38e3b5281d,一度,いちど,once,n,,False,2026-11-26
+b11f7335-2e3d-49d8-9668-c7544990915d,だんだん,だんだん,gradually,adv,,False,2026-11-26
+99a0c676-122c-43f7-872f-c3c21dd9aafb,もうすぐ,もうすぐ,soon,adv,,False,2026-11-26
+db239933-d27e-41e9-b0f3-6240be069b94,登る,のぼる,to climb,v,,False,2026-11-26
+6e66e3f3-2df5-41c2-9fe7-8208809cdd0c,泊まる,とまる,to stay overnight,v,,False,2026-11-26
+f5fe8f20-d6e1-45cd-b309-01c6e09b7c5b,掃除,そうじ,cleaning,n,,False,2026-11-26
+8a03d293-f73b-4983-af00-752f138188a7,洗濯,せんたく,laundry,n,,False,2026-11-26
+33d0a34f-2515-4705-9c33-75370ba54020,乾杯,かんぱい,cheers,n,,False,2026-11-26
+cd439781-8dbc-4ea7-b8c6-e84b933a9abe,体,からだ,body,n,,False,2026-11-26
+97efb35d-291c-4133-8586-170b5f67b438,家賃,やちん,rent,n,,False,2026-11-26
+0e74fa09-30d2-4fad-a177-502e8945d320,親しい,したしい,intimate,adj,,False,2026-11-27
+d258fd99-9b00-4307-8eea-d7a9797ea3e3,雑談,ざつだん,chat,n,,False,2026-11-27
