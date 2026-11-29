@@ -4,19 +4,11 @@
   const state = { all: [], queue: [], index: 0, revealed: false, revealedAt: 0, scope: "all", order: "random", category: "" };
   const $ = (id) => document.getElementById(id);
 
-  function shuffle(items) {
-    for (let index = items.length - 1; index > 0; index -= 1) {
-      const swap = Math.floor(Math.random() * (index + 1));
-      [items[index], items[swap]] = [items[swap], items[index]];
-    }
-    return items;
-  }
-
   function rebuild() {
     let source = state.all;
     if (state.scope === "today") source = source.filter((item) => item.added_on === SA.todayISO());
     if (state.category) source = source.filter((item) => item.category === state.category);
-    state.queue = state.order === "random" ? shuffle(source.slice()) : source.slice();
+    state.queue = state.order === "random" ? SA.shuffle(source.slice()) : source.slice();
     state.index = 0;
     state.revealed = false;
     render();
@@ -61,6 +53,7 @@
     setText("flash-notes", item.notes);
     $("flash-hint-text").textContent = state.revealed ? SA.t("review.answer_shown") : SA.t("review.click_or_press");
     $("flash-card").classList.toggle("revealed", state.revealed);
+    $("review-view").classList.toggle("revealed", state.revealed);
     $("review-counter").textContent = SA.t("review.position", { current: state.index + 1, total: state.queue.length });
     $("review-progress").style.width = ((state.index + 1) / state.queue.length * 100) + "%";
   }
@@ -98,14 +91,7 @@
     const buttons = $("review-grade").querySelectorAll("button");
     for (const button of buttons) button.disabled = true;
     try {
-      await SA.api("/api/study/" + encodeURIComponent(item.id) + "/grade", {
-        method: "POST",
-        body: {
-          rating,
-          correct: rating !== "again",
-          duration: Math.max(0, (performance.now() - state.revealedAt) / 1000),
-        },
-      });
+      await SA.gradeFlashcard(item.id, rating, state.revealedAt);
       state.queue.splice(state.index, 1);
       if (state.index >= state.queue.length) state.index = 0;
       state.revealed = false;

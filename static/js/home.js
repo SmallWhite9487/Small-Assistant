@@ -10,17 +10,24 @@
     aiSuggestions: [],
     aiSelected: new Set(),
     aiPending: false,
+    page: 0,
   };
+  const PAGE_SIZE = 50;
   const AI_FIELDS = [
     ["word", "check.kanji_kana"],
     ["reading", "home.reading"],
     ["meaning", "home.meaning"],
     ["part_of_speech", "word.part_of_speech"],
+    ["jlpt_level", "word.jlpt_level"],
   ];
   let editing = null;
   let checkOn = true;
 
   const $ = (id) => document.getElementById(id);
+  const relatedWords = SA.createRelatedWords(
+    $("word-related-results"), $("word-related-add"),
+    (added) => { state.words.push(...added); state.posFilter.setOptions(state.words); render(); },
+  );
 
   async function load() {
     try {
@@ -41,6 +48,7 @@
     $("stat-flagged").textContent = flaggedCount;
     $("home-flag-count").textContent = flaggedCount;
     $("check-flagged").disabled = flaggedCount === 0 || state.aiPending;
+    $("recheck-all").disabled = state.words.length === 0 || state.aiPending;
   }
 
   function duplicateKey(word, reading) {
@@ -65,7 +73,7 @@
           (duplicates.get(duplicateKey(word.word, word.reading)) || 0) < 2) return false;
       if (state.posFilter && !state.posFilter.matches(word)) return false;
       if (!query) return true;
-      return [word.word, word.reading, word.meaning, word.part_of_speech, word.notes]
+      return [word.word, word.reading, word.meaning, word.part_of_speech, word.jlpt_level, word.added_on]
         .join(" ")
         .toLowerCase()
         .includes(query);
@@ -182,9 +190,9 @@
     updateAiApplyButton();
   }
 
-  async function checkFlaggedWords() {
+  async function checkWords(all) {
     if (state.aiPending) return;
-    const queue = state.words.filter((word) => word.check_ai === "True");
+    const queue = all ? state.words.slice() : state.words.filter((word) => word.check_ai === "True");
     if (queue.length === 0) {
       SA.toast(SA.t("check.nothing_queued"));
       return;
@@ -203,33 +211,36 @@
     refreshStats();
 
     try {
-      const batchSize = 50;
-      for (let start = 0; start < queue.length; start += batchSize) {
-        const batch = queue.slice(start, start + batchSize);
-        $("word-ai-status").textContent = SA.t("check.checking_batch", {
-          current: Math.floor(start / batchSize) + 1,
-          total: Math.ceil(queue.length / batchSize),
-          count: batch.length,
-        });
-        const data = await SA.api("/api/ai/check", {
-          method: "POST",
-          body: {
-            provider: "online",
-            language: SA.language(),
-            word_ids: batch.map((word) => word.id),
-          },
-        });
-        const checkedIds = new Set(data.suggestions.map((suggestion) => suggestion.id));
-        for (const word of state.words) {
-          if (checkedIds.has(word.id)) word.check_ai = "False";
-        }
-        state.aiSuggestions.push(...data.suggestions);
-        for (const suggestion of data.suggestions) {
-          if (aiChanged(suggestion)) state.aiSelected.add(suggestion.id);
-        }
-        refreshStats();
-        renderAiResults();
-      }
+      await relatedWords.reset();
+      await SA.checkBatches(queue, {
+        path: "/api/ai/check",
+        size: 10,
+        provider: "online",
+        idField: "word_ids",
+        before(batch, index, total) {
+          $("word-ai-status").textContent = SA.t("check.checking_batch", {
+            current: index + 1,
+            total,
+            count: batch.length,
+          });
+        },
+        after(data) {
+          const updated = new Map(data.words.map((word) => [word.id, word]));
+          for (const word of state.words) {
+            if (updated.has(word.id)) Object.assign(word, updated.get(word.id));
+          }
+          state.aiSuggestions.push(...data.suggestions);
+          for (const suggestion of data.suggestions) {
+            if (aiChanged(suggestion)) state.aiSelected.add(suggestion.id);
+          }
+          relatedWords.collect(data.suggestions.map((suggestion) => {
+            const original = state.words.find((word) => word.id === suggestion.id);
+            return { words: suggestion.related_words, source: original ? original.word : suggestion.word };
+          }));
+          refreshStats();
+          renderAiResults();
+        },
+      });
       $("word-ai-status").textContent = SA.t("check.checked_done", {
         count: state.aiSuggestions.length,
       });
@@ -240,6 +251,7 @@
       state.aiPending = false;
       $("check-flagged-label").textContent = SA.t("home.check_flagged");
       refreshStats();
+      render();
       renderAiResults();
     }
   }
@@ -258,6 +270,7 @@
         reading: suggestion.reading,
         meaning: suggestion.meaning,
         part_of_speech: suggestion.part_of_speech,
+        jlpt_level: suggestion.jlpt_level,
       }));
       const data = await SA.api("/api/words/apply", {
         method: "POST",
@@ -267,8 +280,9 @@
         const word = state.words.find((item) => item.id === updated.id);
         if (word) Object.assign(word, updated);
       }
-      $("word-ai-dialog").close();
+      state.aiSelected.clear();
       render();
+      renderAiResults();
       SA.toast(SA.t("check.applied_count", { count: data.words.length }));
     } catch (error) {
       SA.toast(error.message, "error");
@@ -291,8 +305,10 @@
       SA.t("home.duplicate_filter_aria", { count: duplicateRecords }),
     );
     const words = visibleWords(duplicates);
+    const pages = Math.ceil(words.length / PAGE_SIZE);
+    state.page = Math.min(state.page, Math.max(0, pages - 1));
 
-    for (const word of words) {
+    for (const word of words.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE)) {
       const tr = document.createElement("tr");
       tr.dataset.id = word.id;
 
@@ -335,6 +351,12 @@
       partOfSpeechCell.dataset.label = SA.t("word.part_of_speech");
       partOfSpeechCell.textContent = word.part_of_speech || "—";
       tr.append(partOfSpeechCell);
+
+      const levelCell = document.createElement("td");
+      levelCell.className = "w-level";
+      levelCell.dataset.label = SA.t("word.jlpt_level");
+      levelCell.textContent = word.jlpt_level || "—";
+      tr.append(levelCell);
 
       const dateCell = document.createElement("td");
       dateCell.className = "w-date";
@@ -385,6 +407,11 @@
     $("table-count").textContent = words.length === state.words.length
       ? SA.t("home.word_count", { count: state.words.length })
       : SA.t("home.showing_count", { shown: words.length, total: state.words.length });
+    $("word-pagination").hidden = pages <= 1;
+    $("word-page-prev").disabled = state.page === 0;
+    $("word-page-next").disabled = state.page >= pages - 1;
+    $("word-page-position").textContent = SA.t("review.position", { current: state.page + 1, total: pages });
+    if (state.showTranslations) translateVisibleMeanings();
 
     const empty = $("word-empty");
     const scroll = $("table-scroll");
@@ -462,7 +489,7 @@
     $("w-reading").value = editing ? editing.reading : "";
     $("w-meaning").value = editing ? editing.meaning : "";
     $("w-part-of-speech").value = editing ? editing.part_of_speech : "";
-    $("w-notes").value = editing ? editing.notes : "";
+    $("w-jlpt-level").value = editing ? editing.jlpt_level : "";
     setCheckSwitch(editing ? editing.check_ai === "True" : true);
     $("word-save").textContent = editing ? SA.t("home.save_changes") : SA.t("home.save_word");
     $("word-dialog").showModal();
@@ -480,7 +507,7 @@
       reading: $("w-reading").value.trim(),
       meaning: $("w-meaning").value.trim(),
       part_of_speech: $("w-part-of-speech").value.trim().toLowerCase(),
-      notes: $("w-notes").value.trim(),
+      jlpt_level: $("w-jlpt-level").value,
       check_ai: checkOn,
     };
     if (!payload.word) {
@@ -511,8 +538,11 @@
 
   $("search").addEventListener("input", (event) => {
     state.query = event.target.value;
+    state.page = 0;
     render();
   });
+  $("word-page-prev").addEventListener("click", () => { state.page -= 1; render(); });
+  $("word-page-next").addEventListener("click", () => { state.page += 1; render(); });
 
   $("translate-meanings").addEventListener("click", () => {
     if ((SA.language() === "en" || SA.language() === "dev")) {
@@ -522,7 +552,6 @@
     state.showTranslations = !state.showTranslations;
     $("translate-meanings").classList.toggle("active", state.showTranslations);
     render();
-    if (state.showTranslations) translateVisibleMeanings();
   });
 
   async function translateVisibleMeanings() {
@@ -548,19 +577,21 @@
     await Promise.all([worker(), worker(), worker()]);
   }
 
-  state.posFilter = SATagFilter($("home-pos-filter"), render);
+  state.posFilter = SATagFilter($("home-pos-filter"), () => { state.page = 0; render(); });
 
   $("filter-group").addEventListener("click", (event) => {
     const button = event.target.closest("[data-filter]");
     if (!button) return;
     state.filter = button.dataset.filter;
+    state.page = 0;
     for (const item of $("filter-group").querySelectorAll(".seg-btn")) {
       item.classList.toggle("active", item === button);
     }
     render();
   });
 
-  $("check-flagged").addEventListener("click", checkFlaggedWords);
+  $("check-flagged").addEventListener("click", () => checkWords(false));
+  $("recheck-all").addEventListener("click", () => checkWords(true));
   $("word-ai-apply").addEventListener("click", applyAiSuggestions);
   $("word-ai-close").addEventListener("click", () => $("word-ai-dialog").close());
   $("word-ai-close-x").addEventListener("click", () => $("word-ai-dialog").close());

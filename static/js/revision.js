@@ -49,14 +49,6 @@
     } catch (error) { /* ignore */ }
   }
 
-  function shuffle(items) {
-    for (let index = items.length - 1; index > 0; index -= 1) {
-      const swap = Math.floor(Math.random() * (index + 1));
-      [items[index], items[swap]] = [items[swap], items[index]];
-    }
-    return items;
-  }
-
   /* ---- weights ---------------------------------------------------------- */
 
   function clamp(value) {
@@ -183,7 +175,7 @@
     const options = [correctValue];
     const seen = new Set(options);
     const partOfSpeech = (word.part_of_speech || "").trim().toLowerCase();
-    const others = shuffle(eligibleWords()
+    const others = SA.shuffle(eligibleWords()
       .filter((item) => item.id !== word.id
         && partOfSpeech
         && (item.part_of_speech || "").trim().toLowerCase() === partOfSpeech)
@@ -195,7 +187,7 @@
       }
       if (options.length === 4) break;
     }
-    shuffle(options);
+    SA.shuffle(options);
 
     const wrap = $("quiz-options");
     wrap.hidden = false;
@@ -458,7 +450,7 @@
   });
   $("quiz-check").addEventListener("click", submitTyped);
   $("quiz-entry").addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
+    if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) {
       event.preventDefault();
       submitTyped();
     }
@@ -466,6 +458,7 @@
   $("reset-weights").addEventListener("click", resetWeights);
 
   document.addEventListener("keydown", (event) => {
+    if (event.isComposing || event.keyCode === 229) return;
     if (document.querySelector("dialog[open]") || event.metaKey || event.ctrlKey || event.altKey) return;
     const key = event.key;
     const entry = $("quiz-entry");

@@ -230,3 +230,4 @@ push.command
 user_data/
 user_weights/
 weights.csv
+tests/*

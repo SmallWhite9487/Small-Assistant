@@ -5,7 +5,7 @@
   <div>
     <p class="eyebrow"><span data-i18n="notes.eyebrow">Create</span></p>
     <h1 class="page-title"><span data-i18n="notes.title">Notes</span></h1>
-    <p class="page-sub"><span data-i18n="notes.subtitle">Format as you write, with the toolbar or Markdown shortcuts. Notes are saved as Markdown.</span></p>
+    <p class="page-sub"><span data-i18n="notes.subtitle">Create a text note or a separate drawing board.</span></p>
   </div>
   <div class="head-actions">
     <button class="btn primary" id="new-note" type="button">
@@ -33,6 +33,7 @@
       <button class="tool-btn" type="button" data-tool="italic" title="Italic (Cmd+I)" data-i18n-title="notes.italic"><em>I</em></button>
       <button class="tool-btn" type="button" data-tool="strike" title="Strikethrough" data-i18n-title="notes.strike"><span style="text-decoration:line-through">S</span></button>
       <button class="tool-btn" type="button" data-tool="code" title="Inline code" data-i18n-title="notes.code">&lt;/&gt;</button>
+      <button class="tool-btn" type="button" id="note-ruby-open" title="Add reading" aria-label="Add reading" data-i18n-title="notes.ruby_button" data-i18n-aria-label="notes.ruby_button">あ</button>
       <span class="tool-sep"></span>
       <button class="tool-btn" type="button" data-tool="h1" title="Heading 1" data-i18n-title="notes.heading1">H1</button>
       <button class="tool-btn" type="button" data-tool="h2" title="Heading 2" data-i18n-title="notes.heading2">H2</button>
@@ -47,21 +48,46 @@
         <svg class="icon"><use href="#i-link"/></svg>
       </button>
       <button class="tool-btn" type="button" data-tool="rule" title="Divider" data-i18n-title="notes.divider">―</button>
-      <span class="note-status" id="note-status"></span>
       <div class="segmented" id="note-mode">
         <button class="seg-btn active" type="button" data-mode="rich" data-i18n="notes.rich">Rich</button>
         <button class="seg-btn" type="button" data-mode="source" data-i18n="notes.markdown">Markdown</button>
       </div>
     </div>
 
-    <div class="note-body">
+    <div class="note-body" id="note-text-body">
       <textarea class="note-textarea" id="note-text" spellcheck="false" hidden></textarea>
       <div class="note-preview md note-rich" id="note-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note content" data-i18n-aria-label="notes.content_aria" data-placeholder="Start writing..." data-i18n-data-placeholder="notes.start_writing"></div>
+    </div>
+
+    <div class="note-drawing-board" id="note-drawing-board" hidden>
+      <div class="drawing-tools">
+        <button class="btn sm active" id="note-drawing-pen" type="button" aria-pressed="true"><span data-i18n="drawing.pen">Pen</span> (1)</button>
+        <button class="btn sm" id="note-drawing-eraser" type="button" aria-pressed="false"><span data-i18n="drawing.eraser">Eraser</span> (2)</button>
+        <label><span data-i18n="drawing.color">Color</span> <input id="note-drawing-color" type="color" value="#202020"></label>
+        <label><span data-i18n="drawing.width">Width</span> <input id="note-drawing-width" type="number" min="1" max="30" step="1" value="4"> px</label>
+        <button class="btn sm" id="note-drawing-undo" type="button"><span data-i18n="drawing.undo">Undo</span> (Ctrl/⌘+Z)</button>
+        <button class="btn sm" id="note-drawing-redo" type="button"><span data-i18n="drawing.redo">Redo</span> (Ctrl/⌘+R)</button>
+        <button class="btn sm" id="note-drawing-clear" type="button" data-i18n="drawing.clear">Clear</button>
+        <button class="btn sm" id="note-drawing-trackpad" type="button" aria-pressed="false" data-i18n="drawing.trackpad">Trackpad mode</button>
+      </div>
+      <div class="drawing-tools">
+        <label><span data-i18n="drawing.canvas_width">Canvas width</span> <input id="note-drawing-canvas-width" type="number" min="64" max="4096" step="1" value="800"></label>
+        <label><span data-i18n="drawing.canvas_height">Canvas height</span> <input id="note-drawing-canvas-height" type="number" min="64" max="4096" step="1" value="480"></label>
+      </div>
+      <p class="hint" data-i18n="drawing.controls_help">Change canvas size, then move focus away to apply. Scroll to move around the canvas. Shortcuts work when the canvas or its tools are focused.</p>
+      <p class="hint" data-i18n="drawing.trackpad_help">In trackpad mode, point at the canvas and hold Q while moving to draw.</p>
+      <div id="note-drawing-viewport" class="drawing-viewport">
+        <canvas id="note-drawing-canvas" class="drawing-canvas" width="800" height="480" tabindex="0" aria-label="Drawing board" data-i18n-aria-label="drawing.title"></canvas>
+      </div>
     </div>
 
     <div class="note-foot">
       <span class="hint"><kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>S</kbd> <span data-i18n="notes.to_save">to save</span></span>
       <span class="spacer"></span>
+      <span class="note-status" id="note-status"></span>
+      <button class="btn sm" id="note-ai-open" type="button">
+        <svg class="icon"><use href="#i-sparkle"/></svg> <span data-i18n="note_ai.open">Write with AI</span>
+      </button>
       <button class="btn ghost sm" id="note-delete" type="button">
         <svg class="icon"><use href="#i-trash"/></svg> <span data-i18n="notes.delete">Delete</span>
       </button>
@@ -71,8 +97,82 @@
     </div>
   </section>
 </div>
+
+<dialog class="dialog" id="note-type-dialog">
+  <div class="dialog-card">
+    <h2 data-i18n="notes.choose_type">Choose note type</h2>
+    <p data-i18n="notes.choose_type_help">Create a text note or a separate drawing board.</p>
+    <div class="dialog-actions">
+      <button class="btn ghost" id="note-type-cancel" type="button" data-i18n="common.cancel">Cancel</button>
+      <button class="btn ghost" id="note-type-text" type="button" data-i18n="notes.text_type">Text note</button>
+      <button class="btn primary" id="note-type-drawing" type="button" data-i18n="notes.drawing_type">Drawing board</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="dialog" id="note-ruby-dialog" aria-labelledby="note-ruby-title">
+  <form class="dialog-card" id="note-ruby-form">
+    <h2 id="note-ruby-title" data-i18n="notes.ruby_button">Add reading</h2>
+    <p id="note-ruby-base"></p>
+    <label class="field" for="note-ruby-reading">
+      <span class="label" data-i18n="notes.ruby_reading">Reading</span>
+      <input class="input" id="note-ruby-reading" type="text" maxlength="100" autocomplete="off" required>
+    </label>
+    <div class="dialog-actions">
+      <button class="btn ghost" id="note-ruby-cancel" type="button" data-i18n="common.cancel">Cancel</button>
+      <button class="btn primary" type="submit" data-i18n="notes.ruby_confirm">Add reading</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="note-ai-dialog" aria-labelledby="note-ai-title">
+  <div class="dialog-card wide">
+    <h2 id="note-ai-title" data-i18n="note_ai.title">Write with AI</h2>
+    <p data-i18n="note_ai.privacy">Your note title, file name, content and instructions will be sent to the online AI service.</p>
+    <label class="field" for="note-ai-instruction" style="margin-top:16px">
+      <span class="label" data-i18n="note_ai.instruction">What would you like AI to write?</span>
+      <textarea class="textarea" id="note-ai-instruction" maxlength="4000" data-i18n-placeholder="note_ai.placeholder" placeholder="Describe what you need"></textarea>
+    </label>
+    <p data-i18n="note_ai.help">AI adds new content unless you ask it to change existing text. Changes are not saved automatically.</p>
+    <div class="dialog-actions">
+      <button class="btn ghost" id="note-ai-cancel" type="button" data-i18n="common.cancel">Cancel</button>
+      <button class="btn primary" id="note-ai-generate" type="button" data-i18n="note_ai.generate">Write</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="dialog" id="drawing-dialog">
+  <div class="dialog-card wide">
+    <h2 data-i18n="drawing.title">Drawing board</h2>
+    <div class="drawing-tools">
+      <button class="btn sm active" id="drawing-pen" type="button" aria-pressed="true"><span data-i18n="drawing.pen">Pen</span> (1)</button>
+      <button class="btn sm" id="drawing-eraser" type="button" aria-pressed="false"><span data-i18n="drawing.eraser">Eraser</span> (2)</button>
+      <label><span data-i18n="drawing.color">Color</span> <input id="drawing-color" type="color" value="#202020"></label>
+      <label><span data-i18n="drawing.width">Width</span> <input id="drawing-width" type="number" min="1" max="30" step="1" value="4"> px</label>
+      <button class="btn sm" id="drawing-undo" type="button"><span data-i18n="drawing.undo">Undo</span> (Ctrl/⌘+Z)</button>
+      <button class="btn sm" id="drawing-redo" type="button"><span data-i18n="drawing.redo">Redo</span> (Ctrl/⌘+R)</button>
+      <button class="btn sm" id="drawing-clear" type="button" data-i18n="drawing.clear">Clear</button>
+      <button class="btn sm" id="drawing-trackpad" type="button" aria-pressed="false" data-i18n="drawing.trackpad">Trackpad mode</button>
+    </div>
+    <div class="drawing-tools">
+      <label><span data-i18n="drawing.canvas_width">Canvas width</span> <input id="drawing-canvas-width" type="number" min="64" max="4096" step="1" value="800"></label>
+      <label><span data-i18n="drawing.canvas_height">Canvas height</span> <input id="drawing-canvas-height" type="number" min="64" max="4096" step="1" value="480"></label>
+    </div>
+    <p class="hint" data-i18n="drawing.controls_help">Change canvas size, then move focus away to apply. Scroll to move around the canvas. Shortcuts work when the canvas or its tools are focused.</p>
+    <p class="hint" data-i18n="drawing.trackpad_help">In trackpad mode, point at the canvas and hold Q while moving to draw.</p>
+    <div id="drawing-viewport" class="drawing-viewport">
+      <canvas id="drawing-canvas" class="drawing-canvas" width="800" height="480" tabindex="0" aria-label="Drawing board" data-i18n-aria-label="drawing.title"></canvas>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn ghost" id="drawing-cancel" type="button" data-i18n="common.cancel">Cancel</button>
+      <button class="btn primary" id="drawing-save" type="button" data-i18n="drawing.insert">Insert drawing</button>
+    </div>
+  </div>
+</dialog>
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ url_for('static', filename='js/note_drawing.js') }}"></script>
+<script src="{{ url_for('static', filename='js/notes_markdown.js') }}"></script>
 <script src="{{ url_for('static', filename='js/notes.js') }}"></script>
 {% endblock %}

@@ -100,9 +100,6 @@
         <a class="nav-link {{ 'active' if page == 'conjugation' }}" href="/conjugation">
           <svg class="icon"><use href="#i-swap"/></svg><span data-i18n="nav.conjugation">Conjugation</span>
         </a>
-        <a class="nav-link {{ 'active' if page == 'word_check' }}" href="/word-check">
-          <svg class="icon"><use href="#i-check"/></svg><span data-i18n="nav.check_words">Check words</span>
-        </a>
       </nav>
 
       <div class="sidebar-foot">
@@ -121,7 +118,6 @@
             <option value="en">English</option>
             <option value="zh-TW">繁體中文</option>
             <option value="zh-CN">简体中文</option>
-            <option value="zh-2jian">二简字（1977草案）</option>
             <option value="ko">한국어</option>
             <option value="ja">日本語</option>
             <option value="dev">Dev (lang keys)</option>
@@ -181,6 +177,7 @@
   </dialog>
 
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/study_helpers.js') }}"></script>
   <script src="{{ url_for('static', filename='js/tag_filter.js') }}"></script>
   {% block scripts %}{% endblock %}
 </body>

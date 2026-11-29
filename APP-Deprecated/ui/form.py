@@ -82,6 +82,7 @@ class WordFormMixin:
                 "reading": variables["reading"].get().strip(),
                 "meaning": meaning,
                 "part_of_speech": variables["part_of_speech"].get().strip().lower(),
+                "jlpt_level": values.get("jlpt_level", ""),
                 "notes": notes.get("1.0", "end-1c").strip(),
                 "check_ai": str(check_ai_var.get()),
                 "added_on": values.get("added_on", date.today().isoformat()),

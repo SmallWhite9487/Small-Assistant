@@ -46,9 +46,9 @@
     </button>
   </div>
   <span class="spacer"></span>
-  <a class="btn ghost sm" href="/word-check?all=1" id="recheck-all">
+  <button class="btn ghost sm" type="button" id="recheck-all">
     <svg class="icon"><use href="#i-refresh"/></svg> <span data-i18n="home.recheck_all">Recheck all words</span>
-  </a>
+  </button>
   <button class="btn ghost sm" id="check-flagged" type="button">
     <svg class="icon"><use href="#i-check"/></svg> <span id="check-flagged-label" data-i18n="home.check_flagged">Check flagged</span>
     <span class="badge warn" id="home-flag-count">0</span>
@@ -60,14 +60,15 @@
 
 <div class="table-card">
   <div class="table-scroll" id="table-scroll">
-    <table class="data-table">
+    <table class="data-table word-table">
       <thead>
         <tr>
           <th data-i18n="home.japanese">Japanese</th>
           <th data-i18n="home.reading">Reading</th>
           <th class="meaning-head"><span data-i18n="home.meaning">Meaning</span> <button class="meaning-translate" id="translate-meanings" type="button" title="Translate visible meanings" data-i18n-title="home.translate_meanings">A/文</button><small class="mt-note" data-i18n="home.machine_translation_note">Machine translation, quality not guaranteed</small></th>
           <th data-i18n="word.part_of_speech">Part of speech</th>
-          <th data-i18n="home.added">Added</th>
+          <th data-i18n="word.jlpt_level">JLPT level</th>
+          <th data-i18n="home.added_date">Added</th>
           <th class="center" data-i18n="home.ai_check">AI check</th>
           <th></th>
         </tr>
@@ -83,6 +84,11 @@
   </div>
   <div class="table-foot">
     <span id="table-count" data-i18n="home.loading">Loading...</span>
+    <div id="word-pagination" hidden>
+      <button class="btn sm" id="word-page-prev" type="button" data-i18n="review.previous">Previous</button>
+      <span id="word-page-position"></span>
+      <button class="btn sm" id="word-page-next" type="button" data-i18n="review.next">Next</button>
+    </div>
     <span><kbd>/</kbd> <span data-i18n="home.to_search">to search</span></span>
   </div>
 </div>
@@ -112,14 +118,17 @@
         <input class="input" id="w-part-of-speech" maxlength="40" autocomplete="off">
       </div>
       <div class="field span-2">
-        <label class="label" for="w-notes"><span data-i18n="home.notes">Notes</span> <span class="hint" data-i18n="home.optional">(optional)</span></label>
-        <textarea class="textarea" id="w-notes" maxlength="4000" rows="3"></textarea>
+        <label class="label" for="w-jlpt-level" data-i18n="word.jlpt_level">JLPT level</label>
+        <select class="input" id="w-jlpt-level">
+          <option value="" data-i18n="word.jlpt_unknown">Unknown</option>
+          <option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option>
+        </select>
       </div>
       <div class="switch-row span-2">
         <button class="switch on" id="w-check" type="button" role="switch" aria-checked="true" aria-label="Check this word with AI" data-i18n-aria-label="home.check_ai_aria"></button>
         <div class="switch-text">
           <strong data-i18n="home.check_ai">Check this word with AI</strong>
-          <span data-i18n="home.check_ai_help">Adds it to the queue on the “Check words” page.</span>
+          <span data-i18n="home.check_ai_help">Adds it to the AI check queue.</span>
         </div>
       </div>
     </div>
@@ -138,9 +147,10 @@
     <h2 data-i18n="check.results_title">AI check results</h2>
     <p id="word-ai-status" class="card-sub" data-i18n="check.results_help">Review the suggestions and select the changes to apply.</p>
     <div class="check-results" id="word-ai-results" style="margin-top:16px;max-height:60vh;overflow:auto"></div>
+    <div id="word-related-results" class="related-results" hidden></div>
     <div class="dialog-actions">
-      <a class="btn ghost" href="/word-check" data-i18n="home.full_word_check">Open full check page</a>
       <button class="btn ghost" id="word-ai-close" type="button" data-i18n="common.close">Close</button>
+      <button class="btn ghost" id="word-related-add" type="button" hidden data-i18n="related.add_selected">Add selected words</button>
       <button class="btn primary" id="word-ai-apply" type="button" disabled data-i18n="check.apply_selected">Apply selected</button>
     </div>
   </div>
@@ -148,5 +158,6 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ url_for('static', filename='js/related_words.js') }}"></script>
 <script src="{{ url_for('static', filename='js/home.js') }}"></script>
 {% endblock %}

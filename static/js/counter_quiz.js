@@ -40,14 +40,6 @@
     if (savedMode === "choices" || savedMode === "typing") state.mode = savedMode;
   } catch (error) { /* storage may be blocked */ }
 
-  function shuffle(items) {
-    for (let index = items.length - 1; index > 0; index -= 1) {
-      const swap = Math.floor(Math.random() * (index + 1));
-      [items[index], items[swap]] = [items[swap], items[index]];
-    }
-    return items;
-  }
-
   function makeQuestionPool() {
     const questions = [];
     for (const counter of COUNTERS) {
@@ -131,12 +123,12 @@
 
     if (state.mode === "choices") {
       const values = [question.answer];
-      const candidates = shuffle(question.distractors.slice());
+      const candidates = SA.shuffle(question.distractors.slice());
       for (const candidate of candidates) {
         if (!values.includes(candidate)) values.push(candidate);
         if (values.length === 4) break;
       }
-      state.options = shuffle(values);
+      state.options = SA.shuffle(values);
       state.options.forEach((value, index) => {
         const button = document.createElement("button");
         button.type = "button";
@@ -223,9 +215,10 @@
   });
   $("counter-check").addEventListener("click", () => submitAnswer($("counter-entry").value));
   $("counter-entry").addEventListener("keydown", (event) => {
-    if (event.key === "Enter") submitAnswer($("counter-entry").value);
+    if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) submitAnswer($("counter-entry").value);
   });
   document.addEventListener("keydown", (event) => {
+    if (event.isComposing || event.keyCode === 229) return;
     if (!state.started || state.mode !== "choices" || state.answered) return;
     if (document.querySelector("dialog[open]") || event.metaKey || event.ctrlKey || event.altKey) return;
     if (!/^[1-4]$/.test(event.key)) return;

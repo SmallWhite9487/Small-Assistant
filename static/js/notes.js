@@ -1,347 +1,17 @@
 (function () {
   "use strict";
 
-  const state = { items: [], current: null, dirty: false, mode: "rich" };
+  const state = { items: [], current: null, dirty: false, mode: "rich", kind: "text", revision: 0, saving: false };
 
   const $ = (id) => document.getElementById(id);
   const text = $("note-text");
   const editor = $("note-editor");
   const title = $("note-title");
+  let aiRequest = 0;
+  let rubySelection = null;
 
-  /* ========================================================================
-     Markdown -> DOM (built with createElement/textContent only, never HTML)
-     ===================================================================== */
-
-  const INLINE_SOURCE = [
-    "(`+)([^`\\n]+?)\\1",
-    "\\\\([\\\\`*~\\[\\]#>+\\-.!_])",
-    "\\*\\*\\*(?=\\S)([^\\n]+?)(?<=\\S)\\*\\*\\*",
-    "\\*\\*(?=\\S)([^\\n]+?)(?<=\\S)\\*\\*",
-    "~~(?=\\S)([^\\n]+?)(?<=\\S)~~",
-    "\\[([^\\]\\n]*)\\]\\(([^)\\s\\n]*)\\)",
-    "\\*(?=[^\\s*])([^\\n]*?)(?<=[^\\s*])\\*",
-  ].join("|");
-
-  function safeUrl(url) {
-    const trimmed = url.trim();
-    return /^(https?:\/\/|mailto:)/i.test(trimmed) ? trimmed : null;
-  }
-
-  function el(tag, className) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    return node;
-  }
-
-  function appendInline(parent, source) {
-    let last = 0;
-    let match;
-    // A fresh regex per call: recursion would otherwise reset a shared lastIndex and loop forever.
-    const INLINE = new RegExp(INLINE_SOURCE, "g");
-    while ((match = INLINE.exec(source))) {
-      if (match.index > last) parent.append(source.slice(last, match.index));
-      if (match[1]) {
-        const code = el("code");
-        code.textContent = match[2];
-        parent.append(code);
-      } else if (match[3]) {
-        parent.append(match[3]);
-      } else if (match[4] !== undefined) {
-        const strong = el("strong");
-        const em = el("em");
-        appendInline(em, match[4]);
-        strong.append(em);
-        parent.append(strong);
-      } else if (match[5] !== undefined) {
-        const strong = el("strong");
-        appendInline(strong, match[5]);
-        parent.append(strong);
-      } else if (match[6] !== undefined) {
-        const del = el("del");
-        appendInline(del, match[6]);
-        parent.append(del);
-      } else if (match[7] !== undefined) {
-        const url = safeUrl(match[8]);
-        if (url) {
-          const anchor = el("a");
-          anchor.href = url;
-          anchor.target = "_blank";
-          anchor.rel = "noopener noreferrer";
-          appendInline(anchor, match[7]);
-          parent.append(anchor);
-        } else {
-          parent.append(match[0]);
-        }
-      } else {
-        const em = el("em");
-        appendInline(em, match[9]);
-        parent.append(em);
-      }
-      last = match.index + match[0].length;
-    }
-    if (last < source.length) parent.append(source.slice(last));
-  }
-
-  const LIST_RE = /^(\s*)([-*+]|\d+\.)\s+(.*)$/;
-  const HR_RE = /^\s*([-*_])(\s*\1){2,}\s*$/;
-  const HEADING_RE = /^(#{1,6})\s+(.*)$/;
-
-  function isBlockStart(line) {
-    return /^\s*$/.test(line)
-      || /^```/.test(line)
-      || HEADING_RE.test(line)
-      || /^>\s?/.test(line)
-      || LIST_RE.test(line)
-      || HR_RE.test(line);
-  }
-
-  function parseList(lines, start) {
-    const first = LIST_RE.exec(lines[start]);
-    const base = first[1].length;
-    const ordered = /^\d/.test(first[2]);
-    const list = el(ordered ? "ol" : "ul");
-    let index = start;
-    let lastItem = null;
-    while (index < lines.length) {
-      const match = LIST_RE.exec(lines[index]);
-      if (!match || HR_RE.test(lines[index])) break;
-      const indent = match[1].length;
-      if (indent < base) break;
-      if (indent > base && lastItem) {
-        const nested = parseList(lines, index);
-        lastItem.append(nested.list);
-        index = nested.next;
-        continue;
-      }
-      if (/^\d/.test(match[2]) !== ordered) break;
-
-      const item = el("li");
-      const task = /^\[([ xX])\]\s+(.*)$/.exec(match[3]);
-      if (task) {
-        item.className = "task";
-        const box = el("input");
-        box.type = "checkbox";
-        box.checked = task[1].toLowerCase() === "x";
-        box.contentEditable = "false";
-        const label = el("span", "task-text");
-        appendInline(label, task[2]);
-        item.append(box, label);
-      } else {
-        appendInline(item, match[3]);
-      }
-      list.append(item);
-      lastItem = item;
-      index += 1;
-    }
-    return { list, next: Math.max(index, start + 1) };
-  }
-
-  function renderBlocks(lines) {
-    const fragment = document.createDocumentFragment();
-    let index = 0;
-    while (index < lines.length) {
-      const line = lines[index];
-      if (/^\s*$/.test(line)) { index += 1; continue; }
-
-      if (/^```/.test(line)) {
-        const codeLines = [];
-        index += 1;
-        while (index < lines.length && !/^```/.test(lines[index])) {
-          codeLines.push(lines[index]);
-          index += 1;
-        }
-        index += 1;
-        const pre = el("pre");
-        pre.textContent = codeLines.join("\n");
-        if (!pre.textContent) pre.append(el("br"));
-        fragment.append(pre);
-        continue;
-      }
-
-      if (HR_RE.test(line)) {
-        fragment.append(el("hr"));
-        index += 1;
-        continue;
-      }
-
-      const heading = HEADING_RE.exec(line);
-      if (heading) {
-        const node = el("h" + Math.min(3, heading[1].length));
-        appendInline(node, heading[2].trim());
-        if (!node.firstChild) node.append(el("br"));
-        fragment.append(node);
-        index += 1;
-        continue;
-      }
-
-      if (/^>\s?/.test(line)) {
-        const inner = [];
-        while (index < lines.length && /^>\s?/.test(lines[index])) {
-          inner.push(lines[index].replace(/^>\s?/, ""));
-          index += 1;
-        }
-        const quote = el("blockquote");
-        quote.append(renderBlocks(inner));
-        fragment.append(quote);
-        continue;
-      }
-
-      if (LIST_RE.test(line)) {
-        const result = parseList(lines, index);
-        fragment.append(result.list);
-        index = result.next;
-        continue;
-      }
-
-      const paragraph = el("p");
-      let first = true;
-      while (index < lines.length && !isBlockStart(lines[index])) {
-        if (!first) paragraph.append(el("br"));
-        appendInline(paragraph, lines[index].replace(/\s+$/, ""));
-        first = false;
-        index += 1;
-      }
-      if (first) { index += 1; continue; }
-      fragment.append(paragraph);
-    }
-    return fragment;
-  }
-
-  function renderMarkdown(source) {
-    const lines = source.replace(/\r\n?/g, "\n").replace(/\t/g, "  ").split("\n");
-    return renderBlocks(lines);
-  }
-
-  /* ========================================================================
-     DOM -> Markdown (only known tags are emitted, so pasted junk is dropped)
-     ===================================================================== */
-
-  const BLOCK_TAGS = new Set(["P", "DIV", "H1", "H2", "H3", "H4", "H5", "H6", "UL", "OL", "BLOCKQUOTE", "PRE", "HR", "LI"]);
-
-  function escapeText(value) {
-    return value.replace(/([\\`*~[\]])/g, "\\$1");
-  }
-
-  function escapeLineStart(line) {
-    return line
-      .replace(/^(\s*)([#>+-])/, "$1\\$2")
-      .replace(/^(\s*\d+)\./, "$1\\.");
-  }
-
-  function wrapMarker(marker, inner) {
-    const parts = /^(\s*)([\s\S]*?)(\s*)$/.exec(inner);
-    return parts[2] ? parts[1] + marker + parts[2] + marker + parts[3] : inner;
-  }
-
-  function inlineNodes(nodes) {
-    let out = "";
-    for (const node of nodes) {
-      if (node.nodeType === 3) {
-        out += escapeText(node.nodeValue.replace(/\u200b/g, ""));
-        continue;
-      }
-      if (node.nodeType !== 1) continue;
-      const tag = node.tagName;
-      if (tag === "BR") { out += "\n"; continue; }
-      if (tag === "INPUT" || tag === "UL" || tag === "OL") continue;
-      if (tag === "CODE") {
-        const raw = node.textContent.replace(/\u200b/g, "");
-        out += raw.trim() ? "`" + raw + "`" : raw;
-        continue;
-      }
-      const inner = inlineNodes(node.childNodes);
-      if (tag === "STRONG" || tag === "B") out += wrapMarker("**", inner);
-      else if (tag === "EM" || tag === "I") out += wrapMarker("*", inner);
-      else if (tag === "DEL" || tag === "S" || tag === "STRIKE") out += wrapMarker("~~", inner);
-      else if (tag === "A") {
-        const url = safeUrl(node.getAttribute("href") || "");
-        out += url && inner.trim() ? "[" + inner + "](" + url + ")" : inner;
-      } else out += inner;
-    }
-    return out;
-  }
-
-  function paragraphMd(nodes) {
-    const value = inlineNodes(nodes).replace(/^\n+|\n+$/g, "");
-    if (!value.trim()) return "";
-    return value.split("\n").map((line) => escapeLineStart(line.replace(/\s+$/, ""))).join("\n");
-  }
-
-  function preText(node) {
-    let out = "";
-    for (const child of node.childNodes) {
-      if (child.nodeType === 3) out += child.nodeValue.replace(/\u200b/g, "");
-      else if (child.nodeType === 1) {
-        if (child.tagName === "BR") out += "\n";
-        else {
-          const inner = preText(child);
-          out += BLOCK_TAGS.has(child.tagName) && out && !out.endsWith("\n") ? "\n" + inner : inner;
-        }
-      }
-    }
-    return out;
-  }
-
-  function listMd(list, depth) {
-    const ordered = list.tagName === "OL";
-    const lines = [];
-    let number = 1;
-    for (const item of list.children) {
-      if (item.tagName !== "LI") continue;
-      const box = item.querySelector(":scope > input[type=checkbox]");
-      const isTask = item.classList.contains("task") || Boolean(box);
-      const content = [...item.childNodes].filter((n) => !(n.nodeType === 1 && ["UL", "OL", "INPUT"].includes(n.tagName)));
-      const value = inlineNodes(content).replace(/\n+/g, " ").trim();
-      let marker = ordered ? number + ". " : "- ";
-      if (isTask) marker += box && box.checked ? "[x] " : "[ ] ";
-      lines.push("  ".repeat(depth) + marker + value);
-      number += 1;
-      for (const child of item.children) {
-        if (child.tagName === "UL" || child.tagName === "OL") lines.push(...listMd(child, depth + 1));
-      }
-    }
-    return lines;
-  }
-
-  function blockMd(node) {
-    const tag = node.tagName;
-    if (/^H[1-6]$/.test(tag)) {
-      const value = inlineNodes(node.childNodes).replace(/\n+/g, " ").trim();
-      return value ? "#".repeat(Math.min(3, Number(tag[1]))) + " " + value : "";
-    }
-    if (tag === "UL" || tag === "OL") return listMd(node, 0).join("\n");
-    if (tag === "BLOCKQUOTE") {
-      const inner = blocksMd(node).join("\n\n");
-      return inner ? inner.split("\n").map((line) => (line ? "> " + line : ">")).join("\n") : "";
-    }
-    if (tag === "PRE") return "```\n" + preText(node).replace(/\n$/, "") + "\n```";
-    if (tag === "HR") return "---";
-    if ([...node.children].some((child) => BLOCK_TAGS.has(child.tagName))) return blocksMd(node).join("\n\n");
-    return paragraphMd(node.childNodes);
-  }
-
-  function blocksMd(container) {
-    const out = [];
-    let run = [];
-    const flush = () => {
-      const value = paragraphMd(run);
-      run = [];
-      if (value) out.push(value);
-    };
-    for (const child of container.childNodes) {
-      if (child.nodeType === 1 && BLOCK_TAGS.has(child.tagName)) {
-        flush();
-        const value = blockMd(child);
-        if (value) out.push(value);
-      } else run.push(child);
-    }
-    flush();
-    return out;
-  }
-
-  function serializeEditor() {
-    return blocksMd(editor).join("\n\n");
-  }
+  const { safeUrl, el, BLOCK_TAGS, renderMarkdown } = SANoteMarkdown;
+  const serializeEditor = () => SANoteMarkdown.serializeEditor(editor);
 
   /* ========================================================================
      Editor state helpers
@@ -378,8 +48,11 @@
 
   function markDirty() {
     state.dirty = true;
+    state.revision += 1;
     setStatus(SA.t("notes.unsaved"), true);
   }
+
+  const drawingBoard = SADrawing.createBoard("note-drawing", markDirty);
 
   /* ---- selection helpers ------------------------------------------------ */
 
@@ -693,6 +366,75 @@
     sourceInput();
   }
 
+  function openRubyDialog() {
+    let selected;
+    let range = null;
+    let start = 0;
+    let end = 0;
+    if (state.mode === "rich") {
+      const selection = selectionInEditor();
+      if (selection && !selection.isCollapsed) {
+        range = selection.getRangeAt(0).cloneRange();
+        if (range.startContainer !== range.endContainer || range.startContainer.nodeType !== 3 ||
+            closestIn(range.startContainer, "ruby, code, pre")) range = null;
+      }
+      selected = range ? range.toString() : "";
+    } else {
+      start = text.selectionStart;
+      end = text.selectionEnd;
+      selected = text.value.slice(start, end);
+      const before = text.value.slice(0, start);
+      const lineStart = before.lastIndexOf("\n") + 1;
+      const nextLine = text.value.indexOf("\n", end);
+      const line = text.value.slice(lineStart, nextLine === -1 ? text.value.length : nextLine);
+      const fenced = before.slice(0, lineStart).split("\n").filter((part) => /^```/.test(part)).length % 2 !== 0;
+      const insideRuby = before.lastIndexOf("<ruby>") > before.lastIndexOf("</ruby>");
+      if (/[\\`*~[\]<>\r\n]/.test(selected) || line.includes("`") || fenced || insideRuby) selected = "";
+    }
+    if (!selected || !selected.trim() || /[\r\n]/.test(selected)) {
+      SA.toast(SA.t("notes.ruby_select"), "error");
+      return;
+    }
+    rubySelection = { mode: state.mode, current: state.current, revision: state.revision, selected, range, start, end };
+    $("note-ruby-base").textContent = selected;
+    $("note-ruby-reading").value = "";
+    $("note-ruby-dialog").showModal();
+    $("note-ruby-reading").focus();
+  }
+
+  function insertRuby(event) {
+    event.preventDefault();
+    const reading = $("note-ruby-reading").value.trim();
+    if (!reading) {
+      SA.toast(SA.t("notes.ruby_required"), "error");
+      return;
+    }
+    const saved = rubySelection;
+    if (!saved || state.mode !== saved.mode || state.current !== saved.current || state.revision !== saved.revision) {
+      SA.toast(SA.t("notes.ruby_changed"), "error");
+      $("note-ruby-dialog").close();
+      return;
+    }
+    if (saved.mode === "rich") {
+      const ruby = SANoteMarkdown.rubyElement(saved.selected, reading);
+      saved.range.deleteContents();
+      saved.range.insertNode(ruby);
+      const parent = ruby.parentNode;
+      const offset = [...parent.childNodes].indexOf(ruby) + 1;
+      $("note-ruby-dialog").close();
+      editor.focus();
+      placeCaret(parent, offset);
+      markDirty();
+    } else {
+      const replacement = SANoteMarkdown.rubyMarkdown(saved.selected, reading);
+      text.value = text.value.slice(0, saved.start) + replacement + text.value.slice(saved.end);
+      $("note-ruby-dialog").close();
+      text.focus();
+      text.setSelectionRange(saved.start + replacement.length, saved.start + replacement.length);
+      markDirty();
+    }
+  }
+
   const SOURCE_TOOLS = {
     bold: () => wrapSelection("**"),
     italic: () => wrapSelection("*"),
@@ -919,7 +661,7 @@
       const name = document.createElement("strong");
       name.textContent = item.title;
       const date = document.createElement("span");
-      date.textContent = item.date || "—";
+      date.textContent = SA.t("notes.created_on", { date: item.date || "—" }) + " · " + SA.t(item.kind === "drawing" ? "notes.drawing_type" : "notes.text_type");
       button.append(name, date);
       button.addEventListener("click", () => openNote(item.name));
       list.append(button);
@@ -941,18 +683,33 @@
     });
   }
 
-  function applyNote(note) {
-    state.current = note ? note.name : null;
-    state.dirty = false;
-    title.value = note ? note.title : "";
+  function applyNote(note, kind = "text") {
+    const noteKind = note ? note.kind : kind;
     const content = note ? note.content : "";
-    text.value = content;
-    setEditorContent(content);
+    if (noteKind === "drawing") drawingBoard.load(note ? content : null);
+    state.current = note ? note.name : null;
+    state.kind = noteKind;
+    state.dirty = false;
+    state.revision += 1;
+    title.value = note ? note.title : "";
+    $("note-toolbar").hidden = noteKind === "drawing";
+    $("note-text-body").hidden = noteKind === "drawing";
+    $("note-drawing-board").hidden = noteKind !== "drawing";
+    $("note-ai-open").hidden = noteKind === "drawing";
+    if (noteKind === "text") {
+      text.value = content;
+      setEditorContent(content);
+      if (serializeEditor() !== content && state.mode === "rich") {
+        showMode("source");
+        SA.toast(SA.t("notes.source_for_compatibility"));
+      }
+    }
     setStatus(note ? SA.t("notes.saved_status") : "", false);
     renderList();
   }
 
   async function openNote(name) {
+    if (state.saving) { SA.toast(SA.t("common.saving")); return; }
     if (name === state.current && !state.dirty) return;
     if (!(await confirmDiscard())) return;
     try {
@@ -964,15 +721,18 @@
   }
 
   async function newNote() {
+    if (state.saving) { SA.toast(SA.t("common.saving")); return; }
     if (!(await confirmDiscard())) return;
-    applyNote(null);
+    $("note-type-dialog").showModal();
+  }
+
+  function chooseType(kind) {
+    $("note-type-dialog").close();
+    applyNote(null, kind);
     title.focus();
   }
 
-  function setMode(mode) {
-    if (mode === state.mode) return;
-    if (mode === "source") text.value = serializeEditor();
-    else setEditorContent(text.value);
+  function showMode(mode) {
     state.mode = mode;
     for (const button of $("note-mode").querySelectorAll("[data-mode]")) {
       button.classList.toggle("active", button.dataset.mode === mode);
@@ -984,9 +744,29 @@
     refreshToolbar();
   }
 
+  async function setMode(mode) {
+    if (mode === state.mode) return;
+    if (mode === "source") {
+      text.value = serializeEditor();
+    } else {
+      setEditorContent(text.value);
+      if (serializeEditor() !== text.value) {
+        const ok = await SA.confirm({
+          title: SA.t("notes.rich_loss_title"),
+          message: SA.t("notes.rich_loss_message"),
+          confirmText: SA.t("notes.rich_loss_confirm"),
+        });
+        if (!ok) return;
+        markDirty();
+      }
+    }
+    showMode(mode);
+  }
+
   /* ---- save / delete ---------------------------------------------------- */
 
   async function save() {
+    if (state.saving || $("note-type-dialog").open) return;
     const noteTitle = title.value.trim();
     if (!noteTitle) {
       SA.toast(SA.t("notes.enter_title"), "error");
@@ -994,25 +774,30 @@
       return;
     }
     const button = $("note-save");
+    const revision = state.revision;
+    state.saving = true;
     SA.setBusy(button, true, SA.t("common.saving"));
     try {
       const data = await SA.api("/api/notes", {
         method: "POST",
-        body: { title: noteTitle, content: getMarkdown(), old_name: state.current },
+        body: { title: noteTitle, content: state.kind === "drawing" ? drawingBoard.serialize() : getMarkdown(),
+                old_name: state.current, kind: state.kind },
       });
       state.current = data.note.name;
-      state.dirty = false;
-      setStatus(SA.t("notes.saved_status"), false);
+      state.dirty = revision !== state.revision;
+      setStatus(SA.t(state.dirty ? "notes.unsaved" : "notes.saved_status"), state.dirty);
       await loadList();
       SA.toast(SA.t("notes.saved_toast", { title: data.note.title }));
     } catch (error) {
       SA.toast(error.message, "error");
     } finally {
+      state.saving = false;
       SA.setBusy(button, false);
     }
   }
 
   async function removeNote() {
+    if (state.saving) { SA.toast(SA.t("common.saving")); return; }
     if (!state.current) {
       SA.toast(SA.t("notes.choose_first"), "error");
       return;
@@ -1035,6 +820,74 @@
     }
   }
 
+  /* ---- AI writing ------------------------------------------------------- */
+
+  function resetAiResult() {
+    aiRequest += 1;
+    if ($("note-ai-generate").disabled) SA.setBusy($("note-ai-generate"), false);
+  }
+
+  function openAiWriter() {
+    if (state.kind !== "text" || state.saving) return;
+    resetAiResult();
+    $("note-ai-instruction").value = "";
+    $("note-ai-dialog").showModal();
+    $("note-ai-instruction").focus();
+  }
+
+  async function generateNote() {
+    const instruction = $("note-ai-instruction").value.trim();
+    if (!instruction) {
+      SA.toast(SA.t("note_ai.required"), "error");
+      $("note-ai-instruction").focus();
+      return;
+    }
+    resetAiResult();
+    const request = aiRequest;
+    const snapshot = {
+      revision: state.revision,
+      current: state.current,
+    };
+    SA.setBusy($("note-ai-generate"), true, SA.t("note_ai.generating"));
+    try {
+      const data = await SA.api("/api/ai/note", {
+        method: "POST",
+        body: {
+          title: title.value, filename: state.current || "", content: getMarkdown(),
+          instruction, provider: "online",
+        },
+      });
+      if (request !== aiRequest || !$("note-ai-dialog").open) return;
+      if (state.revision !== snapshot.revision || state.current !== snapshot.current || state.kind !== "text") {
+        throw new Error(SA.t("note_ai.changed"));
+      }
+      if (typeof data.text !== "string" || !data.text.trim() || !["append", "rewrite"].includes(data.mode)) {
+        throw new Error(SA.t("note_ai.empty"));
+      }
+      applyAiResult(data.text, data.mode);
+    } catch (error) {
+      if (request === aiRequest && $("note-ai-dialog").open) SA.toast(error.message, "error");
+    } finally {
+      if (request === aiRequest) SA.setBusy($("note-ai-generate"), false);
+    }
+  }
+
+  function applyAiResult(addition, mode) {
+    const original = getMarkdown();
+    const separator = !original || original.endsWith("\n\n") ? "" : original.endsWith("\n") ? "\n" : "\n\n";
+    const result = mode === "rewrite" ? addition : original + separator + addition;
+    text.value = result;
+    if (state.mode === "rich") {
+      setEditorContent(result);
+      if (serializeEditor() !== result) {
+        showMode("source");
+        SA.toast(SA.t("notes.source_for_compatibility"));
+      }
+    }
+    markDirty();
+    $("note-ai-dialog").close();
+  }
+
   /* ---- wiring ----------------------------------------------------------- */
 
   document.execCommand("defaultParagraphSeparator", false, "p");
@@ -1043,8 +896,38 @@
   text.addEventListener("input", markDirty);
   title.addEventListener("input", markDirty);
   $("new-note").addEventListener("click", newNote);
+  $("note-type-cancel").addEventListener("click", () => $("note-type-dialog").close());
+  $("note-type-text").addEventListener("click", () => chooseType("text"));
+  $("note-type-drawing").addEventListener("click", () => chooseType("drawing"));
   $("note-save").addEventListener("click", save);
   $("note-delete").addEventListener("click", removeNote);
+  $("note-ai-open").addEventListener("click", openAiWriter);
+  $("note-ai-cancel").addEventListener("click", () => $("note-ai-dialog").close());
+  $("note-ai-dialog").addEventListener("close", resetAiResult);
+  $("note-ai-instruction").addEventListener("input", resetAiResult);
+  $("note-ai-generate").addEventListener("click", generateNote);
+  $("note-ruby-open").addEventListener("click", openRubyDialog);
+  $("note-ruby-cancel").addEventListener("click", () => $("note-ruby-dialog").close());
+  $("note-ruby-dialog").addEventListener("close", () => {
+    if (!$("note-ruby-dialog").open) rubySelection = null;
+  });
+  $("note-ruby-form").addEventListener("submit", insertRuby);
+  editor.addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-drawing-action]");
+    if (!button) return;
+    const figure = button.closest(".note-drawing");
+    if (!figure) return;
+    if (button.dataset.drawingAction === "remove") {
+      figure.remove();
+      markDirty();
+      return;
+    }
+    const source = await SADrawing.open(figure.dataset.drawing);
+    if (source !== null) {
+      figure.replaceWith(SADrawing.figure(source));
+      markDirty();
+    }
+  });
 
   editor.addEventListener("input", (event) => {
     if (!editor.firstChild) setEditorContent("");
@@ -1103,7 +986,7 @@
   document.addEventListener("selectionchange", refreshToolbar);
 
   $("note-toolbar").addEventListener("mousedown", (event) => {
-    if (event.target.closest("[data-tool]") && state.mode === "rich") event.preventDefault();
+    if (event.target.closest("[data-tool], #note-ruby-open") && state.mode === "rich") event.preventDefault();
   });
 
   $("note-toolbar").addEventListener("click", (event) => {
@@ -1126,6 +1009,7 @@
   });
 
   document.addEventListener("keydown", (event) => {
+    if ($("note-ai-dialog").open || $("note-ruby-dialog").open) return;
     if (!(event.metaKey || event.ctrlKey)) return;
     if (event.key.toLowerCase() !== "s") return;
     event.preventDefault();

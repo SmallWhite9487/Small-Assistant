@@ -2,13 +2,14 @@
   "use strict";
 
   const state = { items: [], query: "", filter: "all", category: "", showTranslations: false };
-  const FIELDS = ["pattern", "connection", "meaning", "example", "category"];
+  const FIELDS = ["pattern", "connection", "meaning", "example", "category", "jlpt_level"];
   const FIELD_LABELS = {
     pattern: "grammar.pattern",
     connection: "grammar.connection",
     meaning: "home.meaning",
     example: "grammar.example",
     category: "grammar.category",
+    jlpt_level: "word.jlpt_level",
   };
   let editing = null;
   let checkOn = true;
@@ -16,6 +17,9 @@
 
   const $ = (id) => document.getElementById(id);
   const icon = (name) => '<svg class="icon"><use href="#i-' + name + '"/></svg>';
+  const relatedWords = SA.createRelatedWords(
+    $("grammar-related-results"), $("grammar-related-add"), () => {},
+  );
 
   async function load() {
     try {
@@ -48,7 +52,7 @@
       if (state.filter === "flagged" && item.check_ai !== "True") return false;
       if (state.category && item.category !== state.category) return false;
       if (!query) return true;
-      return [item.pattern, item.connection, item.meaning, item.example, item.category, item.notes]
+      return [item.pattern, item.connection, item.meaning, item.example, item.category, item.jlpt_level, item.notes]
         .join(" ")
         .toLowerCase()
         .includes(query);
@@ -137,6 +141,7 @@
         meaningCell(item),
         cell("w-meaning", item.example, "grammar.example"),
         cell("w-pos", item.category, "grammar.category"),
+        cell("w-level", item.jlpt_level, "word.jlpt_level"),
         cell("w-date", item.added_on),
       );
 
@@ -282,26 +287,35 @@
     SA.setBusy(trigger, true, SA.t("grammar.checking"));
     try {
       suggestions = [];
-      for (let start = 0; start < queue.length; start += 20) {
-        const data = await SA.api("/api/ai/grammar-check", {
-          method: "POST",
-          body: {
-            provider: "online",
-            language: SA.language(),
-            ids: queue.slice(start, start + 20).map((item) => item.id),
-          },
-        });
-        suggestions.push(...data.suggestions);
-      }
+      await relatedWords.reset();
+      await SA.checkBatches(queue, {
+        path: "/api/ai/grammar-check",
+        size: 10,
+        provider: "online",
+        idField: "ids",
+        after(data) {
+          const updated = new Map(data.items.map((item) => [item.id, item]));
+          for (const item of state.items) {
+            if (updated.has(item.id)) Object.assign(item, updated.get(item.id));
+          }
+          suggestions.push(...data.suggestions);
+          relatedWords.collect(data.suggestions.map((suggestion) => {
+            const original = state.items.find((item) => item.id === suggestion.id);
+            return { words: suggestion.related_words, source: original ? original.pattern : suggestion.pattern };
+          }));
+          render();
+        },
+      });
       showSuggestions();
     } catch (error) {
       SA.toast(error.message, "error");
+      if (suggestions.length) showSuggestions();
     } finally {
       SA.setBusy(trigger, false);
     }
   }
 
-  function showSuggestions() {
+  function showSuggestions(selectAll = true) {
     const container = $("ai-results");
     container.replaceChildren();
     const byId = new Map(state.items.map((item) => [item.id, item]));
@@ -313,7 +327,7 @@
       box.style.cssText = "display:block;padding:12px 0;border-bottom:1px solid var(--line, #ddd)";
       const check = document.createElement("input");
       check.type = "checkbox";
-      check.checked = true;
+      check.checked = selectAll;
       check.dataset.id = suggestion.id;
       const title = document.createElement("strong");
       title.textContent = " " + original.pattern;
@@ -329,7 +343,7 @@
       }
       container.append(box);
     }
-    $("ai-dialog").showModal();
+    if (!$("ai-dialog").open) $("ai-dialog").showModal();
   }
 
   async function applySuggestions() {
@@ -345,16 +359,17 @@
         ...Object.fromEntries(FIELDS.map((field) => [field, suggestion[field]])),
       }));
     if (changes.length === 0) {
-      $("ai-dialog").close();
       return;
     }
     const submit = $("ai-apply");
     SA.setBusy(submit, true, SA.t("grammar.saving"));
     try {
-      await SA.api("/api/grammar/apply", { method: "POST", body: { changes } });
-      $("ai-dialog").close();
+      const data = await SA.api("/api/grammar/apply", { method: "POST", body: { changes } });
+      state.items = data.items;
+      renderCategories();
+      render();
+      showSuggestions(false);
       SA.toast(SA.t("grammar.applied", { count: changes.length }));
-      await load();
     } catch (error) {
       SA.toast(error.message, "error");
     } finally {

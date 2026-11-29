@@ -8,6 +8,7 @@ CSV_FIELDS = (
     "reading",
     "meaning",
     "part_of_speech",
+    "jlpt_level",
     "notes",
     "check_ai",
     "added_on",

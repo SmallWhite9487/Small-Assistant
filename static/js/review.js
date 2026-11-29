@@ -41,14 +41,6 @@
     }
   }
 
-  function shuffle(items) {
-    for (let index = items.length - 1; index > 0; index -= 1) {
-      const swap = Math.floor(Math.random() * (index + 1));
-      [items[index], items[swap]] = [items[swap], items[index]];
-    }
-    return items;
-  }
-
   function buildQueue() {
     const source = state.scope === "all"
       ? state.all.slice()
@@ -56,7 +48,7 @@
     const filtered = state.posFilter
       ? source.filter((word) => state.posFilter.matches(word))
       : source;
-    state.queue = state.order === "random" ? shuffle(filtered) : filtered;
+    state.queue = state.order === "random" ? SA.shuffle(filtered) : filtered;
     state.index = 0;
     state.revealed = false;
   }
@@ -105,12 +97,11 @@
     $("flash-meaning").textContent = word.meaning;
     $("flash-pos").textContent = word.part_of_speech ? "#." + word.part_of_speech : "";
     $("flash-pos").hidden = !word.part_of_speech;
-    $("flash-notes").textContent = word.notes || "";
-    $("flash-notes").hidden = !word.notes;
     $("flash-hint-text").textContent = state.revealed ? SA.t("review.answer_shown") : SA.t("review.click_or_press");
 
     const card = $("flash-card");
     card.classList.toggle("revealed", state.revealed);
+    $("review-view").classList.toggle("revealed", state.revealed);
     card.setAttribute("aria-label", state.revealed
       ? SA.t("review.card_answer_aria", { word: word.word })
       : SA.t("review.card_question_aria", { word: word.word }));
@@ -146,14 +137,7 @@
     const word = state.queue[state.index];
     for (const button of $("review-grade").querySelectorAll("button")) button.disabled = true;
     try {
-      const data = await SA.api("/api/study/" + encodeURIComponent(word.id) + "/grade", {
-        method: "POST",
-        body: {
-          rating,
-          correct: rating !== "again",
-          duration: Math.max(0, (performance.now() - state.revealedAt) / 1000),
-        },
-      });
+      await SA.gradeFlashcard(word.id, rating, state.revealedAt);
       state.queue.splice(state.index, 1);
       if (state.index >= state.queue.length) state.index = 0;
       state.revealed = false;
@@ -243,7 +227,7 @@
 
   document.addEventListener("keydown", (event) => {
     const tag = (event.target.tagName || "").toLowerCase();
-    if (tag === "input" || tag === "textarea" || event.target.isContentEditable) return;
+    if (tag === "input" || tag === "textarea" || tag === "select" || event.target.isContentEditable) return;
     if (document.querySelector("dialog[open]") || event.metaKey || event.ctrlKey || event.altKey) return;
     if ((event.key === " " || event.key === "Enter") && event.target.closest("button, a")) return;
     if (event.key === " " || event.key === "Enter") {

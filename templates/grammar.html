@@ -58,7 +58,8 @@
           <th class="meaning-head"><span data-i18n="home.meaning">Meaning</span> <button class="meaning-translate" id="translate-meanings" type="button" title="Translate visible meanings" data-i18n-title="home.translate_meanings">A/文</button><small class="mt-note" data-i18n="home.machine_translation_note">Machine translation, quality not guaranteed</small></th>
           <th data-i18n="grammar.example">Example</th>
           <th data-i18n="grammar.category">Category</th>
-          <th data-i18n="home.added">Added</th>
+          <th data-i18n="word.jlpt_level">JLPT level</th>
+          <th data-i18n="home.added_date">Added</th>
           <th class="center" data-i18n="home.ai_check">AI check</th>
           <th></th>
         </tr>
@@ -99,6 +100,13 @@
         <input class="input" id="g-connection" maxlength="300" autocomplete="off" placeholder="V辞書形 + ように">
       </div>
       <div class="field span-2">
+        <label class="label" for="g-jlpt_level" data-i18n="word.jlpt_level">JLPT level</label>
+        <select class="input" id="g-jlpt_level">
+          <option value="" data-i18n="word.jlpt_unknown">Unknown</option>
+          <option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option>
+        </select>
+      </div>
+      <div class="field span-2">
         <label class="label" for="g-meaning" data-i18n="home.meaning">Meaning</label>
         <textarea class="textarea" id="g-meaning" maxlength="1000" rows="2"></textarea>
       </div>
@@ -133,8 +141,10 @@
     <h2 data-i18n="grammar.ai_results">AI check results</h2>
     <p data-i18n="grammar.ai_results_help">Tick the suggestions you want to apply.</p>
     <div id="ai-results" style="margin-top:16px;max-height:60vh;overflow:auto"></div>
+    <div id="grammar-related-results" class="related-results" hidden></div>
     <div class="dialog-actions">
       <button class="btn ghost" id="ai-cancel" type="button" data-i18n="common.cancel">Cancel</button>
+      <button class="btn ghost" id="grammar-related-add" type="button" hidden data-i18n="related.add_selected">Add selected words</button>
       <button class="btn primary" id="ai-apply" type="button" data-i18n="grammar.apply_selected">Apply selected</button>
     </div>
   </div>
@@ -142,5 +152,6 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ url_for('static', filename='js/related_words.js') }}"></script>
 <script src="{{ url_for('static', filename='js/grammar.js') }}"></script>
 {% endblock %}
