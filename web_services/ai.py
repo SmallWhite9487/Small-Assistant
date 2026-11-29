@@ -49,15 +49,19 @@ class AIChecker:
             raise ApiError(f"The AI service could not be reached: {error}", 502) from error
 
     @classmethod
-    def composition(cls, data: dict) -> dict[str, str]:
-        words = data.get("words")
+    def composition(cls, data: dict) -> dict:
+        words = data.get("words", [])
         grammar_points = data.get("grammar_points", [])
         text = data.get("text")
-        if not isinstance(words, list) or not words or not all(isinstance(w, str) for w in words):
-            raise ApiError("Draw some words before submitting.")
+        if (
+            not isinstance(words, list)
+            or len(words) > 50
+            or not all(isinstance(w, str) and w.strip() and len(w) <= 200 for w in words)
+        ):
+            raise ApiError("The drawn words are invalid.")
         if (
             not isinstance(grammar_points, list)
-            or len(grammar_points) > 5
+            or len(grammar_points) > 20
             or not all(
                 isinstance(item, dict)
                 and isinstance(item.get("pattern"), str)
@@ -70,12 +74,6 @@ class AIChecker:
             )
         ):
             raise ApiError("The drawn grammar points are invalid.")
-        expected_grammar_count = {5: 3, 10: 5}.get(len(words))
-        if grammar_points and (
-            expected_grammar_count is None
-            or len(grammar_points) != expected_grammar_count
-        ):
-            raise ApiError("The number of drawn grammar points does not match the word count.")
         if not isinstance(text, str) or not text.strip():
             raise ApiError("Write something first.")
         provider = cls.provider(data)

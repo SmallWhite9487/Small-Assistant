@@ -231,3 +231,5 @@ user_data/
 user_weights/
 weights.csv
 tests/*
+!tests/test_composition.py
+!tests/test_conjugation_overview.py

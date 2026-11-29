@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import re
+import unicodedata
+
 from modules.conjugation import (
     ADJECTIVE_GROUPS, ADJECTIVE_HELP, BASE_HELP, FORM_HELP, VERB_GROUPS,
     conjugate, conjugate_adjective,
@@ -7,6 +10,8 @@ from modules.conjugation import (
 
 
 class ConjugationService:
+    OVERVIEW_PAGE_SIZE = 50
+
     @staticmethod
     def payload(text: str, mode: int) -> dict:
         text = text.strip()
@@ -36,3 +41,46 @@ class ConjugationService:
                 entries.append({"name": "原形", "value": base, "help": BASE_HELP})
             payload.append({"title": title, "forms": entries})
         return {"recognized": True, "base": base, "kind": kind, "groups": payload}
+
+    @staticmethod
+    def overview(words: list[dict[str, str]], mode: str, query: str, page: int) -> dict:
+        groups = VERB_GROUPS if mode == "verb" else ADJECTIVE_GROUPS
+        columns = [name for _, names in groups for name in names]
+        normalized_query = unicodedata.normalize("NFKC", query.strip()).casefold()
+        selected = []
+        for word in words:
+            tags = re.split(r"[\s,;/|]+", word.get("part_of_speech", "").strip().casefold())
+            is_verb = any(tag in {"v", "verb", "v1", "vi", "vt"} or tag.startswith("v5") for tag in tags)
+            is_adjective = any(tag in {"adj", "adjective"} or tag.startswith("adj-") for tag in tags)
+            if not (is_verb if mode == "verb" else is_adjective):
+                continue
+            searchable = " ".join(word.get(key, "") for key in ("word", "reading", "meaning"))
+            if normalized_query not in unicodedata.normalize("NFKC", searchable).casefold():
+                continue
+            selected.append((word, tags))
+
+        pages = max(1, (len(selected) + ConjugationService.OVERVIEW_PAGE_SIZE - 1) // ConjugationService.OVERVIEW_PAGE_SIZE)
+        page = min(page, pages)
+        start = (page - 1) * ConjugationService.OVERVIEW_PAGE_SIZE
+        rows = []
+        for word, tags in selected[start:start + ConjugationService.OVERVIEW_PAGE_SIZE]:
+            text = word.get("word", "").strip()
+            prenominal_only = mode == "adjective" and "adj-pre" in tags and not any(
+                tag in {"adj", "adjective", "adj-i", "adj-na"} for tag in tags
+            )
+            result = ConjugationService.payload(text, 0 if mode == "verb" else 1) if text and len(text) <= 100 and not prenominal_only else {"recognized": False}
+            forms = {
+                form["name"]: form["value"]
+                for group in result.get("groups", [])
+                for form in group["forms"]
+                if form["name"] in columns
+            }
+            rows.append({
+                "word": word.get("word", ""),
+                "reading": word.get("reading", ""),
+                "meaning": word.get("meaning", ""),
+                "recognized": result["recognized"],
+                "base": result.get("base", ""),
+                "forms": forms,
+            })
+        return {"columns": columns, "rows": rows, "total": len(selected), "page": page, "pages": pages}

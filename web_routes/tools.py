@@ -6,7 +6,7 @@ from web_services.ai import AIChecker
 from web_services.common import ApiError
 from web_services.conjugation import ConjugationService
 from web_services.translation import MachineTranslationService
-from .common import body, notes
+from .common import body, notes, words
 
 
 LOCALES_DIR = Path(__file__).resolve().parent.parent / "locales"
@@ -54,6 +54,20 @@ def api_conjugation():
         raise ApiError("That input is too long.")
     mode = 1 if request.args.get("mode") in {"1", "adjective", "noun"} else 0
     return jsonify(ConjugationService.payload(text, mode))
+
+
+@bp.get("/api/conjugation/overview")
+def api_conjugation_overview():
+    mode = request.args.get("mode", "verb")
+    query = request.args.get("query", "")
+    page = request.args.get("page", "1")
+    if mode not in {"verb", "adjective"}:
+        raise ApiError("Unknown word type.")
+    if len(query) > 200:
+        raise ApiError("That search is too long.")
+    if not page.isascii() or not page.isdigit() or len(page) > 6 or int(page) < 1:
+        raise ApiError("Invalid page number.")
+    return jsonify(ConjugationService.overview(words.all(), mode, query, int(page)))
 
 
 @bp.get("/api/notes")

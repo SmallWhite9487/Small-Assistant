@@ -109,8 +109,8 @@ b959004d-9d58-419e-ad46-bece4fe42256,夢,ゆめ,dream,n,N4,,False,2026-10-20
 db465d04-efd8-4405-a77e-13fd3b813a47,親切,しんせつ,kind,adj-na,N5,,False,2026-10-20
 2b7cb1c9-94de-45e1-bfe2-23b3c8d0d99c,便利,べんり,convenient,adj-na,N5,,False,2026-10-20
 33c713bd-3fc9-4941-8ce0-aff36ad31180,素敵,すてき,lovely/nice,adj-na,N4,,False,2026-10-20
-900b5df3-5af8-4255-9c49-cbfbd03eb24e,大きな,おおきな,big,adj-pre,N5,,False,2026-10-20
-8952a4bf-2d10-4faa-98c6-25fd035e9070,小さな,ちいさな,small,adj-pre,N5,,False,2026-10-20
+900b5df3-5af8-4255-9c49-cbfbd03eb24e,大きい,おおきな,big,adj,N5,,True,2026-10-20
+8952a4bf-2d10-4faa-98c6-25fd035e9070,小さい,ちいさな,small,adj,N5,,False,2026-10-20
 f2770af3-54f2-4063-9b39-3e314b025750,いい,いい,good,adj,N5,,False,2026-10-20
 4865b019-61bd-4e0c-9929-a02747db839e,悪い,わるい,bad,adj,N5,,False,2026-10-20
 25e33fef-d528-473a-844e-a2326cb3a7db,暑い,あつい,hot,adj,N5,,False,2026-10-20

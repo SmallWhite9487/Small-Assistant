@@ -53,6 +53,7 @@ PAGES = {
     "/notes": ("notes", "Notes"),
     "/composition": ("composition", "Composition"),
     "/conjugation": ("conjugation", "Conjugation"),
+    "/conjugation-overview": ("conjugation_overview", "Conjugation overview"),
     "/grammar": ("grammar", "Grammar"),
     "/grammar/review": ("grammar_review", "Grammar review"),
 }

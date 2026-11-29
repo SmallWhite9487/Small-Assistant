@@ -1,233 +1,303 @@
 (function () {
   "use strict";
 
-  const KEY = "sa.composition";
+  const KEY = "sa.composition.v2";
+  const LEGACY_KEY = "sa.composition";
   const state = {
+    mode: "free",
     words: [],
-    drawn: [],
     grammar: [],
+    drawn: [],
     drawnGrammar: [],
-    count: 5,
-    provider: "online",
     feedback: null,
     feedbackLanguage: null,
+    loaded: false,
     pending: false,
+    revision: 0,
   };
-
   const $ = (id) => document.getElementById(id);
+  const tooltip = document.createElement("div");
+  tooltip.className = "composition-tooltip";
+  tooltip.id = "composition-tooltip";
+  tooltip.setAttribute("role", "tooltip");
+  tooltip.hidden = true;
+  document.body.append(tooltip);
+  let tooltipOwner = null;
+
+  function positionTooltip() {
+    if (!tooltipOwner || tooltip.hidden) return;
+    const anchor = tooltipOwner.getBoundingClientRect();
+    const box = tooltip.getBoundingClientRect();
+    const left = Math.max(8, Math.min(anchor.left, window.innerWidth - box.width - 8));
+    const below = anchor.bottom + 8;
+    const top = below + box.height <= window.innerHeight - 8
+      ? below
+      : Math.max(8, anchor.top - box.height - 8);
+    tooltip.style.left = left + "px";
+    tooltip.style.top = top + "px";
+  }
+
+  function hideTooltip() {
+    tooltip.hidden = true;
+    tooltipOwner = null;
+  }
+
+  function showTooltip(owner, fields) {
+    tooltip.replaceChildren();
+    for (const [label, value] of fields) {
+      const row = document.createElement("div");
+      const heading = document.createElement("strong");
+      heading.textContent = SA.t(label) + ": ";
+      row.append(heading, document.createTextNode(value));
+      tooltip.append(row);
+    }
+    tooltipOwner = owner;
+    tooltip.hidden = false;
+    positionTooltip();
+  }
+
+  tooltip.addEventListener("pointerleave", (event) => {
+    if (event.relatedTarget !== tooltipOwner && document.activeElement !== tooltipOwner) hideTooltip();
+  });
+  window.addEventListener("scroll", positionTooltip, true);
+  window.addEventListener("resize", positionTooltip);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") hideTooltip();
+  });
+
+  function setStatus(message, kind) {
+    $("comp-status").textContent = message || "";
+    $("comp-status").className = "comp-status" + (kind ? " " + kind : "");
+  }
+
+  function storageError() {
+    $("storage-status").textContent = SA.t("composition.storage_error");
+    $("storage-status").hidden = false;
+  }
 
   function saveState() {
     try {
-      sessionStorage.setItem(KEY, JSON.stringify({
-        drawn: state.drawn.map((word) => word.id),
-        drawnGrammar: state.drawnGrammar.map((item) => item.id),
-        count: state.count,
+      localStorage.setItem(KEY, JSON.stringify({
+        mode: state.mode,
+        drawn: state.drawn,
+        drawnGrammar: state.drawnGrammar,
+        wordCount: $("word-count").value,
+        grammarCount: $("grammar-count").value,
         text: $("comp-text").value,
-        provider: state.provider,
         feedback: state.feedback,
         feedbackLanguage: state.feedbackLanguage,
       }));
-    } catch (error) { /* ignore */ }
+      $("storage-status").hidden = true;
+      $("storage-status").classList.remove("error");
+    } catch (error) {
+      $("storage-status").classList.add("error");
+      storageError();
+    }
   }
 
-  function setStatus(message, kind) {
-    const status = $("comp-status");
-    status.textContent = message || "";
-    status.className = "comp-status" + (kind ? " " + kind : "");
+  function changed() {
+    state.revision += 1;
+    state.feedback = null;
+    state.feedbackLanguage = null;
+    renderFeedback();
+    setStatus("");
+    saveState();
+  }
+
+  function paintMode() {
+    $("challenge-settings").hidden = state.mode !== "challenge";
+    for (const button of $("mode-group").querySelectorAll("[data-mode]")) {
+      const active = button.dataset.mode === state.mode;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    }
   }
 
   function updateCount() {
-    const length = $("comp-text").value.length;
-    $("char-count").textContent = SA.t("composition.character_count", { count: length });
+    $("char-count").textContent = SA.t("composition.character_count", { count: $("comp-text").value.length });
   }
 
   function updateDrawNote() {
-    $("draw-note").textContent = SA.t("composition.available_counts", {
-      words: state.words.length,
-      grammar: state.grammar.length,
-      grammarCount: state.count === 5 ? 3 : 5,
-    });
+    $("draw-note").textContent = state.loaded
+      ? SA.t("composition.available_counts", { words: state.words.length, grammar: state.grammar.length })
+      : SA.t("composition.loading_items");
   }
 
-  function setPlaceholder() {
-    for (const id of ["word-chips", "grammar-chips"]) {
+  function renderGroup(id, items, isGrammar) {
+    hideTooltip();
+    const wrap = $(id);
+    wrap.replaceChildren();
+    const visibleItems = items.filter((item) => item && typeof item === "object");
+    if (!visibleItems.length) {
       const placeholder = document.createElement("span");
       placeholder.className = "placeholder-text";
       placeholder.textContent = SA.t("composition.draw_prompt");
-      $(id).replaceChildren(placeholder);
+      wrap.append(placeholder);
+      return;
     }
+    visibleItems.forEach((item) => {
+      const index = items.indexOf(item);
+      const name = isGrammar ? item.pattern : item.word;
+      const detail = isGrammar ? "" : item.reading;
+      const group = document.createElement("span");
+      group.className = "composition-item";
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "chip composition-chip";
+      const fields = (isGrammar
+        ? [["grammar.connection", item.connection]]
+        : [["home.meaning", item.meaning], ["word.part_of_speech", item.part_of_speech]])
+        .filter(([, value]) => typeof value === "string" && value.trim())
+        .map(([label, value]) => [label, value.trim()]);
+      if (fields.length) {
+        chip.setAttribute("aria-describedby", tooltip.id);
+        chip.addEventListener("pointerenter", () => showTooltip(chip, fields));
+        chip.addEventListener("focus", () => showTooltip(chip, fields));
+        chip.addEventListener("pointerleave", (event) => {
+          if (!tooltip.contains(event.relatedTarget) && document.activeElement !== chip) hideTooltip();
+        });
+        chip.addEventListener("blur", () => {
+          if (!chip.matches(":hover") && !tooltip.matches(":hover")) hideTooltip();
+        });
+      }
+      const label = document.createElement("span");
+      label.textContent = name;
+      chip.append(label);
+      if (detail && detail !== name) {
+        const reading = document.createElement("span");
+        reading.className = "chip-reading";
+        reading.textContent = detail;
+        chip.append(reading);
+      }
+      const swap = document.createElement("button");
+      swap.type = "button";
+      swap.className = "icon-btn composition-swap";
+      swap.setAttribute("aria-label", SA.t(isGrammar ? "composition.swap_grammar" : "composition.swap_word", isGrammar ? { grammar: name } : { word: name }));
+      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      icon.setAttribute("class", "icon");
+      icon.setAttribute("aria-hidden", "true");
+      const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      use.setAttribute("href", "#i-swap");
+      icon.append(use);
+      swap.append(icon);
+      swap.addEventListener("click", () => swapItem(index, isGrammar));
+      group.append(chip, swap);
+      wrap.append(group);
+    });
   }
 
   function renderChips() {
-    if (state.drawn.length === 0 && state.drawnGrammar.length === 0) {
-      setPlaceholder();
-      return;
-    }
-    renderWordChips();
-    renderGrammarChips();
+    renderGroup("word-chips", state.drawn, false);
+    renderGroup("grammar-chips", state.drawnGrammar, true);
   }
 
-  function renderWordChips() {
-    const wrap = $("word-chips");
-    wrap.replaceChildren();
-    state.drawn.forEach((word, index) => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "chip";
-      chip.title = SA.t("composition.swap_word", { word: word.word });
-      const label = document.createElement("span");
-      label.textContent = word.word;
-      chip.append(label);
-      if (word.reading && word.reading !== word.word) {
-        const reading = document.createElement("span");
-        reading.className = "chip-reading";
-        reading.textContent = word.reading;
-        chip.append(reading);
-      }
-      chip.addEventListener("click", () => swapWord(index));
-      wrap.append(chip);
-    });
-    if (state.drawn.length === 0) {
-      const empty = document.createElement("span");
-      empty.className = "placeholder-text";
-      empty.textContent = SA.t("composition.draw_prompt");
-      wrap.append(empty);
-    }
-  }
-
-  function renderGrammarChips() {
-    const wrap = $("grammar-chips");
-    wrap.replaceChildren();
-    state.drawnGrammar.forEach((item, index) => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "chip";
-      chip.title = SA.t("composition.swap_grammar", { grammar: item.pattern });
-      const label = document.createElement("span");
-      label.textContent = item.pattern;
-      chip.append(label);
-      if (item.connection) {
-        const connection = document.createElement("span");
-        connection.className = "chip-reading";
-        connection.textContent = item.connection;
-        chip.append(connection);
-      }
-      chip.addEventListener("click", () => swapGrammar(index));
-      wrap.append(chip);
-    });
-    if (state.drawnGrammar.length === 0) {
-      const empty = document.createElement("span");
-      empty.className = "placeholder-text";
-      empty.textContent = SA.t("composition.draw_prompt");
-      wrap.append(empty);
-    }
+  function feedbackBlock(label, value) {
+    const block = document.createElement("div");
+    block.className = "feedback-block";
+    const heading = document.createElement("span");
+    heading.className = "feedback-label";
+    heading.textContent = label;
+    const body = document.createElement("div");
+    body.textContent = value;
+    block.append(heading, body);
+    return block;
   }
 
   function renderFeedback() {
     const box = $("feedback");
+    box.replaceChildren();
     if (!state.feedback) {
       const placeholder = document.createElement("span");
       placeholder.className = "placeholder-text";
       placeholder.textContent = SA.t("composition.feedback_placeholder");
-      box.replaceChildren(placeholder);
+      box.append(placeholder);
       return;
     }
-    box.replaceChildren();
-    for (const [label, value] of [[SA.t("composition.corrected"), state.feedback.corrected], [SA.t("composition.evaluation"), state.feedback.evaluation]]) {
+    const feedback = state.feedback;
+    box.append(feedbackBlock(SA.t("composition.corrected"), feedback.corrected));
+    box.append(feedbackBlock(SA.t("composition.evaluation"), feedback.evaluation));
+    if (Array.isArray(feedback.corrections)) {
       const block = document.createElement("div");
       block.className = "feedback-block";
       const heading = document.createElement("span");
       heading.className = "feedback-label";
-      heading.textContent = label;
-      const body = document.createElement("div");
-      body.textContent = value;
-      block.append(heading, body);
+      heading.textContent = SA.t("composition.corrections");
+      block.append(heading);
+      if (!feedback.corrections.length) {
+        block.append(document.createTextNode(SA.t("composition.no_corrections")));
+      }
+      for (const item of feedback.corrections) {
+        const entry = document.createElement("div");
+        entry.className = "feedback-correction";
+        entry.textContent = item.original + " → " + item.revised + "\n" + item.explanation;
+        block.append(entry);
+      }
       box.append(block);
+      for (const [key, label] of [["unused_words", "composition.unused_words"], ["unused_grammar", "composition.unused_grammar"]]) {
+        box.append(feedbackBlock(SA.t(label), feedback[key].length ? feedback[key].join("、") : SA.t("composition.none")));
+      }
     }
   }
 
-  function paintSettings() {
-    for (const button of $("count-group").querySelectorAll("[data-count]")) {
-      button.classList.toggle("active", Number(button.dataset.count) === state.count);
-    }
-    for (const button of $("provider-group").querySelectorAll("[data-provider]")) {
-      button.classList.toggle("active", button.dataset.provider === state.provider);
-    }
-  }
-
-  function swapWord(index) {
-    const used = new Set(state.drawn.map((word) => word.id));
-    const pool = state.words.filter((word) => !used.has(word.id));
-    if (pool.length === 0) {
-      setStatus(SA.t("composition.no_other_words"), "error");
+  function swapItem(index, isGrammar) {
+    if (!state.loaded) return;
+    const selected = isGrammar ? state.drawnGrammar : state.drawn;
+    const all = isGrammar ? state.grammar : state.words;
+    const used = new Set(selected.map((item) => item.id));
+    const pool = all.filter((item) => !used.has(item.id));
+    if (!pool.length) {
+      setStatus(SA.t(isGrammar ? "composition.no_other_grammar" : "composition.no_other_words"), "error");
       return;
     }
-    state.drawn[index] = pool[Math.floor(Math.random() * pool.length)];
-    state.feedback = null;
-    state.feedbackLanguage = null;
+    selected[index] = pool[Math.floor(Math.random() * pool.length)];
     renderChips();
-    renderFeedback();
-    setStatus("");
-    saveState();
+    changed();
   }
 
-  function swapGrammar(index) {
-    const used = new Set(state.drawnGrammar.map((item) => item.id));
-    const pool = state.grammar.filter((item) => !used.has(item.id));
-    if (pool.length === 0) {
-      setStatus(SA.t("composition.no_other_grammar"), "error");
-      return;
-    }
-    state.drawnGrammar[index] = pool[Math.floor(Math.random() * pool.length)];
-    state.feedback = null;
-    state.feedbackLanguage = null;
-    renderChips();
-    renderFeedback();
-    setStatus("");
-    saveState();
-  }
-
-  function drawWords() {
-    if (state.words.length < state.count) {
-      setStatus(SA.t("composition.need_words", { count: state.count, available: state.words.length }), "error");
-      return;
-    }
-    const grammarCount = state.count === 5 ? 3 : 5;
-    if (state.grammar.length < grammarCount) {
-      setStatus(SA.t("composition.need_grammar", {
-        count: grammarCount,
-        available: state.grammar.length,
-      }), "error");
-      return;
-    }
-    const pool = state.words.slice();
+  function randomItems(items, count) {
+    const pool = items.slice();
     for (let index = pool.length - 1; index > 0; index -= 1) {
       const swap = Math.floor(Math.random() * (index + 1));
       [pool[index], pool[swap]] = [pool[swap], pool[index]];
     }
-    state.drawn = pool.slice(0, state.count);
-    const grammarPool = state.grammar.slice();
-    for (let index = grammarPool.length - 1; index > 0; index -= 1) {
-      const swap = Math.floor(Math.random() * (index + 1));
-      [grammarPool[index], grammarPool[swap]] = [grammarPool[swap], grammarPool[index]];
+    return pool.slice(0, count);
+  }
+
+  function drawItems() {
+    if (!state.loaded) {
+      setStatus(SA.t("composition.items_unavailable"), "error");
+      return;
     }
-    state.drawnGrammar = grammarPool.slice(0, grammarCount);
-    state.feedback = null;
-    state.feedbackLanguage = null;
-    $("comp-text").value = "";
-    updateCount();
+    const wordInput = $("word-count");
+    const grammarInput = $("grammar-count");
+    if (!wordInput.checkValidity() || !grammarInput.checkValidity() || !wordInput.value || !grammarInput.value) {
+      setStatus(SA.t("composition.invalid_counts"), "error");
+      return;
+    }
+    const wordCount = Number(wordInput.value);
+    const grammarCount = Number(grammarInput.value);
+    if (!wordCount && !grammarCount) {
+      setStatus(SA.t("composition.choose_items"), "error");
+      return;
+    }
+    if (state.words.length < wordCount) {
+      setStatus(SA.t("composition.need_words", { count: wordCount, available: state.words.length }), "error");
+      return;
+    }
+    if (state.grammar.length < grammarCount) {
+      setStatus(SA.t("composition.need_grammar", { count: grammarCount, available: state.grammar.length }), "error");
+      return;
+    }
+    state.drawn = randomItems(state.words, wordCount);
+    state.drawnGrammar = randomItems(state.grammar, grammarCount);
     renderChips();
-    renderFeedback();
-    setStatus("");
-    saveState();
-    $("comp-text").focus();
+    changed();
   }
 
   async function submit() {
     if (state.pending) return;
-    const grammarCount = state.count === 5 ? 3 : 5;
-    if (state.drawn.length !== state.count || state.drawnGrammar.length !== grammarCount) {
-      setStatus(SA.t("composition.draw_first"), "error");
+    if (state.mode === "challenge" && (!state.loaded || (!state.drawn.length && !state.drawnGrammar.length))) {
+      setStatus(SA.t(state.loaded ? "composition.draw_first" : "composition.items_unavailable"), "error");
       return;
     }
     const text = $("comp-text").value.trim();
@@ -235,31 +305,28 @@
       setStatus(SA.t("composition.write_first"), "error");
       return;
     }
-    state.pending = true;
+    const revision = state.revision;
     const feedbackLanguage = SA.language();
+    const body = {
+      words: state.mode === "challenge" ? state.drawn.map((item) => item.word) : [],
+      grammar_points: state.mode === "challenge" ? state.drawnGrammar.map((item) => ({
+        pattern: item.pattern, connection: item.connection, meaning: item.meaning,
+      })) : [],
+      text,
+      provider: "online",
+      language: feedbackLanguage,
+    };
+    state.pending = true;
     const button = $("submit-composition");
     SA.setBusy(button, true, SA.t("composition.marking"));
     setStatus(SA.t("composition.marking"));
-    state.feedback = null;
-    state.feedbackLanguage = null;
-    renderFeedback();
-    saveState();
     try {
-      const data = await SA.api("/api/ai/composition", {
-        method: "POST",
-        body: {
-          words: state.drawn.map((word) => word.word),
-          grammar_points: state.drawnGrammar.map((item) => ({
-            pattern: item.pattern,
-            connection: item.connection,
-            meaning: item.meaning,
-          })),
-          text: text,
-          provider: state.provider,
-          language: feedbackLanguage,
-        },
-      });
-      state.feedback = { corrected: data.corrected, evaluation: data.evaluation };
+      const data = await SA.api("/api/ai/composition", { method: "POST", body });
+      if (revision !== state.revision || feedbackLanguage !== SA.language()) {
+        setStatus(SA.t("composition.stale_feedback"), "error");
+        return;
+      }
+      state.feedback = data;
       state.feedbackLanguage = feedbackLanguage;
       renderFeedback();
       setStatus(SA.t("composition.marking_ready"), "ok");
@@ -272,69 +339,70 @@
     }
   }
 
+  function resolveItems(saved, all) {
+    const byId = new Map(all.map((item) => [item.id, item]));
+    return saved.map((item) => typeof item === "string" ? byId.get(item) : item).filter(Boolean);
+  }
+
   async function init() {
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (error) { saved = null; }
-    if (saved) {
-      if (saved.count === 5 || saved.count === 10) state.count = saved.count;
-      
+    try {
+      const stored = localStorage.getItem(KEY);
+      saved = JSON.parse(stored || sessionStorage.getItem(LEGACY_KEY) || "null");
+    } catch (error) {
+      storageError();
+    }
+    if (saved && typeof saved === "object") {
+      state.mode = saved.mode === "challenge" || (!saved.mode && Array.isArray(saved.drawn) && saved.drawn.length) ? "challenge" : "free";
+      state.drawn = Array.isArray(saved.drawn) ? saved.drawn : [];
+      state.drawnGrammar = Array.isArray(saved.drawnGrammar) ? saved.drawnGrammar : [];
+      $("word-count").value = saved.wordCount ?? saved.count ?? 5;
+      $("grammar-count").value = saved.grammarCount ?? (saved.count === 10 ? 5 : 3);
       if (typeof saved.text === "string") $("comp-text").value = saved.text;
       if (saved.feedbackLanguage === SA.language() && saved.feedback && typeof saved.feedback.corrected === "string" && typeof saved.feedback.evaluation === "string") {
         state.feedback = saved.feedback;
         state.feedbackLanguage = saved.feedbackLanguage;
       }
-      state.savedDrawn = Array.isArray(saved.drawn) ? saved.drawn : [];
-      state.savedDrawnGrammar = Array.isArray(saved.drawnGrammar) ? saved.drawnGrammar : [];
     }
-    paintSettings();
+    paintMode();
     updateCount();
+    renderChips();
     renderFeedback();
-
+    updateDrawNote();
+    if (saved) saveState();
+    for (const control of document.querySelectorAll("#mode-group button, #word-count, #grammar-count, #draw-words, #comp-text, #submit-composition")) {
+      control.disabled = false;
+    }
     try {
-      const [wordData, grammarData] = await Promise.all([
-        SA.api("/api/words"),
-        SA.api("/api/grammar"),
-      ]);
+      const [wordData, grammarData] = await Promise.all([SA.api("/api/words"), SA.api("/api/grammar")]);
       state.words = wordData.words;
       state.grammar = grammarData.items;
+      state.drawn = resolveItems(state.drawn, state.words);
+      state.drawnGrammar = resolveItems(state.drawnGrammar, state.grammar);
+      state.loaded = true;
+      renderChips();
+      updateDrawNote();
     } catch (error) {
+      $("draw-note").textContent = SA.t("composition.items_unavailable");
       SA.toast(error.message, "error");
     }
-    if (state.savedDrawn) {
-      const byId = new Map(state.words.map((word) => [word.id, word]));
-      state.drawn = state.savedDrawn.map((id) => byId.get(id)).filter(Boolean);
-    }
-    if (state.savedDrawnGrammar) {
-      const byId = new Map(state.grammar.map((item) => [item.id, item]));
-      state.drawnGrammar = state.savedDrawnGrammar.map((id) => byId.get(id)).filter(Boolean);
-    }
-    renderChips();
-    updateDrawNote();
   }
 
-  $("count-group").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-count]");
-    if (!button) return;
-    state.count = Number(button.dataset.count);
-    paintSettings();
-    updateDrawNote();
-    saveState();
+  $("mode-group").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-mode]");
+    if (!button || button.dataset.mode === state.mode) return;
+    state.mode = button.dataset.mode;
+    paintMode();
+    changed();
   });
-
-  $("provider-group").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-provider]");
-    if (!button) return;
-    state.provider = button.dataset.provider;
-    paintSettings();
-    saveState();
-  });
-
-  $("draw-words").addEventListener("click", drawWords);
+  for (const id of ["word-count", "grammar-count"]) {
+    $(id).addEventListener("input", saveState);
+  }
+  $("draw-words").addEventListener("click", drawItems);
   $("submit-composition").addEventListener("click", submit);
   $("comp-text").addEventListener("input", () => {
     updateCount();
-    saveState();
+    changed();
   });
-
   SA.ready.then(init);
 })();

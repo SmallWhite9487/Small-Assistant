@@ -100,6 +100,9 @@
         <a class="nav-link {{ 'active' if page == 'conjugation' }}" href="/conjugation">
           <svg class="icon"><use href="#i-swap"/></svg><span data-i18n="nav.conjugation">Conjugation</span>
         </a>
+        <a class="nav-link {{ 'active' if page == 'conjugation_overview' }}" href="/conjugation-overview">
+          <svg class="icon"><use href="#i-swap"/></svg><span data-i18n="overview.title">Conjugation overview</span>
+        </a>
       </nav>
 
       <div class="sidebar-foot">
@@ -143,6 +146,7 @@
       <div class="page">
         {% block content %}{% endblock %}
       </div>
+      {% include "_footer.html" %}
     </main>
   </div>
 

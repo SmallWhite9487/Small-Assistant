@@ -60,12 +60,15 @@ def _godan(base: str) -> dict[str, str]:
         ta, te = "っ", "っ"
     ta_ending = "だ" if last in _VOICED_TA or (last == "ぐ") else "た"
     te_ending = "で" if ta_ending == "だ" else "て"
-    return dict(zip(FORMS, (
+    forms = dict(zip(FORMS, (
         stem + masu + "ます", stem + nai + "ない", stem + ta + ta_ending,
         stem + te + te_ending, stem + potential + "る", stem + volitional + "う",
         stem + imperative, stem + conditional + "ば", stem + nai + "れる",
         stem + nai + "せる",
     )))
+    if base in ("ある", "有る"):
+        forms["ない形"] = "ない"
+    return forms
 
 
 def conjugate(text: str) -> tuple[str, dict[str, str]] | None:

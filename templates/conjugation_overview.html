@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow" data-i18n="nav.tools">Tools</p>
+    <h1 class="page-title" data-i18n="overview.title">Conjugation overview</h1>
+    <p class="page-sub" data-i18n="overview.subtitle">Compare forms of verbs and adjectives from your word list. Automatic results may need checking.</p>
+  </div>
+  <div class="head-actions">
+    <div class="segmented" id="overview-mode" role="group" data-i18n-aria-label="overview.word_type">
+      <button class="seg-btn active" type="button" data-mode="verb" aria-pressed="true" data-i18n="conjugation.verb">Verb</button>
+      <button class="seg-btn" type="button" data-mode="adjective" aria-pressed="false" data-i18n="overview.adjective">Adjective</button>
+    </div>
+  </div>
+</div>
+<div class="toolbar">
+  <label class="search-box">
+    <svg class="icon"><use href="#i-search"/></svg>
+    <input class="input" id="overview-search" type="search" maxlength="200" placeholder="Search words, readings or meanings" data-i18n-placeholder="overview.search" data-i18n-aria-label="overview.search">
+  </label>
+</div>
+<div class="table-card">
+  <div class="table-scroll overview-scroll" id="overview-scroll" tabindex="0">
+    <table class="overview-table">
+      <thead><tr id="overview-head"></tr></thead>
+      <tbody id="overview-rows"></tbody>
+    </table>
+  </div>
+  <div class="empty" id="overview-empty" hidden>
+    <span class="empty-icon"><svg class="icon"><use href="#i-search"/></svg></span>
+    <h3 data-i18n="overview.empty">No matching words</h3>
+    <p data-i18n="overview.empty_help">Try another search or add words with the correct part of speech.</p>
+  </div>
+  <div class="table-foot">
+    <span id="overview-status" role="status" data-i18n="home.loading">Loading…</span>
+    <div id="overview-pagination" hidden>
+      <button class="btn sm" id="overview-prev" type="button" data-i18n="review.previous">Previous</button>
+      <span id="overview-position"></span>
+      <button class="btn sm" id="overview-next" type="button" data-i18n="review.next">Next</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/conjugation_overview.js') }}"></script>
+{% endblock %}

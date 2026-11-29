@@ -26,10 +26,10 @@
     })();
   </script>
   <style>
-    body { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; margin: 0; }
+    body { display: flex; flex-direction: column; align-items: center; min-height: 100vh; min-height: 100dvh; margin: 0; }
     .login-card { width: min(380px, 92vw); padding: 32px; border-radius: 16px;
       background: var(--surface, #fff); border: 1px solid var(--border, #d7e2da);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, .08); }
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .08); margin: auto 0; }
     .login-card h1 { margin: 12px 0 4px; font-size: 1.4rem; }
     .login-card p { margin: 0 0 20px; opacity: .7; }
     .login-card input[type=password] { width: 100%; box-sizing: border-box; padding: 12px 14px;
@@ -52,5 +52,6 @@
     {% if error %}<div class="login-error" role="alert">{{ error }}</div>{% endif %}
     <button type="submit">Sign in</button>
   </form>
+  {% include "_footer.html" %}
 </body>
 </html>
