@@ -5,7 +5,7 @@ import unicodedata
 
 from modules.conjugation import (
     ADJECTIVE_GROUPS, ADJECTIVE_HELP, BASE_HELP, FORM_HELP, VERB_GROUPS,
-    conjugate, conjugate_adjective,
+    conjugate, conjugate_adjective, verb_group,
 )
 
 
@@ -46,6 +46,11 @@ class ConjugationService:
     def overview(words: list[dict[str, str]], mode: str, query: str, page: int) -> dict:
         groups = VERB_GROUPS if mode == "verb" else ADJECTIVE_GROUPS
         columns = [name for _, names in groups for name in names]
+        column_groups = [
+            group_index
+            for group_index, (_, names) in enumerate(groups)
+            for _ in names
+        ]
         normalized_query = unicodedata.normalize("NFKC", query.strip()).casefold()
         selected = []
         for word in words:
@@ -69,6 +74,12 @@ class ConjugationService:
                 tag in {"adj", "adjective", "adj-i", "adj-na"} for tag in tags
             )
             result = ConjugationService.payload(text, 0 if mode == "verb" else 1) if text and len(text) <= 100 and not prenominal_only else {"recognized": False}
+            kind = result.get("kind") or ""
+            adjective_type = (
+                "i" if kind == "い-adjective" or "adj-i" in tags
+                else "na" if kind.startswith("な-adjective") or "adj-na" in tags
+                else ""
+            )
             forms = {
                 form["name"]: form["value"]
                 for group in result.get("groups", [])
@@ -81,6 +92,16 @@ class ConjugationService:
                 "meaning": word.get("meaning", ""),
                 "recognized": result["recognized"],
                 "base": result.get("base", ""),
+                "verb_group": verb_group(text) if mode == "verb" and result["recognized"] else None,
+                "adjective_type": adjective_type,
                 "forms": forms,
             })
-        return {"columns": columns, "rows": rows, "total": len(selected), "page": page, "pages": pages}
+        return {
+            "columns": columns,
+            "column_groups": column_groups,
+            "group_titles": [title for title, _ in groups],
+            "rows": rows,
+            "total": len(selected),
+            "page": page,
+            "pages": pages,
+        }

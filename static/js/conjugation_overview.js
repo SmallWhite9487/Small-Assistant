@@ -20,7 +20,39 @@
     $("overview-pagination").hidden = true;
   }
 
+  function renderLegend(data) {
+    const legend = $("overview-legend");
+    legend.replaceChildren();
+    const entries = state.mode === "verb"
+      ? [
+        ...[1, 2, 3].map((number) => ({
+          key: "overview-verb-group-" + number,
+          label: SA.t("overview.verb_class", { number, name: SA.t("overview.verb_class_name_" + number) }),
+        })),
+        ...data.group_titles.map((title, index) => ({
+          key: "overview-form-section-" + index,
+          label: SA.t("overview.form_group", { number: index + 1, title: SA.t("conjugation.group." + title) }),
+        })),
+      ]
+      : [
+        { key: "overview-adjective-i", label: SA.t("overview.adjective_i") },
+        { key: "overview-adjective-na", label: SA.t("overview.adjective_na") },
+      ];
+    for (const entry of entries) {
+      const item = document.createElement("span");
+      item.className = "overview-legend-item";
+      const swatch = document.createElement("span");
+      swatch.className = "overview-legend-swatch " + entry.key;
+      swatch.setAttribute("aria-hidden", "true");
+      const label = document.createElement("span");
+      label.textContent = entry.label;
+      item.append(swatch, label);
+      legend.append(item);
+    }
+  }
+
   function render(data) {
+    renderLegend(data);
     const head = $("overview-head");
     head.replaceChildren();
     for (const name of [SA.t("overview.dictionary_form"), SA.t("home.meaning"), ...data.columns]) {
@@ -36,6 +68,9 @@
       const wordCell = document.createElement("td");
       const word = document.createElement("span");
       word.className = "overview-word";
+      if (state.mode === "verb" && item.verb_group) {
+        wordCell.classList.add("overview-verb-group-" + item.verb_group);
+      }
       const base = item.recognized && item.base ? item.base : item.word;
       word.textContent = base;
       wordCell.append(word);
@@ -62,11 +97,20 @@
       tr.append(wordCell);
       const meaning = document.createElement("td");
       meaning.className = "overview-meaning";
+      if (state.mode === "verb" && item.verb_group) {
+        meaning.classList.add("overview-verb-group-" + item.verb_group);
+      }
       meaning.textContent = item.meaning || "—";
       tr.append(meaning);
-      for (const name of data.columns) {
+      for (const [index, name] of data.columns.entries()) {
         const cell = document.createElement("td");
         cell.textContent = item.forms[name] || "—";
+        const groupIndex = data.column_groups[index];
+        if (state.mode === "verb" && Number.isInteger(groupIndex)) {
+          cell.classList.add("overview-group-" + groupIndex);
+        } else if (state.mode === "adjective" && item.adjective_type) {
+          cell.classList.add("overview-adjective-" + item.adjective_type);
+        }
         tr.append(cell);
       }
       rows.append(tr);

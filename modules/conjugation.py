@@ -71,6 +71,25 @@ def _godan(base: str) -> dict[str, str]:
     return forms
 
 
+def verb_group(text: str) -> int | None:
+    """Return the standard Japanese verb class: godan=1, ichidan=2, irregular=3."""
+    text = text.strip()
+    if text == "す" or text.endswith("する") or text == "くる" or text.endswith("来る"):
+        return 3
+    for token in _tokenize(text):
+        if not token.part_of_speech.startswith("動詞"):
+            continue
+        kind = token.infl_type or ""
+        if "サ変" in kind or "カ変" in kind:
+            return 3
+        if "一段" in kind:
+            return 2
+        if "五段" in kind:
+            return 1
+        return None
+    return None
+
+
 def conjugate(text: str) -> tuple[str, dict[str, str]] | None:
     """Return (dictionary form, forms) for a verb in any inflection, or None."""
     text = text.strip()

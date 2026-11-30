@@ -3,7 +3,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from app import create_app
-from modules.conjugation import conjugate
+from modules.conjugation import conjugate, verb_group
 from web_services.conjugation import ConjugationService
 
 
@@ -26,14 +26,19 @@ class ConjugationOverviewTests(unittest.TestCase):
         verbs = ConjugationService.overview(self.words, "verb", "", 1)
         self.assertEqual([row["word"] for row in verbs["rows"]], ["食べる", "!!!"])
         self.assertEqual(verbs["rows"][0]["forms"]["て形"], "食べて")
+        self.assertEqual(verbs["column_groups"], [0, 0, 0, 0, 1, 1, 1, 1, 2, 2])
+        self.assertEqual(verbs["group_titles"], ["Everyday", "Meaning & intent", "Voice"])
         self.assertFalse(verbs["rows"][1]["recognized"])
         self.assertEqual(verbs["rows"][1]["forms"], {})
 
         adjectives = ConjugationService.overview(self.words, "adjective", "", 1)
         self.assertEqual([row["word"] for row in adjectives["rows"]], ["高い", "静か", "大きな"])
         self.assertEqual(adjectives["rows"][0]["forms"]["否定形"], "高くない")
+        self.assertEqual(adjectives["rows"][0]["adjective_type"], "i")
         self.assertEqual(adjectives["rows"][1]["forms"]["て形"], "静かで")
+        self.assertEqual(adjectives["rows"][1]["adjective_type"], "na")
         self.assertFalse(adjectives["rows"][2]["recognized"])
+        self.assertEqual(adjectives["rows"][2]["adjective_type"], "")
         self.assertEqual(adjectives["rows"][2]["forms"], {})
 
     def test_search_and_pagination(self):
@@ -50,6 +55,14 @@ class ConjugationOverviewTests(unittest.TestCase):
         result = conjugate("ある")
         self.assertIsNotNone(result)
         self.assertEqual(result[1]["ない形"], "ない")
+
+    def test_japanese_verb_group_classification(self):
+        self.assertEqual(verb_group("書く"), 1)
+        self.assertEqual(verb_group("食べる"), 2)
+        self.assertEqual(verb_group("勉強する"), 3)
+        self.assertEqual(verb_group("来る"), 3)
+        verbs = ConjugationService.overview(self.words, "verb", "", 1)
+        self.assertEqual(verbs["rows"][0]["verb_group"], 2)
 
     def test_api_validation_and_isolated_vocabulary(self):
         app = create_app({"TESTING": True, "SECRET_KEY": "test"}, {"words": SimpleNamespace(all=lambda: self.words)})

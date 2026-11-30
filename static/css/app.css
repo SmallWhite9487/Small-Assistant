@@ -584,6 +584,17 @@ a { color: inherit; text-decoration: none; }
 .overview-table .overview-meaning { min-width: 150px; max-width: 280px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .overview-table .overview-reading, .overview-table .overview-unavailable { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
 .overview-table .overview-unavailable { color: var(--warn); }
+.overview-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: -10px 0 16px; color: var(--muted); font-size: 12px; }
+.overview-legend-item { display: inline-flex; align-items: center; gap: 7px; }
+.overview-legend-swatch { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--line); border-radius: 4px; }
+.overview-form-section-0 { background-color: color-mix(in srgb, var(--accent-soft) 72%, var(--surface)); }
+.overview-form-section-1 { background-color: color-mix(in srgb, var(--ok-soft) 72%, var(--surface)); }
+.overview-form-section-2 { background-color: color-mix(in srgb, var(--warn-soft) 72%, var(--surface)); }
+.overview-adjective-i { background-color: color-mix(in srgb, var(--accent-soft) 72%, var(--surface)); }
+.overview-adjective-na { background-color: color-mix(in srgb, var(--wrong-soft) 72%, var(--surface)); }
+.overview-table td.overview-verb-group-1, .overview-legend-swatch.overview-verb-group-1 { background-color: color-mix(in srgb, var(--accent-soft) 55%, var(--accent) 45%); }
+.overview-table td.overview-verb-group-2, .overview-legend-swatch.overview-verb-group-2 { background-color: color-mix(in srgb, var(--warn-soft) 55%, var(--warn) 45%); }
+.overview-table td.overview-verb-group-3, .overview-legend-swatch.overview-verb-group-3 { background-color: color-mix(in srgb, var(--wrong-soft) 55%, var(--wrong) 45%); }
 .data-table { width: 100%; border-collapse: collapse; min-width: 860px; }
 .data-table th {
   position: sticky;
