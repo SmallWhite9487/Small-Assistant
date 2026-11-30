@@ -315,7 +315,6 @@ b88e0433-2a8c-4f1f-9033-d4af3fa48082,付ける,つける,to attach / to add,v,N4
 dc03c447-6ecc-46d7-8d20-82aff6320402,動画,どうが,video,n,N4,,False,2026-10-23
 3b7a16e5-a607-4509-b82f-5e78ea17a5d5,語彙,ごい,vocabulary,n,N3,,False,2026-10-23
 3dee99ea-158f-49e0-8312-70d98baef49e,嫌い,きらい,"dislike, hate",na-adj,N5,,False,2026-10-23
-a5bd3fe0-ba45-44a5-8aa3-4ce1c977dedc,下手,へた,unskillful,adj,N5,,False,2026-10-23
 d77c504f-1c96-409d-b97d-6d491d735cf3,ダンス,だんす,dance,n,N4,,False,2026-10-23
 17ec7a18-8b13-45b6-a391-ad9861d95c5b,字,じ,character / letter,n,N5,,False,2026-10-23
 bbde7861-800e-4d60-9327-8cfac6f10570,細かい,こまかい,small / detailed,adj,N4,,False,2026-10-23
@@ -557,7 +556,6 @@ f01b5355-a3c3-44fc-8c8c-2ba6f7b5dfd5,現在,げんざい,present / current,n,N4,
 f43f53a1-998d-4f48-b60b-d261a655251f,場所,ばしょ,place / location,n,N4,,False,2026-10-26
 962d362d-2f0f-4fbe-97ee-aae76844a059,保護者,ほごしゃ,guardian,n,N3,,False,2026-10-26
 ed2b6b20-5cdc-41e8-b4b8-fe3c3c1d2c38,子供,こども,child,n,N5,,False,2026-10-26
-ebae8553-0763-4efb-a2bd-5c9c89d79a9a,大人,おとな,adult,n,N4,,False,2026-10-26
 733c7035-de67-4444-8852-d561106d101f,困難,こんなん,difficult,adj,N3,,False,2026-10-26
 16c791f8-7ace-423a-90b9-fe8108507ea6,蜂,はち,bee,n,N3,,False,2026-10-26
 c89520c7-feaa-4c82-baa6-59ded6c8133a,はちみつ,はちみつ,honey,n,N3,,False,2026-10-26
@@ -634,7 +632,6 @@ ddf347cc-3cb2-4f4b-bed5-9774d3c1d16c,石,いし,stone,n,N5,,False,2026-10-28
 c88db489-f6fd-4b44-a022-597b2bae36f0,岩石,がんせき,rock,n,N3,,False,2026-10-28
 3cba8578-443c-4d4f-80f2-01c0632c3414,幸せ,しあわせ,happiness,n,N4,,False,2026-10-28
 40b0aa25-0763-4c70-bba0-4c79d3fcdba7,数字,すうじ,number,n,N5,,False,2026-10-28
-13ddb9ed-097f-4d28-9175-457d935436c9,兄弟,きょうだい,siblings,n,N5,,False,2026-10-28
 53a66c9e-f28a-4886-8309-47116bd856c3,その他,そのほか,"the rest, the others",n,N4,,False,2026-10-28
 af6d0617-474e-45c9-8b3b-3b584bb72f69,数量,すうりょう,quantity,n,N3,,False,2026-10-28
 c101bb3a-5cb7-42e1-a14d-6e6dc0308da3,切手,きって,postage stamp,n,N5,,False,2026-10-28
@@ -877,7 +874,6 @@ e6d65dd7-0f42-499f-94ba-2a36456203ff,替わり,かわり,"substitute, taking the
 17b19c1b-455b-4a81-9e38-a778fa880c70,造る,つくる,"to build, to construct (large scale)",v,N3,,False,2026-11-10
 f81a48eb-d9c7-4fac-b396-33f41ee481dd,売る,うる,to sell,v,N5,,False,2026-11-10
 de698aa2-7858-4829-bd2a-3352911595f3,知る,しる,to know,v,N5,,False,2026-11-10
-c98edd08-8dc1-450c-a9c6-e37a5a0e3f0a,住む,すむ,"to live, to reside",v,N5,,False,2026-11-10
 5e3c9407-96c5-4836-93e6-e2d5fdeb4e1a,資料,しりょう,"data, materials, document",n,N3,,False,2026-11-10
 5d58cf37-2479-4a54-9dac-4811e6e2a6f8,カタログ,カタログ,catalog,n,N3,,False,2026-11-10
 0622b9ba-3487-4dc8-91a8-8ce2d4a82a43,時刻表,じこくひょう,timetable,n,N3,,False,2026-11-10
@@ -918,7 +914,6 @@ e4e91e47-7ffe-41d0-ac68-81f0345244ed,背,せ,"back, height",n,N3,,False,2026-11-
 53914775-a873-4f69-804f-c52ef52c61f0,サービス,サービス,service,n,N3,,False,2026-11-13
 10fa7bc5-dab6-42fc-83f8-00514bde35ee,ジョギング,ジョギング,jogging,n,N5,,False,2026-11-13
 404f3b05-efd2-4ddb-8b7b-44355f3f245d,シャワー,シャワー,shower,n,N5,,False,2026-11-13
-2ad2430d-1951-4253-92b1-1d097c636540,緑,みどり,"green, greenery",n,N4,,False,2026-11-13
 82316a78-5c23-40a1-b48f-f5318126f664,神社,じんじゃ,shrine,n,N4,,False,2026-11-13
 b03824a7-6a31-4891-98ae-50285b197551,凄い,すごい,"amazing, terrible",adj,N4,,False,2026-11-13
 e7a925fe-17dc-429e-be95-0c2af11958ba,お引き出し,おひきだし,withdrawal,n,N3,,False,2026-11-13
@@ -953,7 +948,6 @@ b983c6ee-a84e-435a-a30d-a1dded46f509,大切,たいせつ,important,adj,N5,,False
 8d3c9a2d-522c-4e78-b2a4-9947ab235773,危ない,あぶない,dangerous,adj,N5,,False,2026-11-16
 87f3f1c0-3a87-42aa-bd51-81bc9d3cd5e8,禁煙,きんえん,no smoking,n,N4,,False,2026-11-16
 2bc32b00-fa65-474a-b9f0-dd208c09fa3c,病気,びょうき,"illness, sickness",n,N5,,False,2026-11-16
-143eda9d-c42c-46ca-82a3-72566e977e78,上着,うわぎ,"jacket, coat",n,N3,,False,2026-11-16
 ea24bc8a-2eda-4519-bfec-9fc41fbf2f89,下着,したぎ,underwear,n,N3,,False,2026-11-16
 c77e68b4-cf95-4533-9f82-dccef34d828a,履く,はく,to wear (on feet/legs),v,N5,,False,2026-11-16
 87db0c7b-c482-437f-95bb-6db1d092aa2c,風邪,かぜ,cold (illness),n,N5,,False,2026-11-16
@@ -1013,3 +1007,33 @@ ac2d397d-8ab2-4f99-a337-6ac9308e00db,逸脱,いつだつ,deviation,n,N1,,False,2
 0bc0b49e-7ed1-4e42-b2c2-b0e750493a65,脱落,だつらく,omission or dropping out,n,N2,,False,2026-11-29
 6e2f188b-1c7f-4a55-bcb1-640a555cf85a,逸する,いっする,to miss or deviate,v,N1,,False,2026-11-29
 09016709-f461-4545-8b25-44997a71578d,する,する,to do,v,N5,,False,2026-11-30
+60147103-c7f5-49fc-a2c7-62c3930fcb53,町内,ちょうない,within a town or neighborhood,n,N3,,False,2026-11-30
+a5aec19f-f5bb-47e6-9b38-66acb7a7ee5d,大真似,おおまね,great imitation,n,,,False,2026-11-30
+171f3f5e-b42a-4cff-afa0-ec43b34cc123,大人,おとな,adult,n,N5,,False,2026-11-30
+c540e73c-dadb-4663-9f0b-d5d3d0a05a2c,小鳥,ことり,small bird,n,N4,,False,2026-11-30
+bef7cff2-ce63-4b58-97db-b18bda8f5be9,小学校,しょうがっこう,elementary school,n,N5,,False,2026-11-30
+001c5244-ebe2-40b2-a4ae-222c118d5667,有無,うむ,existence or non-existence; presence or absence,n,N2,,False,2026-11-30
+9951b236-161e-4a4f-abb6-c9d5a561c44d,冷静,れいせい,calm; cool-headed,adj,N2,,False,2026-11-30
+1d8003a5-866f-4df4-8c13-ab6292f4a65b,緑茶,りょくちゃ,green tea,n,N3,,False,2026-11-30
+b8b50b34-54b3-422c-9643-da0879e560fe,緑,みどり,green,n,N3,,False,2026-11-30
+5991823e-4b1e-4668-a70e-8399003a8004,兄弟,きょうだい,siblings,n,N4,,False,2026-11-30
+29c85b6d-a417-4665-aecd-11146aa120b5,住む,すむ,"to live, to reside",v,N5,,False,2026-11-30
+06d5ec0c-0046-4d87-9c62-a2687a3dbc66,姉妹,しまい,sisters,n,N4,,False,2026-11-30
+22bae1be-3881-488a-ac20-ffd74d04c0c4,上がる,あがる,"to go up, to rise, to enter (a house)",v,N4,,False,2026-11-30
+70f77dca-6838-480a-bf7c-056f09433930,上着,うわぎ,"jacket, coat, outer garment",n,N3,,False,2026-11-30
+337a7b7a-e66e-4233-a211-e390d24b442f,下がる,さがる,"to go down, to hang, to drop",v,N4,,False,2026-11-30
+44327ef7-3246-4e65-90e1-19e61b42713d,下手,へた,"unskillful, poor at",adj,N5,,False,2026-11-30
+8b001993-2762-4f75-a842-688119a0c1cd,成人,せいじん,adult,n,N2,,False,2026-11-30
+1a7c2251-3568-4d85-bf08-87fd6f5aa511,鳴く,なく,to chirp/sing (of animals),v,N4,,False,2026-11-30
+06d6e27d-ec99-4763-80ce-ecf07395d0d6,中学校,ちゅうがっこう,junior high school,n,N5,,False,2026-11-30
+ab84b04c-22d3-4147-b0aa-537423fff20b,穏やか,おだやか,gentle/calm,adj-na,N2,,False,2026-11-30
+64de8a23-5b42-4a2d-a18e-299694dbfd7e,引っ越す,ひっこす,to move house,v,N4,,False,2026-11-30
+96f0680d-0390-4cee-8bef-05003cffff9f,得意,とくい,"strong at, proud of",adj-na,N4,,False,2026-11-30
+26864b93-c580-4e86-89aa-fd8568ca90d0,未成年,みせいねん,minor,n,N2,,False,2026-11-30
+65e00711-9053-4557-aa56-328255181518,泣く,なく,to cry,v,N5,,False,2026-11-30
+487bf544-de3a-464b-a6a6-f1cda52e6476,中学生,ちゅうがくせい,junior high school student,n,N5,,False,2026-11-30
+c9c0927e-ee5f-48ad-92fc-7048c451b40b,平穏,へいおん,peaceful,adj-na,N2,,False,2026-11-30
+2016b2a0-7e29-4fee-841d-994411e23995,荒い,あらい,rough,adj,N3,,False,2026-11-30
+3961ea86-2b10-4641-93b8-c4cda0112a76,転居,てんきょ,moving/change of address,n,N2,,False,2026-11-30
+5f02f2c8-6ce2-4edf-8e5e-2a88236c32cf,修理,,,,N3,,False,2026-11-30
+53824de6-b327-44a3-ac96-aa11695ec855,着物,,,,N4,,False,2026-11-30
