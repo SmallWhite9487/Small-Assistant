@@ -4,6 +4,7 @@ from flask import Blueprint, current_app as app, jsonify, request
 
 from web_services.ai import AIChecker
 from web_services.common import ApiError
+from web_services.composition import used_words
 from web_services.conjugation import ConjugationService
 from web_services.translation import MachineTranslationService
 from .common import body, notes, words
@@ -33,6 +34,11 @@ def api_locale(language: str):
 @bp.post("/api/ai/composition")
 def api_ai_composition():
     return jsonify(AIChecker.composition(body()))
+
+
+@bp.post("/api/composition/used-words")
+def api_composition_used_words():
+    return jsonify(used_words(body()))
 
 @bp.post("/api/ai/note")
 def api_ai_note():

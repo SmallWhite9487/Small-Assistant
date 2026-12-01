@@ -233,3 +233,6 @@ weights.csv
 tests/*
 !tests/test_composition.py
 !tests/test_conjugation_overview.py
+!tests/test_revision.js
+!tests/test_composition.js
+!tests/test_composition_usage.py

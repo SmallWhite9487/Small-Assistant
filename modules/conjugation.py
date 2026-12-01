@@ -22,7 +22,7 @@ _VOICED_TA = {"ぐ", "む", "ぶ", "ぬ"}
 _tokenizer: Tokenizer | None = None
 
 
-def _tokenize(text: str):
+def tokenize(text: str):
     global _tokenizer
     if _tokenizer is None:
         _tokenizer = Tokenizer()
@@ -76,7 +76,7 @@ def verb_group(text: str) -> int | None:
     text = text.strip()
     if text == "す" or text.endswith("する") or text == "くる" or text.endswith("来る"):
         return 3
-    for token in _tokenize(text):
+    for token in tokenize(text):
         if not token.part_of_speech.startswith("動詞"):
             continue
         kind = token.infl_type or ""
@@ -100,7 +100,7 @@ def conjugate(text: str) -> tuple[str, dict[str, str]] | None:
     if text.endswith("来る") or text == "くる":
         return text, _kuru(text[:-2] if text.endswith("来る") else "")
 
-    tokens = _tokenize(text)
+    tokens = tokenize(text)
     for index, token in enumerate(tokens):
         if not token.part_of_speech.startswith("動詞"):
             continue
@@ -130,7 +130,7 @@ def conjugate_adjective(text: str) -> tuple[str, str, dict[str, str]] | None:
     text = text.strip()
     if not text:
         return None
-    tokens = _tokenize(text)
+    tokens = tokenize(text)
     if not tokens:
         return None
     first = tokens[0]

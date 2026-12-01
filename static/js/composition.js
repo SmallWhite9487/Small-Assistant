@@ -3,12 +3,14 @@
 
   const KEY = "sa.composition.v2";
   const LEGACY_KEY = "sa.composition";
+  const CATEGORIES = ["adj", "n", "v", "adv"];
   const state = {
     mode: "free",
     words: [],
     grammar: [],
     drawn: [],
     drawnGrammar: [],
+    wordCounts: new Map(CATEGORIES.map((category) => [category, category === "n" ? "5" : "0"])),
     feedback: null,
     feedbackLanguage: null,
     loaded: false,
@@ -23,6 +25,10 @@
   tooltip.hidden = true;
   document.body.append(tooltip);
   let tooltipOwner = null;
+  let wordHighlights = [];
+  let grammarHighlights = [];
+  let usageTimer = null;
+  let usageRevision = 0;
 
   function positionTooltip() {
     if (!tooltipOwner || tooltip.hidden) return;
@@ -81,7 +87,7 @@
         mode: state.mode,
         drawn: state.drawn,
         drawnGrammar: state.drawnGrammar,
-        wordCount: $("word-count").value,
+        wordCounts: Object.fromEntries(state.wordCounts),
         grammarCount: $("grammar-count").value,
         text: $("comp-text").value,
         feedback: state.feedback,
@@ -123,11 +129,238 @@
       : SA.t("composition.loading_items");
   }
 
-  function renderGroup(id, items, isGrammar) {
-    hideTooltip();
-    const wrap = $(id);
+  function categoryKey(word) {
+    const tags = (word.part_of_speech || "").trim().toLowerCase().split(/[\s,;/|]+/);
+    if (tags.some((tag) => tag === "adj" || tag === "adjective" || tag === "na-adj" || tag === "i-adj" || tag.startsWith("adj-"))) return "adj";
+    if (tags.some((tag) => ["n", "noun", "exp", "expression", "vs"].includes(tag))) return "n";
+    if (tags.some((tag) => ["v", "verb", "v1", "vi", "vt"].includes(tag) || tag.startsWith("v5"))) return "v";
+    if (tags.some((tag) => tag === "adv" || tag === "adverb")) return "adv";
+    return "n";
+  }
+
+  function restoreWordCounts(saved) {
+    const counts = new Map(CATEGORIES.map((category) => [category, "0"]));
+    const oldCounts = saved.wordCounts && typeof saved.wordCounts === "object" && !Array.isArray(saved.wordCounts)
+      ? Object.entries(saved.wordCounts)
+      : [["any", saved.wordCount ?? saved.count ?? 5]];
+    let needsReview = false;
+    for (const [key, value] of oldCounts) {
+      const category = CATEGORIES.includes(key) ? key : key.startsWith("pos:")
+        ? categoryKey({ part_of_speech: key.slice(4) }) : null;
+      const target = category || "n";
+      const count = Number(value);
+      if (!category && value !== "0" && value !== 0) needsReview = true;
+      if (value === "" || !Number.isInteger(count) || count < 0) {
+        counts.set(target, "");
+        needsReview = true;
+      } else if (counts.get(target) !== "") {
+        counts.set(target, String(Number(counts.get(target)) + count));
+      }
+    }
+    state.wordCounts = counts;
+    return needsReview;
+  }
+
+  function updateWordTotal() {
+    const total = [...state.wordCounts.values()].reduce((sum, value) => {
+      const count = Number(value);
+      return sum + (Number.isInteger(count) && count >= 0 ? count : 0);
+    }, 0);
+    $("word-count-total").textContent = SA.t("composition.word_total", { count: total });
+  }
+
+  function renderWordCounts() {
+    const wrap = $("word-counts");
     wrap.replaceChildren();
-    const visibleItems = items.filter((item) => item && typeof item === "object");
+    for (const key of CATEGORIES) {
+      const label = document.createElement("label");
+      label.className = "composition-count";
+      const description = document.createElement("span");
+      description.className = "composition-count-label";
+      const name = document.createElement("strong");
+      name.textContent = key;
+      const available = document.createElement("small");
+      const count = state.words.filter((word) => categoryKey(word) === key).length;
+      available.textContent = SA.t("composition.category_available", { count });
+      description.append(name, available);
+      const input = document.createElement("input");
+      input.className = "input";
+      input.type = "number";
+      input.min = "0";
+      input.max = "50";
+      input.step = "1";
+      input.value = state.wordCounts.get(key);
+      input.disabled = !state.loaded;
+      input.addEventListener("input", () => {
+        state.wordCounts.set(key, input.value);
+        updateWordTotal();
+        setDrawStatus("");
+        saveState();
+      });
+      label.append(description, input);
+      wrap.append(label);
+    }
+    updateWordTotal();
+  }
+
+  function setDrawStatus(message) {
+    $("draw-status").textContent = message || "";
+    $("draw-status").hidden = !message;
+  }
+
+  function createItem(item, index, isGrammar) {
+    const name = isGrammar ? item.pattern : item.word;
+    const detail = isGrammar ? "" : item.reading;
+    const group = document.createElement("span");
+    group.className = "composition-item";
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chip composition-chip";
+    const fields = (isGrammar
+      ? [["grammar.connection", item.connection]]
+      : [["home.meaning", item.meaning], ["word.part_of_speech", item.part_of_speech]])
+      .filter(([, value]) => typeof value === "string" && value.trim())
+      .map(([label, value]) => [label, value.trim()]);
+    if (fields.length) {
+      chip.setAttribute("aria-describedby", tooltip.id);
+      chip.addEventListener("pointerenter", () => showTooltip(chip, fields));
+      chip.addEventListener("focus", () => showTooltip(chip, fields));
+      chip.addEventListener("pointerleave", (event) => {
+        if (!tooltip.contains(event.relatedTarget) && document.activeElement !== chip) hideTooltip();
+      });
+      chip.addEventListener("blur", () => {
+        if (!chip.matches(":hover") && !tooltip.matches(":hover")) hideTooltip();
+      });
+    }
+    const label = document.createElement("span");
+    label.textContent = name;
+    chip.append(label);
+    if (detail && detail !== name) {
+      const reading = document.createElement("span");
+      reading.className = "chip-reading";
+      reading.textContent = detail;
+      chip.append(reading);
+    }
+    const action = SA.t(isGrammar ? "composition.swap_grammar" : "composition.swap_word", isGrammar ? { grammar: name } : { word: name });
+    const highlight = { item, chip, index, action };
+    (isGrammar ? grammarHighlights : wordHighlights).push(highlight);
+    setUsed(highlight, false);
+    let pressTimer = null;
+    let longPressed = false;
+    chip.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "touch" || !fields.length) return;
+      longPressed = false;
+      pressTimer = setTimeout(() => {
+        longPressed = true;
+        chip.focus();
+        showTooltip(chip, fields);
+      }, 500);
+    });
+    chip.addEventListener("pointerup", () => clearTimeout(pressTimer));
+    chip.addEventListener("pointercancel", () => {
+      clearTimeout(pressTimer);
+      longPressed = false;
+    });
+    chip.addEventListener("contextmenu", (event) => {
+      if (longPressed) event.preventDefault();
+    });
+    chip.addEventListener("click", (event) => {
+      if (longPressed) {
+        longPressed = false;
+        event.preventDefault();
+        return;
+      }
+      swapItem(index, isGrammar);
+    });
+    group.append(chip);
+    return group;
+  }
+
+  function renderWords() {
+    const wrap = $("word-chips");
+    wrap.replaceChildren();
+    wordHighlights = [];
+    const groups = CATEGORIES.map((category) => state.drawn
+      .map((item, index) => ({ item, index }))
+      .filter(({ item }) => item && typeof item === "object" && categoryKey(item) === category));
+    const wordCount = groups.reduce((count, group) => count + group.length, 0);
+    $("composition-word-scroll").classList.toggle("has-overflow", wordCount > 6);
+    const rows = Math.max(...groups.map((group) => group.length));
+    if (!rows) {
+      const row = document.createElement("tr");
+      const cell = document.createElement("td");
+      cell.colSpan = CATEGORIES.length;
+      cell.className = "placeholder-text";
+      cell.textContent = SA.t("composition.draw_prompt");
+      row.append(cell);
+      wrap.append(row);
+      return;
+    }
+    for (let index = 0; index < rows; index += 1) {
+      const row = document.createElement("tr");
+      for (const group of groups) {
+        const cell = document.createElement("td");
+        if (group[index]) cell.append(createItem(group[index].item, group[index].index, false));
+        row.append(cell);
+      }
+      wrap.append(row);
+    }
+  }
+
+  function setUsed({ chip, action }, used) {
+    chip.classList.toggle("used", used);
+    chip.setAttribute("aria-label", action + (used ? ", " + SA.t("composition.used") : ""));
+  }
+
+  function updateWordUsage() {
+    const revision = ++usageRevision;
+    clearTimeout(usageTimer);
+    $("usage-status").hidden = true;
+    const text = $("comp-text").value.normalize("NFKC").toLowerCase();
+    for (const highlight of wordHighlights) {
+      const { item } = highlight;
+      const value = typeof item.word === "string" ? item.word.normalize("NFKC").trim().toLowerCase() : "";
+      setUsed(highlight, Boolean(value && text.includes(value)));
+    }
+    for (const highlight of grammarHighlights) {
+      const value = typeof highlight.item.pattern === "string" ? highlight.item.pattern.normalize("NFKC").trim().toLowerCase() : "";
+      setUsed(highlight, Boolean(value && text.includes(value)));
+    }
+    if (!text.trim() || (!wordHighlights.length && !grammarHighlights.length)) return;
+    const words = wordHighlights.map(({ item }) => ({
+      word: item.word,
+      reading: item.reading || "",
+      part_of_speech: item.part_of_speech || "",
+    }));
+    const grammar_points = grammarHighlights.map(({ item }) => item.pattern);
+    usageTimer = setTimeout(async () => {
+      try {
+        const data = await SA.api("/api/composition/used-words", {
+          method: "POST", body: { text: $("comp-text").value, words, grammar_points },
+        });
+        if (revision !== usageRevision) return;
+        const valid = (matches, count) => Array.isArray(matches)
+          && matches.every((index) => Number.isInteger(index) && index >= 0 && index < count);
+        if (!valid(data.matches, words.length) || !valid(data.grammar_matches, grammar_points.length)) {
+          throw new Error(SA.t("error.unexpected_response"));
+        }
+        const matches = new Set(data.matches);
+        const grammarMatches = new Set(data.grammar_matches);
+        wordHighlights.forEach((highlight, index) => setUsed(highlight, matches.has(index)));
+        grammarHighlights.forEach((highlight, index) => setUsed(highlight, grammarMatches.has(index)));
+      } catch (error) {
+        if (revision !== usageRevision) return;
+        $("usage-status").textContent = SA.t("composition.usage_error") + " " + error.message;
+        $("usage-status").hidden = false;
+      }
+    }, 350);
+  }
+
+  function renderGrammar() {
+    const wrap = $("grammar-chips");
+    wrap.replaceChildren();
+    grammarHighlights = [];
+    const visibleItems = state.drawnGrammar.filter((item) => item && typeof item === "object");
     if (!visibleItems.length) {
       const placeholder = document.createElement("span");
       placeholder.className = "placeholder-text";
@@ -135,60 +368,16 @@
       wrap.append(placeholder);
       return;
     }
-    visibleItems.forEach((item) => {
-      const index = items.indexOf(item);
-      const name = isGrammar ? item.pattern : item.word;
-      const detail = isGrammar ? "" : item.reading;
-      const group = document.createElement("span");
-      group.className = "composition-item";
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "chip composition-chip";
-      const fields = (isGrammar
-        ? [["grammar.connection", item.connection]]
-        : [["home.meaning", item.meaning], ["word.part_of_speech", item.part_of_speech]])
-        .filter(([, value]) => typeof value === "string" && value.trim())
-        .map(([label, value]) => [label, value.trim()]);
-      if (fields.length) {
-        chip.setAttribute("aria-describedby", tooltip.id);
-        chip.addEventListener("pointerenter", () => showTooltip(chip, fields));
-        chip.addEventListener("focus", () => showTooltip(chip, fields));
-        chip.addEventListener("pointerleave", (event) => {
-          if (!tooltip.contains(event.relatedTarget) && document.activeElement !== chip) hideTooltip();
-        });
-        chip.addEventListener("blur", () => {
-          if (!chip.matches(":hover") && !tooltip.matches(":hover")) hideTooltip();
-        });
-      }
-      const label = document.createElement("span");
-      label.textContent = name;
-      chip.append(label);
-      if (detail && detail !== name) {
-        const reading = document.createElement("span");
-        reading.className = "chip-reading";
-        reading.textContent = detail;
-        chip.append(reading);
-      }
-      const swap = document.createElement("button");
-      swap.type = "button";
-      swap.className = "icon-btn composition-swap";
-      swap.setAttribute("aria-label", SA.t(isGrammar ? "composition.swap_grammar" : "composition.swap_word", isGrammar ? { grammar: name } : { word: name }));
-      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      icon.setAttribute("class", "icon");
-      icon.setAttribute("aria-hidden", "true");
-      const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-      use.setAttribute("href", "#i-swap");
-      icon.append(use);
-      swap.append(icon);
-      swap.addEventListener("click", () => swapItem(index, isGrammar));
-      group.append(chip, swap);
-      wrap.append(group);
+    state.drawnGrammar.forEach((item, index) => {
+      if (item && typeof item === "object") wrap.append(createItem(item, index, true));
     });
   }
 
   function renderChips() {
-    renderGroup("word-chips", state.drawn, false);
-    renderGroup("grammar-chips", state.drawnGrammar, true);
+    hideTooltip();
+    renderWords();
+    renderGrammar();
+    updateWordUsage();
   }
 
   function feedbackBlock(label, value) {
@@ -244,13 +433,19 @@
     const selected = isGrammar ? state.drawnGrammar : state.drawn;
     const all = isGrammar ? state.grammar : state.words;
     const used = new Set(selected.map((item) => item.id));
-    const pool = all.filter((item) => !used.has(item.id));
+    const category = isGrammar ? null : categoryKey(selected[index]);
+    const pool = all.filter((item) => !used.has(item.id)
+      && (isGrammar || (category && categoryKey(item) === category)));
     if (!pool.length) {
-      setStatus(SA.t(isGrammar ? "composition.no_other_grammar" : "composition.no_other_words"), "error");
+      setDrawStatus(SA.t(isGrammar ? "composition.no_other_grammar" : "composition.no_other_category"));
       return;
     }
     selected[index] = pool[Math.floor(Math.random() * pool.length)];
     renderChips();
+    const highlights = isGrammar ? grammarHighlights : wordHighlights;
+    const replacement = highlights.find((highlight) => highlight.index === index);
+    if (replacement) replacement.chip.focus();
+    setDrawStatus("");
     changed();
   }
 
@@ -265,32 +460,44 @@
 
   function drawItems() {
     if (!state.loaded) {
-      setStatus(SA.t("composition.items_unavailable"), "error");
+      setDrawStatus(SA.t("composition.items_unavailable"));
       return;
     }
-    const wordInput = $("word-count");
     const grammarInput = $("grammar-count");
-    if (!wordInput.checkValidity() || !grammarInput.checkValidity() || !wordInput.value || !grammarInput.value) {
-      setStatus(SA.t("composition.invalid_counts"), "error");
+    const wordInputs = $("word-counts").querySelectorAll("input");
+    if ([...wordInputs, grammarInput].some((input) => !input.value || !input.checkValidity())) {
+      setDrawStatus(SA.t("composition.invalid_counts"));
       return;
     }
-    const wordCount = Number(wordInput.value);
+    const wordCount = [...state.wordCounts.values()].reduce((sum, value) => sum + Number(value), 0);
     const grammarCount = Number(grammarInput.value);
-    if (!wordCount && !grammarCount) {
-      setStatus(SA.t("composition.choose_items"), "error");
+    if (wordCount > 50) {
+      setDrawStatus(SA.t("composition.too_many_words"));
       return;
     }
-    if (state.words.length < wordCount) {
-      setStatus(SA.t("composition.need_words", { count: wordCount, available: state.words.length }), "error");
+    if (!wordCount && !grammarCount) {
+      setDrawStatus(SA.t("composition.choose_items"));
       return;
     }
     if (state.grammar.length < grammarCount) {
-      setStatus(SA.t("composition.need_grammar", { count: grammarCount, available: state.grammar.length }), "error");
+      setDrawStatus(SA.t("composition.need_grammar", { count: grammarCount, available: state.grammar.length }));
       return;
     }
-    state.drawn = randomItems(state.words, wordCount);
+    const drawn = [];
+    for (const [key, value] of state.wordCounts) {
+      if (!Number(value)) continue;
+      const pool = state.words.filter((word) => categoryKey(word) === key);
+      const count = Number(value);
+      if (pool.length < count) {
+        setDrawStatus(SA.t("composition.need_category", { category: key, count, available: pool.length }));
+        return;
+      }
+      drawn.push(...randomItems(pool, count));
+    }
+    state.drawn = drawn;
     state.drawnGrammar = randomItems(state.grammar, grammarCount);
     renderChips();
+    setDrawStatus("");
     changed();
   }
 
@@ -346,6 +553,7 @@
 
   async function init() {
     let saved = null;
+    let needsReview = false;
     try {
       const stored = localStorage.getItem(KEY);
       saved = JSON.parse(stored || sessionStorage.getItem(LEGACY_KEY) || "null");
@@ -356,7 +564,7 @@
       state.mode = saved.mode === "challenge" || (!saved.mode && Array.isArray(saved.drawn) && saved.drawn.length) ? "challenge" : "free";
       state.drawn = Array.isArray(saved.drawn) ? saved.drawn : [];
       state.drawnGrammar = Array.isArray(saved.drawnGrammar) ? saved.drawnGrammar : [];
-      $("word-count").value = saved.wordCount ?? saved.count ?? 5;
+      needsReview = restoreWordCounts(saved);
       $("grammar-count").value = saved.grammarCount ?? (saved.count === 10 ? 5 : 3);
       if (typeof saved.text === "string") $("comp-text").value = saved.text;
       if (saved.feedbackLanguage === SA.language() && saved.feedback && typeof saved.feedback.corrected === "string" && typeof saved.feedback.evaluation === "string") {
@@ -369,8 +577,10 @@
     renderChips();
     renderFeedback();
     updateDrawNote();
+    renderWordCounts();
+    if (needsReview) setDrawStatus(SA.t("composition.migrated_counts"));
     if (saved) saveState();
-    for (const control of document.querySelectorAll("#mode-group button, #word-count, #grammar-count, #draw-words, #comp-text, #submit-composition")) {
+    for (const control of document.querySelectorAll("#mode-group button, #grammar-count, #draw-words, #comp-text, #submit-composition")) {
       control.disabled = false;
     }
     try {
@@ -382,6 +592,7 @@
       state.loaded = true;
       renderChips();
       updateDrawNote();
+      renderWordCounts();
     } catch (error) {
       $("draw-note").textContent = SA.t("composition.items_unavailable");
       SA.toast(error.message, "error");
@@ -395,13 +606,15 @@
     paintMode();
     changed();
   });
-  for (const id of ["word-count", "grammar-count"]) {
-    $(id).addEventListener("input", saveState);
-  }
+  $("grammar-count").addEventListener("input", () => {
+    setDrawStatus("");
+    saveState();
+  });
   $("draw-words").addEventListener("click", drawItems);
   $("submit-composition").addEventListener("click", submit);
   $("comp-text").addEventListener("input", () => {
     updateCount();
+    updateWordUsage();
     changed();
   });
   SA.ready.then(init);

@@ -252,14 +252,10 @@ a58c2989-5b8c-430e-b8d2-bc3a5226d4ad,焼肉,やきにく,grilled meat; Japanese 
 7b2b860d-0331-47f9-92d1-4affa3d704be,このまま,このまま,as it is; like this,adv,N4,,False,2026-10-22
 c611ef4e-d3df-4c2d-92d9-bedac5f4b91f,円,えん,yen; circle,n,N5,,False,2026-10-22
 83453bf2-b844-462d-86fd-e47208342e1d,ドル,ドル,dollar,n,N4,,False,2026-10-22
-f747ae3a-bee7-4514-af3a-4015a686ed74,あまり,あまり,not very (with negative); remainder,adv,N5,,False,2026-10-22
-9646b651-f146-44fe-95ff-968687a54285,よく,よく,often; well,adv,N5,,False,2026-10-22
 ce1a2c8d-651d-4342-baa0-5048984afc1a,大体,だいたい,mostly; approximately,adv,N4,,False,2026-10-22
 58120a92-701e-4c70-9187-3ea1d96d1575,少し,すこし,a little,adv,N5,,False,2026-10-22
-e3773544-c8d9-4ba6-98f6-3952c34c5572,全然,ぜんぜん,not at all (with negative),adv,N5,,False,2026-10-22
 ce4ca9eb-9d39-4a81-b9f9-377736f09c3b,全て,すべて,all; everything,n,N3,,False,2026-10-22
 f404ebd1-a7f1-439c-9605-b128ecf68e76,全部,ぜんぶ,all; whole,n,N5,,False,2026-10-22
-da83a7d5-c679-4c17-9684-6abde99a45bd,とても,とても,very,adv,N5,,False,2026-10-22
 bda5b7fe-4185-4a7d-b14b-9c1d0241e68a,物,もの,thing,n,N5,,False,2026-10-22
 3329a253-e1e5-45d4-8849-f2db1b445fa2,復習,ふくしゅう,review (of studies),n,N4,,False,2026-10-22
 abd45c89-047c-4f5b-adf7-a82068dd8430,苦手,にがて,weak point; not good at,adj,N4,,False,2026-10-22
@@ -314,7 +310,7 @@ b88e0433-2a8c-4f1f-9033-d4af3fa48082,付ける,つける,to attach / to add,v,N4
 458d816a-2b57-46d2-95cd-f4d26eb203dd,月曜日,げつようび,Monday,n,N5,,False,2026-10-23
 dc03c447-6ecc-46d7-8d20-82aff6320402,動画,どうが,video,n,N4,,False,2026-10-23
 3b7a16e5-a607-4509-b82f-5e78ea17a5d5,語彙,ごい,vocabulary,n,N3,,False,2026-10-23
-3dee99ea-158f-49e0-8312-70d98baef49e,嫌い,きらい,"dislike, hate",na-adj,N5,,False,2026-10-23
+3dee99ea-158f-49e0-8312-70d98baef49e,嫌い,きらい,"dislike, hate",adj-na,N5,,False,2026-10-23
 d77c504f-1c96-409d-b97d-6d491d735cf3,ダンス,だんす,dance,n,N4,,False,2026-10-23
 17ec7a18-8b13-45b6-a391-ad9861d95c5b,字,じ,character / letter,n,N5,,False,2026-10-23
 bbde7861-800e-4d60-9327-8cfac6f10570,細かい,こまかい,small / detailed,adj,N4,,False,2026-10-23
@@ -328,7 +324,6 @@ d4746721-2f80-4971-8a10-7e5cbf25d96e,つま,つま,my wife,n,N4,,False,2026-10-2
 cd768256-de2e-4a67-977a-01b024c82c9f,家内,かない,my wife,n,N4,,False,2026-10-23
 dfafa167-5f30-40f5-88d3-5975428a3fef,早く,はやく,early / quickly,adv,N5,,False,2026-10-23
 6584ef2b-b071-4d20-92fb-30ecba451265,残念,ざんねん,regrettable / unfortunate,adj,N4,,False,2026-10-23
-520b1d28-aafc-4f46-b897-48e7f7f2dd37,ちょっと,ちょっと,a little,adv,N5,,False,2026-10-23
 ce697166-5216-48ab-b449-84c622192f85,今度,こんど,next time,n,N4,,False,2026-10-23
 01bb8a5b-d50e-4b44-95d7-b512819d248e,ラテン,らてん,Latin,n,,,False,2026-10-23
 fd213ca8-865f-4503-845b-3bb6ec8184ef,民謡,みんよう,folk song,n,,,False,2026-10-23
@@ -831,7 +826,6 @@ db8abe46-859c-4df6-9d83-25d47e025861,住所,じゅうしょ,address,n,N5,,False,
 101e3342-80b0-41a2-a973-016719b8ede8,地図,ちず,map,n,N5,,False,2026-11-06
 cf100511-24a4-4e57-b51b-566d434cc99d,塩,しお,salt,n,N5,,False,2026-11-06
 0ab49cec-1082-41a6-acf5-46f292853d95,砂糖,さとう,sugar,n,N5,,False,2026-11-06
-82642cc2-9e41-4008-a119-86bd5275c4e0,ゆっくり,ゆっくり,slowly,adv,N5,,False,2026-11-06
 ece2a1b4-6a16-4a99-902e-74ac3b1b6ebe,すぐ,すぐ,immediately,adv,N5,,False,2026-11-06
 25cbccd9-7390-47b8-b32d-009a7c6cb1d6,また,また,again,adv,N5,,False,2026-11-06
 3998acf8-62f2-47af-a538-94c4d40e30b8,後で,あとで,later,adv,N5,,False,2026-11-06
@@ -970,7 +964,6 @@ b5a796e5-00c7-4ba2-b48d-c10adb4bfaa0,売買,ばいばい,"buying and selling, tr
 b09b15a7-0875-4d88-a67e-9feeefd8f01f,新人,しんじん,newcomer,n,N3,,False,2026-11-24
 c27520d3-f3f5-45cc-a7ab-6a3d85149025,中古,ちゅうこ,second-hand,n,N3,,False,2026-11-24
 91548294-0eb2-4bc6-b2b2-42df7de24dfe,広告,こうこく,advertisement,n,N3,,False,2026-11-24
-87cdfd2b-11a2-48bd-bcae-d6fbd04730ea,最近,さいきん,recently,adv,N4,,False,2026-11-24
 17b3bcd7-ff20-430e-8e8b-bed693a2cc22,遠足,えんそく,"excursion, field trip",n,N4,,False,2026-11-24
 bdaa9940-8d12-4af5-90ff-9e40a4a693b2,近所,きんじょ,neighborhood,n,N4,,False,2026-11-24
 4c00d445-3d7f-41e8-8473-c9af3ef11eb7,外科,げか,surgery (department),n,N3,,False,2026-11-24
@@ -1029,7 +1022,7 @@ ab84b04c-22d3-4147-b0aa-537423fff20b,穏やか,おだやか,gentle/calm,adj-na,N
 c9c0927e-ee5f-48ad-92fc-7048c451b40b,平穏,へいおん,peaceful,adj-na,N2,,False,2026-11-30
 2016b2a0-7e29-4fee-841d-994411e23995,荒い,あらい,rough,adj,N3,,False,2026-11-30
 3961ea86-2b10-4641-93b8-c4cda0112a76,転居,てんきょ,moving/change of address,n,N2,,False,2026-11-30
-5f02f2c8-6ce2-4edf-8e5e-2a88236c32cf,修理,しゅうり,"repair, mending","n, vs",N3,,False,2026-11-30
+5f02f2c8-6ce2-4edf-8e5e-2a88236c32cf,修理,しゅうり,"repair, mending",n,N3,,False,2026-11-30
 53824de6-b327-44a3-ac96-aa11695ec855,着物,きもの,"kimono, Japanese traditional clothing",n,N4,,False,2026-11-30
 2cbf8d04-26ff-42d3-8d1e-7a6bdfc10899,故郷,こきょう,"hometown, birthplace",n,N2,,False,2026-12-01
 f70bd7c6-cffa-44d6-8144-02872d3d5886,物価,ぶっか,prices of commodities,n,N2,,False,2026-12-01
@@ -1056,12 +1049,11 @@ a56d4b43-4f22-4d70-836f-12aeef7f2b30,デザイン,でざいん,design,n,N3,,Fals
 b476cf79-080c-40ca-8a5b-d751e66addc8,天才,てんさい,genius,n,N2,,False,2026-12-01
 f4d077e9-9c13-4349-9520-ce6f885f0f53,試合,しあい,match; game,n,N4,,False,2026-12-01
 fca2dfff-bfb2-4378-a6e3-ce8bed95cbca,注意,ちゅうい,attention; caution,n,N4,,False,2026-12-01
-fae522e2-cce1-4231-a5cc-bb12f3a3a2f2,多分,たぶん,probably; perhaps,adv,N4,,False,2026-12-01
 98cc25ed-3434-4385-813f-d285c0f2c085,久しぶり,ひさしぶり,after a long time,n,N4,,False,2026-12-01
 070296ac-863b-43d0-9d24-bf62d552fc88,もちろん,もちろん,of course,adv,N4,,False,2026-12-01
-50990cc5-44ad-48a8-8127-ba094d7a6fc1,故障,こしょう,"breakdown, failure","n, vs",N3,,False,2026-12-01
-e76ebe77-8d65-43ed-a5f4-046fba7fa4c5,点検,てんけん,inspection,"n, vs",N2,,False,2026-12-01
-01538e41-a544-44c9-91e7-10bb88525bfc,主張,しゅちょう,"claim, assertion","n, vs",N2,,False,2026-12-01
+50990cc5-44ad-48a8-8127-ba094d7a6fc1,故障,こしょう,"breakdown, failure",n,N3,,False,2026-12-01
+e76ebe77-8d65-43ed-a5f4-046fba7fa4c5,点検,てんけん,inspection,n,N2,,False,2026-12-01
+01538e41-a544-44c9-91e7-10bb88525bfc,主張,しゅちょう,"claim, assertion",n,N2,,False,2026-12-01
 d835b574-ffc0-41d3-ac15-94adc5f70ef5,思い出す,おもいだす,to recall,v,N3,,False,2026-12-01
 94e4fcd2-e8dd-4b86-ab12-61ab9b6a4a88,伝える,つたえる,to convey,v,N3,,False,2026-12-01
 276fbf4b-77a3-4755-9325-755c5a3dc534,動作,どうさ,"movement, action",n,N3,,False,2026-12-01
@@ -1090,7 +1082,7 @@ ffdd09f2-eb2f-47c9-b5ff-a1f9f79a4b35,警戒,けいかい,vigilance,n,N2,,False,2
 922c2588-ae75-422d-abf5-3d5d5d1fd496,恐らく,おそらく,probably,adv,N2,,False,2026-12-01
 887fa9cf-9329-42ce-8176-7575bcb01c7d,再会,さいかい,reunion,n,N2,,False,2026-12-01
 5122bc01-47be-47f7-af49-9867e933c6cd,以前,いぜん,before; ago; previously,n,N3,,False,2026-12-01
-b74af427-d305-452b-906b-c5f8d8892594,当然,とうぜん,natural; as a matter of course,na-adj,N2,,False,2026-12-01
+b74af427-d305-452b-906b-c5f8d8892594,当然,とうぜん,natural; as a matter of course,adj-na,N2,,False,2026-12-01
 e427870e-783d-4200-a8cd-5c56fe1e206e,無論,むろん,of course; needless to say,adv,N1,,False,2026-12-01
 bb670d84-8ada-46c7-b6d5-31d141117f14,比較,ひかく,comparison,n,N3,,False,2026-12-01
 7df116b3-4faa-43b7-b755-217ac83c411f,対照,たいしょう,contrast,n,N2,,False,2026-12-01
@@ -1098,3 +1090,13 @@ bb670d84-8ada-46c7-b6d5-31d141117f14,比較,ひかく,comparison,n,N3,,False,202
 522bd10c-6bc8-4cb3-8cbd-f5e1acab3b4b,違い,ちがい,difference,n,N4,,False,2026-12-01
 cff0642b-d789-4a58-aca3-6f3052ec9dbd,つく,つく,"to arrive, to reach, to be attached",v,N5,,False,2026-12-01
 027f3060-4d86-452c-9702-61ccd818881f,古里,ふるさと,"hometown, birthplace",n,N2,,False,2026-12-01
+ade31105-b7a4-4fc3-9d10-32702104d5df,よく,よく,Often; frequently,adv,N5,,False,2026-11-12
+216222f0-15ca-4755-b2f4-54131a495fde,あまり,あまり,Not much; not very,adv,N5,,False,2026-11-12
+7e8fd2b1-a74b-470c-b30c-ae8ffa66a531,全然,ぜんぜん,Not at all,adv,N5,,False,2026-11-12
+1b7dae77-534d-4dd9-94d8-24804f889b09,とても,とても,Very,adv,N5,,False,2026-11-12
+865fc930-0be7-4dcc-977c-8a8cf1393aab,ちょっと,ちょっと,A little; a bit,adv,N5,,False,2026-11-12
+f80a0c19-5aef-4d27-827e-06b5f40a94cb,ゆっくり,ゆっくり,Slowly; at ease,adv,N5,,False,2026-11-12
+0daf25a0-e0ce-49d2-ab35-283350369bba,きっと,きっと,"Surely, certainly, undoubtedly",adv,N4,,False,2026-12-01
+328ba70a-b699-4213-a7cc-ae98eec4b865,最近,さいきん,"Recently, lately",adv,N5,,False,2026-12-01
+d8e5e99e-4602-49ce-ab1c-de4c8acf773e,多分,たぶん,"Probably, perhaps",adv,N4,,False,2026-12-01
+134e83d3-e375-44a7-9838-faedcb89978e,そんなに,そんなに,"Not so much, not that much",adv,N4,,False,2026-12-01

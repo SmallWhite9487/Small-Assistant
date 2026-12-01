@@ -41,6 +41,17 @@
       : state.words;
   }
 
+  function isKanaOnly(text) {
+    const value = String(text || "").normalize("NFKC").trim();
+    return /[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(value)
+      && /^[\p{Script=Hiragana}\p{Script=Katakana}\p{M}ー・\s]+$/u.test(value);
+  }
+
+  function questionWords() {
+    return eligibleWords().filter((word) =>
+      state.answer !== "choices" || !isKanaOnly(word.word) || (word.meaning || "").trim());
+  }
+
   function saveSettings() {
     try {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify({
@@ -85,11 +96,13 @@
 
   function answerField() {
     if (state.answer === "typing") return "reading";
+    if (state.word && isKanaOnly(state.word.word)) return "meaning";
     return state.guess === "word" ? "word" : "meaning";
   }
 
   function expectedValue(word) {
     const field = answerField();
+    if (field === "meaning" && isKanaOnly(word.word)) return word.meaning.trim();
     return word[field] || word.word;
   }
 
@@ -104,7 +117,7 @@
   }
 
   function pickWord() {
-    const eligible = eligibleWords();
+    const eligible = questionWords();
     const pool = eligible.filter((word) => !state.word || word.id !== state.word.id);
     const choices = pool.length ? pool : eligible;
     const total = choices.reduce((sum, word) => sum + Math.max(weightOf(word), 0.0001), 0);
@@ -150,7 +163,8 @@
     const word = state.word;
     if (!word) return;
     let text = word.word;
-    if (state.answer !== "typing" && (state.show === "reading" || state.guess === "word")) {
+    if (state.answer !== "typing"
+        && (state.guess === "word" ? !isKanaOnly(word.word) : state.show === "reading")) {
       text = word.reading || word.word;
     }
     $("quiz-prompt").textContent = text;
@@ -171,6 +185,7 @@
   function renderChoices() {
     const word = state.word;
     const field = answerField();
+    const kanaMeaning = isKanaOnly(word.word);
     const correctValue = expectedValue(word);
     const options = [correctValue];
     const seen = new Set(options);
@@ -179,7 +194,8 @@
       .filter((item) => item.id !== word.id
         && partOfSpeech
         && (item.part_of_speech || "").trim().toLowerCase() === partOfSpeech)
-      .map((item) => item[field] || item.word));
+      .map((item) => kanaMeaning ? (item.meaning || "").trim() : (item[field] || item.word))
+      .filter((value) => value));
     for (const value of others) {
       if (!seen.has(value)) {
         seen.add(value);
@@ -247,9 +263,10 @@
   }
 
   function nextQuestion(keepWord) {
-    if (eligibleWords().length < 2) return;
+    const available = questionWords();
+    if (available.length < 2) return;
     state.token += 1;
-    if (!keepWord || !state.word) state.word = pickWord();
+    if (!keepWord || !state.word || !available.some((word) => word.id === state.word.id)) state.word = pickWord();
     state.answered = false;
     state.tips = 0;
     state.undo = null;
@@ -261,7 +278,7 @@
   function meaningVisible() {
     if (!state.word) return false;
     if (state.answered || state.tips >= 2) return true;
-    return state.tips >= 1 && (state.answer === "typing" || state.guess === "word");
+    return state.tips >= 1 && (state.answer === "typing" || answerField() === "word");
   }
 
   function showTip() {
@@ -269,13 +286,13 @@
     const word = state.word;
     state.tips += 1;
     const typing = state.answer === "typing";
-    const guessingWord = state.guess === "word" && !typing;
+    const guessingWord = answerField() === "word";
     const hint = typing ? "" : "  (T)";
     if (state.tips === 1) {
       let text;
       if (typing) text = word.meaning;
       else if (guessingWord) text = word.meaning;
-      else if (state.show === "reading") text = word.word;
+      else if (state.show === "reading" && !isKanaOnly(word.word)) text = word.word;
       else text = word.reading || word.word;
       $("quiz-tip").textContent = text;
       const next = typing ? "reading" : guessingWord ? "original" : "meaning";
@@ -425,7 +442,7 @@
   function retarget() {
     saveSettings();
     applySettings();
-    if (state.word) nextQuestion(true);
+    if (updateAvailability()) nextQuestion(Boolean(state.word));
   }
 
   $("guess-group").addEventListener("click", (event) => {
@@ -491,18 +508,25 @@
     }
   });
 
+  function updateAvailability() {
+    const enough = questionWords().length >= 2;
+    $("quiz-card").hidden = !enough;
+    $("quiz-foot").hidden = !enough;
+    $("revision-empty").hidden = enough;
+    const missingMeanings = !enough && eligibleWords().length >= 2;
+    $("revision-empty-title").textContent = missingMeanings
+      ? SA.t("revision.need_kana_meanings")
+      : state.words.length < 2 ? SA.t("revision.need_two") : SA.t("review.no_matching");
+    $("revision-empty-help").textContent = SA.t(missingMeanings
+      ? "revision.need_kana_meanings_help" : "revision.need_two_help");
+    return enough;
+  }
+
   async function init() {
     readSettings();
     applySettings();
     state.posFilter = SATagFilter($("revision-pos-filter"), () => {
-      const hasEnoughWords = eligibleWords().length >= 2;
-      $("quiz-card").hidden = !hasEnoughWords;
-      $("quiz-foot").hidden = !hasEnoughWords;
-      $("revision-empty").hidden = hasEnoughWords;
-      $("revision-empty-title").textContent = state.words.length < 2
-        ? SA.t("revision.need_two")
-        : SA.t("review.no_matching");
-      if (hasEnoughWords) nextQuestion();
+      if (updateAvailability()) nextQuestion();
     });
     try {
       const data = await SA.api("/api/words");
@@ -511,10 +535,7 @@
     } catch (error) {
       SA.toast(error.message, "error");
     }
-    const hasEnoughWords = eligibleWords().length >= 2;
-    $("quiz-card").hidden = !hasEnoughWords;
-    $("quiz-foot").hidden = !hasEnoughWords;
-    $("revision-empty").hidden = hasEnoughWords;
+    const hasEnoughWords = updateAvailability();
     await loadWeights();
     if (!hasEnoughWords) return;
     nextQuestion();

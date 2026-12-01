@@ -24,23 +24,33 @@
           <p class="card-sub" data-i18n="composition.words_help">Choose how many items to draw.</p>
         </div>
       </div>
-      <div class="draw-row">
-        <label class="composition-count"><span data-i18n="composition.word_count">Words</span>
-          <input class="input" id="word-count" type="number" min="0" max="50" step="1" value="5" disabled>
-        </label>
-        <label class="composition-count"><span data-i18n="composition.grammar_count">Grammar</span>
+      <div class="composition-count-heading">
+        <h3 class="side-label" data-i18n="composition.word_group">Vocabulary</h3>
+        <span class="hint" id="word-count-total"></span>
+      </div>
+      <div class="composition-count-grid" id="word-counts"></div>
+      <div class="composition-draw-controls">
+        <label class="composition-count">
+          <span data-i18n="composition.grammar_count">Grammar (0–20)</span>
           <input class="input" id="grammar-count" type="number" min="0" max="20" step="1" value="3" disabled>
         </label>
         <button class="btn" id="draw-words" type="button" disabled>
           <svg class="icon"><use href="#i-refresh"/></svg> <span data-i18n="composition.draw">Draw items</span>
         </button>
-        <span class="placeholder-text" id="draw-note"></span>
       </div>
-      <div class="composition-draw-groups" style="margin-top:16px">
+      <p class="placeholder-text" id="draw-note"></p>
+      <p class="comp-status error" id="draw-status" role="status" hidden></p>
+      <p class="comp-status error" id="usage-status" role="status" hidden></p>
+      <div class="composition-draw-groups">
         <section class="composition-draw-group">
           <h3 class="side-label" data-i18n="composition.word_group">Vocabulary</h3>
-          <div class="chip-list" id="word-chips">
-            <span class="placeholder-text" data-i18n="composition.draw_prompt">Press “Draw words” to get started.</span>
+          <div class="composition-word-scroll" id="composition-word-scroll" tabindex="0" aria-label="Vocabulary" data-i18n-aria-label="composition.word_group">
+            <table class="composition-word-table">
+              <thead><tr><th scope="col">adj</th><th scope="col">n</th><th scope="col">v</th><th scope="col">adv</th></tr></thead>
+              <tbody id="word-chips">
+                <tr><td colspan="4" class="placeholder-text" data-i18n="composition.draw_prompt">No items selected.</td></tr>
+              </tbody>
+            </table>
           </div>
         </section>
         <section class="composition-draw-group">
@@ -51,7 +61,8 @@
         </section>
       </div>
     </section>
-
+  </div>
+  <aside class="comp-right">
     <section class="card">
       <div class="card-head">
         <div>
@@ -76,9 +87,6 @@
       <p class="comp-status" id="comp-status" style="margin-top:10px"></p>
       <p class="comp-status error" id="storage-status" role="status" hidden></p>
     </section>
-  </div>
-
-  <aside class="comp-right">
     <section class="card">
       <div class="card-head">
         <div>

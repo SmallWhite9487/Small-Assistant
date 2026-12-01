@@ -20,7 +20,7 @@
     $("overview-pagination").hidden = true;
   }
 
-  function renderLegend(data) {
+  function renderLegend() {
     const legend = $("overview-legend");
     legend.replaceChildren();
     const entries = state.mode === "verb"
@@ -28,10 +28,6 @@
         ...[1, 2, 3].map((number) => ({
           key: "overview-verb-group-" + number,
           label: SA.t("overview.verb_class", { number, name: SA.t("overview.verb_class_name_" + number) }),
-        })),
-        ...data.group_titles.map((title, index) => ({
-          key: "overview-form-section-" + index,
-          label: SA.t("overview.form_group", { number: index + 1, title: SA.t("conjugation.group." + title) }),
         })),
       ]
       : [
@@ -52,7 +48,7 @@
   }
 
   function render(data) {
-    renderLegend(data);
+    renderLegend();
     const head = $("overview-head");
     head.replaceChildren();
     for (const name of [SA.t("overview.dictionary_form"), SA.t("home.meaning"), ...data.columns]) {

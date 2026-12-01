@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="page-head">
+<div class="page-head grammar-head">
   <div>
     <p class="eyebrow"><span data-i18n="grammar.eyebrow">Grammar</span></p>
     <h1 class="page-title"><span data-i18n="grammar.title">Grammar &amp; particles</span></h1>
@@ -32,7 +32,7 @@
   </div>
 </div>
 
-<div class="toolbar">
+<div class="toolbar grammar-toolbar">
   <label class="search-box">
     <svg class="icon"><use href="#i-search"/></svg>
     <input class="input" id="search" type="search" placeholder="Search grammar..." data-i18n-placeholder="grammar.search_placeholder" autocomplete="off">
@@ -42,8 +42,7 @@
     <button class="seg-btn" type="button" data-filter="flagged" data-i18n="home.ai_queue">AI queue</button>
   </div>
   <select class="input" id="category-filter" aria-label="Category" data-i18n-aria-label="grammar.category"></select>
-  <span class="spacer"></span>
-  <button class="btn ghost sm" id="ai-check" type="button">
+  <button class="btn ghost" id="ai-check" type="button">
     <svg class="icon"><use href="#i-check"/></svg> <span data-i18n="grammar.check_flagged">Check flagged with AI</span>
   </button>
 </div>
