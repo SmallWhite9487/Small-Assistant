@@ -26,3 +26,6 @@ f80a0c19-5aef-4d27-827e-06b5f40a94cb,ゆっくり,動詞,Slowly; at ease,ゆっ�
 328ba70a-b699-4213-a7cc-ae98eec4b865,最近,名詞・副詞,"Recently, lately.",最近、忙しくてあまり寝ていません。,名詞・副詞,N5,,False,2026-12-01
 d8e5e99e-4602-49ce-ab1c-de4c8acf773e,多分,副詞,"Probably, perhaps (used for high probability).",多分、彼はもうすぐ来るはずだ。,副詞,N4,,False,2026-12-01
 134e83d3-e375-44a7-9838-faedcb89978e,そんなに,副詞,"Not so much, not that much (usually used with negative verbs).",そんなに難しくないですよ。,副詞,N4,,False,2026-12-01
+fe082116-611c-4599-9275-62d200f3272d,ごろ,時刻 ＋ ごろ,around (time); about,七時ごろ起きます。,時間,N5,読み：ごろ,False,2026-10-27
+ac8348b9-2898-4fa9-ae8d-dc1b4d2c84b1,だけ,名詞・動詞・形容詞 ＋ だけ,only; just,水だけ飲みます。,助詞,N5,読み：だけ,False,2026-10-27
+afc59db6-f260-47ec-b774-7d13e9fce9f9,ぐらい,数量・期間 ＋ ぐらい,"about, approximately",一時間ぐらい勉強します。,助詞,N5,読み：ぐらい,False,2026-10-28

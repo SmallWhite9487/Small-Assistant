@@ -607,8 +607,6 @@ e65f0a14-0e4a-4c18-a0b1-a0a435990cac,お皿,おさら,plate / dish,n,N4,,False,2
 1a2ef837-a21e-4cf6-9e7d-fd785235fdd3,出かける,でかける,to go out,v,N5,,False,2026-10-27
 06f2e379-897a-4477-93ff-741a0f94c817,正しい,ただしい,correct / right,adj,N4,,False,2026-10-27
 0ba727b3-c9e9-42a3-ba0f-d3e8aef34154,デスクワーク,デスクワーク,desk work,n,N3,,False,2026-10-27
-fe082116-611c-4599-9275-62d200f3272d,ごろ,ごろ,around (time); about,n,N5,,False,2026-10-27
-ac8348b9-2898-4fa9-ae8d-dc1b4d2c84b1,だけ,だけ,only; just,adv,N5,,False,2026-10-27
 caa1c807-0765-43e9-ab7d-cae569b8266b,列車,れっしゃ,train,n,N4,,False,2026-10-27
 80966e32-12a2-4587-bfe5-e1eed358c013,展示,てんじ,exhibition; display,n,N3,,False,2026-10-27
 7ffaac92-a9aa-481d-afb4-5d81fd0e0f37,一生懸命,いっしょうけんめい,with utmost effort; with all one's might,adv,N4,,False,2026-10-28
@@ -669,7 +667,6 @@ cecdba3a-e778-4d98-81ba-93d6a8f25fb0,弟,おとうと,younger brother,n,N5,,Fals
 97b987ac-4460-4e7e-bc04-ae6563852089,週間,しゅうかん,week (duration),n,N4,,False,2026-10-28
 15af023d-fe61-4384-ba01-22c477fcc80c,か月,かげつ,month (duration),n,N4,,False,2026-10-28
 7c2af2e7-31ff-4ce0-b2d1-85e6869c1171,年,ねん,year (duration),n,N4,,False,2026-10-28
-afc59db6-f260-47ec-b774-7d13e9fce9f9,ぐらい,ぐらい,"about, approximately",adv,N5,,False,2026-10-28
 6d77566a-3b66-4b68-bc53-02e8019326d3,どのくらい,どのくらい,"how much, how long",adv,N4,,False,2026-10-28
 7241485f-1689-4d4c-bd68-72f691745ab9,全部で,ぜんぶで,in total,adv,N4,,False,2026-10-28
 bb9e37b2-d2da-41ff-a336-0ff586ce8ef6,みんな,みんな,"everyone, everything",n,N5,,False,2026-10-28
@@ -1095,3 +1092,9 @@ ffdd09f2-eb2f-47c9-b5ff-a1f9f79a4b35,警戒,けいかい,vigilance,n,N2,,False,2
 5122bc01-47be-47f7-af49-9867e933c6cd,以前,いぜん,before; ago; previously,n,N3,,False,2026-12-01
 b74af427-d305-452b-906b-c5f8d8892594,当然,とうぜん,natural; as a matter of course,na-adj,N2,,False,2026-12-01
 e427870e-783d-4200-a8cd-5c56fe1e206e,無論,むろん,of course; needless to say,adv,N1,,False,2026-12-01
+bb670d84-8ada-46c7-b6d5-31d141117f14,比較,ひかく,comparison,n,N3,,False,2026-12-01
+7df116b3-4faa-43b7-b755-217ac83c411f,対照,たいしょう,contrast,n,N2,,False,2026-12-01
+8919bf91-a8ad-4a83-87d1-88334d4688e2,同様,どうよう,"same, similar",n,N3,,False,2026-12-01
+522bd10c-6bc8-4cb3-8cbd-f5e1acab3b4b,違い,ちがい,difference,n,N4,,False,2026-12-01
+cff0642b-d789-4a58-aca3-6f3052ec9dbd,つく,つく,"to arrive, to reach, to be attached",v,N5,,False,2026-12-01
+027f3060-4d86-452c-9702-61ccd818881f,古里,ふるさと,"hometown, birthplace",n,N2,,False,2026-12-01
