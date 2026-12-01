@@ -564,7 +564,6 @@ c89520c7-feaa-4c82-baa6-59ded6c8133a,はちみつ,はちみつ,honey,n,N3,,False
 6c7bc0b3-510a-4012-86db-e39c9f003afd,お化け,おばけ,Ghost; monster; specter,n,N3,,False,2026-10-26
 661b03d5-c6f3-4f2c-a2c3-624c28505747,文章,ぶんしょう,Sentence; text; composition,n,N3,,False,2026-10-26
 978227c4-a434-4909-99ff-8ab1c8072615,横,よこ,side; horizontal,n,N4,,False,2026-10-26
-cb51ddef-6524-419a-a810-632a2949b8f6,無駄,むだ,waste; futility,n,N3,,False,2026-10-26
 dba902d6-9276-4bb1-9dd9-1c7accd2beb8,貞子,さだこ,Sadako (female given name),n,,,False,2026-10-26
 0fe3ea05-26fc-4fda-b0fb-9f4b2f3d5091,鳥,とり,bird,n,N5,,False,2026-10-26
 ccf01ae6-71ac-48d7-ae85-f570c1eb69b4,区役所,くやくしょ,ward office,n,N4,,False,2026-10-26
@@ -829,7 +828,6 @@ e3551386-d33f-4b81-a8ea-3dd16f09e0b3,取る,とる,take,v,N5,,False,2026-11-06
 b54c5457-62b8-4c5b-a8ee-3b15fcfd81cd,見せる,みせる,show,v,N5,,False,2026-11-06
 ec8493ad-74ce-4903-abc6-0d0f0489fd68,教える,おしえる,teach,v,N5,,False,2026-11-06
 2b15ec1d-4fc6-4280-a5cd-12d4265f3aac,座る,すわる,sit,v,N5,,False,2026-11-06
-fd6578fc-d460-484d-b459-e79d6ea81edc,立つ,たつ,stand,v,N5,,False,2026-11-06
 9f5da3da-f9ac-4aab-824c-36054e1b4a50,出る,でる,exit,v,N5,,False,2026-11-06
 75962a08-1a19-421c-bd44-487ae2c338d9,降りる,おりる,get off,v,N5,,False,2026-11-06
 db8abe46-859c-4df6-9d83-25d47e025861,住所,じゅうしょ,address,n,N5,,False,2026-11-06
@@ -969,7 +967,6 @@ d0462af4-96cb-47c3-a937-50b2ddf92897,施設,しせつ,facility,n,N3,,False,2026-
 5d2e9890-7058-4ea3-8a95-dc9108d52d31,集める,あつめる,to collect,v,N4,,False,2026-11-18
 ffe4eb7f-8d67-4e3c-bdbb-6dad409dfee1,お祈り,おいのり,prayer,n,N3,,False,2026-11-18
 5b7ca572-6aee-4d57-84c9-0384956ed257,なかなか,なかなか,"quite, fairly",adv,N4,,False,2026-11-18
-c393ddf4-b682-46a1-a451-109e6769dc35,故郷,こきょう,hometown,n,N3,,False,2026-11-18
 ed690e68-48f6-4d20-8a63-7ac13f8589e2,曲,きょく,"piece of music, song",n,N4,,False,2026-11-18
 149cced0-9819-4dff-8b4b-d55078c364e9,ダイビング,だいびんぐ,diving,n,N3,,False,2026-11-18
 b5a796e5-00c7-4ba2-b48d-c10adb4bfaa0,売買,ばいばい,"buying and selling, trade",n,N3,,False,2026-11-24
@@ -1035,5 +1032,66 @@ ab84b04c-22d3-4147-b0aa-537423fff20b,穏やか,おだやか,gentle/calm,adj-na,N
 c9c0927e-ee5f-48ad-92fc-7048c451b40b,平穏,へいおん,peaceful,adj-na,N2,,False,2026-11-30
 2016b2a0-7e29-4fee-841d-994411e23995,荒い,あらい,rough,adj,N3,,False,2026-11-30
 3961ea86-2b10-4641-93b8-c4cda0112a76,転居,てんきょ,moving/change of address,n,N2,,False,2026-11-30
-5f02f2c8-6ce2-4edf-8e5e-2a88236c32cf,修理,,,,N3,,False,2026-11-30
-53824de6-b327-44a3-ac96-aa11695ec855,着物,,,,N4,,False,2026-11-30
+5f02f2c8-6ce2-4edf-8e5e-2a88236c32cf,修理,しゅうり,"repair, mending","n, vs",N3,,False,2026-11-30
+53824de6-b327-44a3-ac96-aa11695ec855,着物,きもの,"kimono, Japanese traditional clothing",n,N4,,False,2026-11-30
+2cbf8d04-26ff-42d3-8d1e-7a6bdfc10899,故郷,こきょう,"hometown, birthplace",n,N2,,False,2026-12-01
+f70bd7c6-cffa-44d6-8144-02872d3d5886,物価,ぶっか,prices of commodities,n,N2,,False,2026-12-01
+ec204b2c-5db0-4393-896f-5a99526c0547,姫,ひめ,princess,n,N1,,False,2026-12-01
+e743ce8e-91f0-4453-9dba-6d19cbcdfc16,いけん,いけん,"opinion, view",n,N3,,False,2026-12-01
+a51bb7d6-60f5-4fb6-9eb7-29a18247f3e1,勝つ,かつ,to win,v,N3,,False,2026-12-01
+34972e96-98d0-4fb1-bc87-805dca3c6f50,思う,おもう,to think,v,N5,,False,2026-12-01
+12bf92b9-ad55-4461-8cb3-527820e5c7a4,言う,いう,to say,v,N5,,False,2026-12-01
+ba9d8d48-48a6-402e-8bc8-5528b5bd9067,負く,まく,to carry on one's back,v,N4,,False,2026-12-01
+b9003e15-d7bf-4202-aa33-a2a82dbbae70,役,やく,"role, duty, use",n,N3,,False,2026-12-01
+66531f9c-498f-4dc9-8cf8-1fcfd9d62acd,立つ,たつ,"to stand, to rise",v,N4,,False,2026-12-01
+5f60e49e-dd61-4057-8ddc-ba42e7361852,事,こと,"thing, matter, incident",n,N5,,False,2026-12-01
+52ac8e21-e869-46a6-9f3f-5a3627f4e7b1,動く,うごく,"to move, to operate",v,N4,,False,2026-12-01
+826090ef-e220-483a-9634-80a858b9d360,無駄,むだ,"waste, futile",adj,N3,,False,2026-12-01
+ca4b13df-9579-4c36-a90c-6e3e6fae3f1e,不便,ふべん,inconvenient,adj,N3,,False,2026-12-01
+5522d41d-aeba-4f40-8d90-2648c144617b,本当,ほんとう,"truth, real, really",n,N4,,False,2026-12-01
+d0bb70d1-6f46-45ac-b098-3b937ad546fa,嘘,うそ,"lie, falsehood",n,N4,,False,2026-12-01
+ff9c475d-e051-4343-9210-7231acd5b696,辞める,やめる,"to resign, to quit",v,N3,,False,2026-12-01
+40f1e1d9-69e1-408b-868f-b808cb10e4ef,自動車,じどうしゃ,"automobile, car",n,N5,,False,2026-12-01
+120c274f-0cb3-4fb2-bf36-684bc5e00fd5,交通,こうつう,traffic; transportation,n,N3,,False,2026-12-01
+8506bc1b-4503-459d-8bc1-0efbdd1e3ac9,放送,ほうそう,broadcast,n,N3,,False,2026-12-01
+9128f855-01eb-4127-9fac-5f40221887c8,ニュース,にゅーす,news,n,N5,,False,2026-12-01
+a56d4b43-4f22-4d70-836f-12aeef7f2b30,デザイン,でざいん,design,n,N3,,False,2026-12-01
+b476cf79-080c-40ca-8a5b-d751e66addc8,天才,てんさい,genius,n,N2,,False,2026-12-01
+f4d077e9-9c13-4349-9520-ce6f885f0f53,試合,しあい,match; game,n,N4,,False,2026-12-01
+fca2dfff-bfb2-4378-a6e3-ce8bed95cbca,注意,ちゅうい,attention; caution,n,N4,,False,2026-12-01
+fae522e2-cce1-4231-a5cc-bb12f3a3a2f2,多分,たぶん,probably; perhaps,adv,N4,,False,2026-12-01
+98cc25ed-3434-4385-813f-d285c0f2c085,久しぶり,ひさしぶり,after a long time,n,N4,,False,2026-12-01
+070296ac-863b-43d0-9d24-bf62d552fc88,もちろん,もちろん,of course,adv,N4,,False,2026-12-01
+50990cc5-44ad-48a8-8127-ba094d7a6fc1,故障,こしょう,"breakdown, failure","n, vs",N3,,False,2026-12-01
+e76ebe77-8d65-43ed-a5f4-046fba7fa4c5,点検,てんけん,inspection,"n, vs",N2,,False,2026-12-01
+01538e41-a544-44c9-91e7-10bb88525bfc,主張,しゅちょう,"claim, assertion","n, vs",N2,,False,2026-12-01
+d835b574-ffc0-41d3-ac15-94adc5f70ef5,思い出す,おもいだす,to recall,v,N3,,False,2026-12-01
+94e4fcd2-e8dd-4b86-ab12-61ab9b6a4a88,伝える,つたえる,to convey,v,N3,,False,2026-12-01
+276fbf4b-77a3-4755-9325-755c5a3dc534,動作,どうさ,"movement, action",n,N3,,False,2026-12-01
+73245107-de02-447c-ba5e-d9c49264baf4,移動,いどう,"movement, transfer",n,N3,,False,2026-12-01
+94f5b681-0127-4006-869a-f2a23bb8190a,困る,こまる,to be troubled,v,N5,,False,2026-12-01
+ffce4cf6-97ed-41c8-932b-b0d75d7602c2,真実,しんじつ,"truth, reality",n,N2,,False,2026-12-01
+0fb0f22a-92b4-44b4-a407-bc712576ed85,事実,じじつ,fact,n,N3,,False,2026-12-01
+8f455a04-16f2-4326-a23b-118ceeb0c75b,騙す,だます,to deceive,v,N3,,False,2026-12-01
+9dd7ac07-0884-4779-89d4-66d26be95004,就職,しゅうしょく,finding employment,n,N3,,False,2026-12-01
+9143cc37-6afb-4504-9afd-00cce074e4ac,事故,じこ,accident,n,N3,,False,2026-12-01
+2eeb490a-1f42-40c0-bd1a-ae145a1955b2,機関,きかん,organ; institution; engine,n,N2,,False,2026-12-01
+3b56019b-b11b-45e6-8830-271223bbb329,電波,でんぱ,radio wave,n,N2,,False,2026-12-01
+5773a0c2-ccac-4835-b579-9fca8ba02cb6,報道,ほうどう,report; press,n,N2,,False,2026-12-01
+17148775-0b28-4386-9cba-428667c3b197,話題,わだい,topic,n,N3,,False,2026-12-01
+a6b84e93-a688-45fc-9db8-c9a6db2765b9,設計,せっけい,plan; design,n,N2,,False,2026-12-01
+b48c5111-9dc6-4c9b-88e4-c5df3f71bfbe,図案,ずあん,design; pattern,n,N1,,False,2026-12-01
+cdfcb454-fa95-4f8f-b6e4-76ee3a571971,才能,さいのう,talent,n,N2,,False,2026-12-01
+e6474569-7ac0-4875-8d77-ba516866da14,秀才,しゅうさい,person of great talent,n,N1,,False,2026-12-01
+cc8e239b-ec0e-4bbd-89b4-1715686ea4de,凡人,ぼんじん,ordinary person,n,N1,,False,2026-12-01
+60f47321-86f7-4bcf-b1dc-f440eee372c2,勝負,しょうぶ,victory or defeat,n,N2,,False,2026-12-01
+978bfc75-516f-4d12-af38-4cdcb21e5ebd,選手,せんしゅ,athlete; player,n,N4,,False,2026-12-01
+0a665337-5efe-40ae-97af-74ef94de309b,応援,おうえん,support,n,N3,,False,2026-12-01
+ffdd09f2-eb2f-47c9-b5ff-a1f9f79a4b35,警戒,けいかい,vigilance,n,N2,,False,2026-12-01
+92c42dba-3f2c-4f74-b579-6e47a6817aeb,用心,ようじん,care; precaution,n,N2,,False,2026-12-01
+08986a40-dc16-4d3b-aebc-cbf45ef8dc75,集中,しゅうちゅう,concentration,n,N3,,False,2026-12-01
+922c2588-ae75-422d-abf5-3d5d5d1fd496,恐らく,おそらく,probably,adv,N2,,False,2026-12-01
+887fa9cf-9329-42ce-8176-7575bcb01c7d,再会,さいかい,reunion,n,N2,,False,2026-12-01
+5122bc01-47be-47f7-af49-9867e933c6cd,以前,いぜん,before; ago; previously,n,N3,,False,2026-12-01
+b74af427-d305-452b-906b-c5f8d8892594,当然,とうぜん,natural; as a matter of course,na-adj,N2,,False,2026-12-01
+e427870e-783d-4200-a8cd-5c56fe1e206e,無論,むろん,of course; needless to say,adv,N1,,False,2026-12-01
