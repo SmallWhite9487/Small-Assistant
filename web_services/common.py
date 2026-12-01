@@ -3,19 +3,18 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from modules.data_paths import ARTICLES_DIR, GRAMMAR_FILE, NOTES_DIR, USER_DATA_DIR, WORDS_FILE
+
 ROOT = Path(__file__).resolve().parent.parent
 WEB_DIR = ROOT
-WEB_WORDS = ROOT / "words.csv"
-WEB_NOTES = ROOT / "Notes"
-WEB_GRAMMAR = ROOT / "grammar.csv"
+WEB_WORDS = WORDS_FILE
+WEB_NOTES = NOTES_DIR
+WEB_GRAMMAR = GRAMMAR_FILE
+WEB_ARTICLES = ARTICLES_DIR
 USER_WEIGHTS = ROOT / "user_weights"
-USER_DATA = ROOT / "user_data"
+USER_DATA = USER_DATA_DIR
 DEVICE_CODE = re.compile(r"[A-Z0-9]{6}")
 PROFILE_NAME = re.compile(r"[A-Za-z0-9]{1,15}")
-
-
-def _seed_web_data() -> None:
-    WEB_NOTES.mkdir(parents=True, exist_ok=True)
 
 
 class ApiError(Exception):
@@ -48,6 +47,3 @@ def jlpt_level(data: dict) -> str:
     if not isinstance(value, str) or value.strip().upper() not in {"", "N5", "N4", "N3", "N2", "N1"}:
         raise ApiError("JLPT level must be N5, N4, N3, N2, N1, or empty.")
     return value.strip().upper()
-
-
-_seed_web_data()

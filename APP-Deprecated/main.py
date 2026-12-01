@@ -12,6 +12,7 @@ for path in (str(ROOT), str(Path(__file__).resolve().parent)):
 from dotenv import load_dotenv  # noqa: E402
 
 from modules.ai_service import AIService  # noqa: E402
+from modules.data_paths import migrate_data  # noqa: E402
 from modules.notes import NoteStore  # noqa: E402
 from modules.storage import VocabularyStore  # noqa: E402
 from ui import (  # noqa: E402
@@ -45,6 +46,7 @@ class SmallAssistant(
 
     def __init__(self):
         load_dotenv(dotenv_path=ROOT / ".env")
+        migrate_data()
         self.ui = tk.Tk()
         self.ui.title("スモー助手 | Small-Assistant")
         self.ui.geometry("960x650")

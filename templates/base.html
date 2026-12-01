@@ -78,8 +78,13 @@
         <a class="nav-link {{ 'active' if page in ('grammar', 'grammar_review') }}" href="/grammar">
           <svg class="icon"><use href="#i-pen"/></svg><span data-i18n="nav.grammar">Grammar</span>
         </a>
+
+        <p class="nav-label" data-i18n="nav.practice">Practice and statistics</p>
         <a class="nav-link {{ 'active' if page == 'revision' }}" href="/revision">
           <svg class="icon"><use href="#i-target"/></svg><span data-i18n="nav.revision">Revision</span>
+        </a>
+        <a class="nav-link {{ 'active' if page == 'reading' }}" href="/reading">
+          <svg class="icon"><use href="#i-note"/></svg><span data-i18n="nav.reading">Reading</span>
         </a>
         <a class="nav-link {{ 'active' if page == 'counter_quiz' }}" href="/counter-quiz">
           <svg class="icon"><use href="#i-cards"/></svg><span data-i18n="nav.mini_tests">Mini tests</span>

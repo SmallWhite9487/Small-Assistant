@@ -25,14 +25,18 @@ from werkzeug.exceptions import HTTPException
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 from modules.ai_service import AIService, AIServiceError
+from modules.data_paths import migrate_data
 from modules.random_number import collect_sources, float_from_sources, integer_from_sources, validate_bounds
+from modules.storage import VocabularyDataError
 from web_routes.catalog import bp as catalog_bp
 from web_routes.common import body
 from web_routes.study import bp as study_bp
 from web_routes.tools import bp as tools_bp
+from web_routes.reading import bp as reading_bp
 from web_services.common import ApiError
 from web_services.grammar import GrammarService
 from web_services.notes import NoteService
+from web_services.reading import ReadingService
 from web_services.study import UserDataService
 from web_services.vocabulary import WordService
 
@@ -52,6 +56,7 @@ PAGES = {
     "/stats": ("stats", "Statistics"),
     "/notes": ("notes", "Notes"),
     "/composition": ("composition", "Composition"),
+    "/reading": ("reading", "Reading"),
     "/conjugation": ("conjugation", "Conjugation"),
     "/conjugation-overview": ("conjugation_overview", "Conjugation overview"),
     "/grammar": ("grammar", "Grammar"),
@@ -226,6 +231,10 @@ def handle_api_error(error: ApiError):
     return jsonify(error=error.message), error.status
 
 
+def handle_vocabulary_data_error(error: VocabularyDataError):
+    return handle_api_error(ApiError(str(error), 500))
+
+
 def handle_ai_error(error: AIServiceError):
     current_app.logger.error("%s %s -> %s: %s (caused by %r)", request.method, request.path, error.status, error.message, error.__cause__)
     return jsonify(error=error.message), error.status
@@ -349,12 +358,15 @@ def create_app(config: dict | None = None, service_overrides: dict | None = None
     )
     if config is not None:
         application.config.update(config)
+    migrate_data()
     services = {
         "words": WordService(), "grammar": GrammarService(),
         "notes": NoteService(), "user_data": UserDataService(),
     }
     if service_overrides:
         services.update(service_overrides)
+    if "reading" not in services:
+        services["reading"] = ReadingService(services["user_data"], services["words"], services["grammar"])
     application.extensions["small_assistant"] = services
     application.extensions["request_log"] = RequestLogCoalescer(application.logger)
     application.jinja_env.globals["csrf_token"] = csrf_token
@@ -363,7 +375,8 @@ def create_app(config: dict | None = None, service_overrides: dict | None = None
     application.after_request(access_log)
     application.after_request(security_headers)
     for exception, handler in (
-        (ApiError, handle_api_error), (AIServiceError, handle_ai_error),
+        (ApiError, handle_api_error), (VocabularyDataError, handle_vocabulary_data_error),
+        (AIServiceError, handle_ai_error),
         (HTTPException, handle_http_error), (Exception, handle_unexpected),
     ):
         application.register_error_handler(exception, handler)
@@ -373,7 +386,7 @@ def create_app(config: dict | None = None, service_overrides: dict | None = None
     application.add_url_rule("/ping", view_func=ping, methods=["GET"])
     for route, (name, _title) in PAGES.items():
         application.add_url_rule(route, endpoint=f"page_{name}", view_func=page(route, name))
-    for blueprint in (catalog_bp, study_bp, tools_bp):
+    for blueprint in (catalog_bp, study_bp, tools_bp, reading_bp):
         application.register_blueprint(blueprint)
     return application
 

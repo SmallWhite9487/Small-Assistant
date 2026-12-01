@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow" data-i18n="nav.study">Study</p>
+    <h1 class="page-title" data-i18n="reading.title">Reading practice</h1>
+    <p class="page-sub" data-i18n="reading.subtitle">Create and revisit Japanese reading exercises for your JLPT level.</p>
+  </div>
+</div>
+<div class="reading-layout">
+  <div class="reading-main">
+    <section class="card">
+      <div class="card-head"><div>
+        <h2 class="card-title" data-i18n="reading.create">Create an exercise</h2>
+        <p class="card-sub" data-i18n="reading.reference_help">Drawn items are optional inspiration, not required words.</p>
+      </div></div>
+      <div class="reading-settings">
+        <label><span data-i18n="reading.level">JLPT level</span>
+          <select class="input" id="reading-level">
+            <option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option>
+          </select>
+        </label>
+        <label><span data-i18n="reading.word_count">Words (1–25)</span>
+          <input class="input" id="reading-word-count" type="number" min="1" max="25" step="1" value="5">
+        </label>
+        <label><span data-i18n="reading.grammar_count">Grammar (0–20)</span>
+          <input class="input" id="reading-grammar-count" type="number" min="0" max="20" step="1" value="4">
+        </label>
+        <label><span data-i18n="reading.question_count">Questions (1–10)</span>
+          <input class="input" id="reading-question-count" type="number" min="1" max="10" step="1" value="4">
+        </label>
+        <label class="reading-topic"><span data-i18n="reading.topic">Optional topic</span>
+          <input class="input" id="reading-topic" type="text" maxlength="200" data-i18n-placeholder="reading.topic_placeholder" placeholder="Leave blank for AI to choose">
+        </label>
+      </div>
+      <label class="reading-adjust"><input id="reading-adjust" type="checkbox">
+        <span data-i18n="reading.adjust">Allow changing the distribution when an eligible level is short.</span>
+      </label>
+      <p class="hint" data-i18n="reading.privacy">The references and article are sent to the online AI service. Results may contain errors.</p>
+      <div class="reading-preview" id="reading-preview" aria-live="polite"></div>
+      <button class="btn primary" id="reading-draw" type="button" disabled data-i18n="reading.draw">Draw references</button>
+    </section>
+    <p class="comp-status" id="reading-status" role="status"></p>
+    <section class="card" id="reading-exercise" hidden>
+      <div class="card-head"><div>
+        <p class="eyebrow" id="reading-exercise-level"></p>
+        <h2 class="card-title" id="reading-exercise-title"></h2>
+      </div></div>
+      <details class="reading-references">
+        <summary data-i18n="reading.references">Drawn references</summary>
+        <p id="reading-reference-words"></p>
+        <p id="reading-reference-grammar"></p>
+      </details>
+      <p class="reading-article" id="reading-article"></p>
+      <button class="btn primary" id="reading-generate" type="button" hidden></button>
+      <div id="reading-questions"></div>
+      <p class="reading-score" id="reading-score" role="status" hidden></p>
+      <div class="reading-actions">
+        <button class="btn primary" id="reading-submit" type="button" data-i18n="reading.submit" hidden>Submit answers</button>
+        <button class="btn" id="reading-retake" type="button" data-i18n="reading.retake" hidden>Try again</button>
+      </div>
+    </section>
+  </div>
+  <aside class="card reading-history-card">
+    <div class="card-head"><div>
+      <h2 class="card-title" data-i18n="reading.history">Reading history</h2>
+      <p class="card-sub" data-i18n="reading.history_help">Exercises are shared; each opening starts a new attempt.</p>
+    </div></div>
+    <label class="reading-filter"><span data-i18n="reading.filter">Filter by level</span>
+      <select class="input" id="reading-filter">
+        <option value="" data-i18n="reading.all_levels">All levels</option>
+        <option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option>
+      </select>
+    </label>
+    <div class="reading-history" id="reading-history"></div>
+  </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reading.js', v=2) }}"></script>
+{% endblock %}

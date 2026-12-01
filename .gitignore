@@ -229,10 +229,8 @@ push.command
 # Per-user learning data and per-device review weights (legacy)
 user_data/
 user_weights/
+Data/user_data/
+Data/Articles/*
+!Data/Articles/.gitkeep
 weights.csv
 tests/*
-!tests/test_composition.py
-!tests/test_conjugation_overview.py
-!tests/test_revision.js
-!tests/test_composition.js
-!tests/test_composition_usage.py

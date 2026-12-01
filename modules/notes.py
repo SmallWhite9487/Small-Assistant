@@ -3,8 +3,8 @@ from datetime import date
 from pathlib import Path
 
 from modules.atomic import atomic_text_writer
+from modules.data_paths import NOTES_DIR
 
-NOTES_DIR = Path(__file__).resolve().parent.parent / "Notes"
 _DATE_SUFFIX = re.compile(r"^(?P<title>.*)_(?P<date>\d{4}-\d{2}-\d{2})$")
 
 
