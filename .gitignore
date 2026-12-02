@@ -234,3 +234,5 @@ Data/Articles/*
 !Data/Articles/.gitkeep
 weights.csv
 tests/*
+!tests/test_revision.js
+!tests/test_word_meanings.py

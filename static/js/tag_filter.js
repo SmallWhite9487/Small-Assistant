@@ -1,8 +1,9 @@
 (function () {
   "use strict";
 
-  window.SATagFilter = function (container, onChange) {
-    const tags = [];
+  window.SATagFilter = function (container, onChange, initialTags = []) {
+    const tags = [...new Set(initialTags.filter((tag) => typeof tag === "string" && tag.trim())
+      .map((tag) => tag.trim().toLowerCase()))];
     let options = [];
     const label = document.createElement("span");
     label.className = "tag-filter-label";
@@ -79,6 +80,7 @@
       if (!container.contains(event.target)) menu.hidden = true;
     });
 
+    render();
     return {
       tags,
       setOptions(words) {

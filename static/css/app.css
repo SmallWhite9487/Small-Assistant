@@ -939,7 +939,15 @@ kbd {
 .revision-settings .segmented-row { display: flex; flex-direction: column; align-items: stretch; gap: 7px; }
 .revision-settings .segmented { display: flex; }
 .revision-settings .seg-btn { flex: 1; }
-.revision-settings .tag-filter { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.revision-level-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.revision-level-range { display: inline-flex; align-items: center; gap: 4px; }
+.revision-level-range[hidden] { display: none; }
+.revision-level-select { width: auto; min-width: 76px; padding: 6px 28px 6px 10px; }
+.revision-level-reset { min-width: 36px; }
+.revision-level-count { color: var(--muted); font-size: 12.5px; }
+.revision-date-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.revision-date-select { width: auto; min-width: 135px; padding: 6px 28px 6px 10px; }
+.revision-settings .tag-filter { margin: 12px 0 0; }
 .revision-settings .tag-filter-menu { top: 100%; }
 .revision-stats { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 .quiz-card {

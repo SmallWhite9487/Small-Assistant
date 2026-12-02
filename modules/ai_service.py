@@ -416,7 +416,10 @@ class AIService:
             "JLPT has no official vocabulary list; this is an estimate, not a certainty. "
             "When the level is uncertain, retain an existing jlpt_level or use an empty string. "
             "Return only a JSON array with one object per input and these fields: id, word, reading, "
-            "meaning, part_of_speech, jlpt_level and reason as strings, and related_words as an array. Preserve each id "
+            "meaning, part_of_speech, jlpt_level and reason as strings, and related_words as an array. "
+            "Also include a meanings object with string fields zh-tw, zh-cn, en-us, ko and jp: "
+            "write concise meanings in Traditional Chinese, Simplified Chinese, English, Korean and Japanese, "
+            "respectively, for the corrected entry and its intended senses. Use an empty string when uncertain. Preserve each id "
             "exactly. The reason should briefly explain corrections, completed fields, "
             "and any restoration to dictionary form, or say "
             "that the entry looks correct. Write every reason entirely in "
@@ -437,6 +440,12 @@ class AIService:
                     "jlpt_level": {"type": "string", "enum": ["", "N5", "N4", "N3", "N2", "N1"]},
                     "reason": {"type": "string"},
                     "related_words": RELATED_WORD_SCHEMA,
+                    "meanings": {
+                        "type": "object",
+                        "properties": {key: {"type": "string"} for key in ("zh-tw", "zh-cn", "en-us", "ko", "jp")},
+                        "required": ["zh-tw", "zh-cn", "en-us", "ko", "jp"],
+                        "additionalProperties": False,
+                    },
                 },
                 "required": [
                     "id",
@@ -447,6 +456,7 @@ class AIService:
                     "jlpt_level",
                     "reason",
                     "related_words",
+                    "meanings",
                 ],
                 "additionalProperties": False,
             },
@@ -486,6 +496,13 @@ class AIService:
             if parsed_by_id[word_id]["jlpt_level"] not in {"", "N5", "N4", "N3", "N2", "N1"}:
                 raise ValueError("The AI returned an invalid JLPT level.")
             parsed_by_id[word_id]["related_words"] = _related_words(suggestion.get("related_words"))
+            meanings = suggestion.get("meanings")
+            keys = ("zh-tw", "zh-cn", "en-us", "ko", "jp")
+            if not isinstance(meanings, dict) or set(meanings) != set(keys) or any(
+                not isinstance(meanings[key], str) or len(meanings[key].strip()) > 500 for key in keys
+            ):
+                raise ValueError("The AI returned invalid multilingual meanings.")
+            parsed_by_id[word_id]["meanings"] = {key: meanings[key].strip() for key in keys}
 
         if parsed_by_id.keys() != original_by_id.keys():
             raise ValueError("The AI did not return a result for every selected word.")

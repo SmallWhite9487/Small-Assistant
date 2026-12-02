@@ -2,6 +2,8 @@
   "use strict";
 
   const SETTINGS_KEY = "sa.revision.settings";
+  const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
+  const DATE_RANGES = ["all", "1", "3", "7", "30"];
 
   const state = {
     words: [],
@@ -18,6 +20,9 @@
     token: 0,
     options: [],
     posFilter: null,
+    savedTags: [],
+    levelRange: null,
+    dateRange: "all",
     questionStartedAt: 0,
     answerDuration: 0,
     answerCorrect: false,
@@ -32,13 +37,42 @@
       if (saved.show === "word" || saved.show === "reading") state.show = saved.show;
       if (saved.guess === "meaning" || saved.guess === "word") state.guess = saved.guess;
       if (saved.answer === "choices" || saved.answer === "typing") state.answer = saved.answer;
+      if (DATE_RANGES.includes(saved.dateRange)) state.dateRange = saved.dateRange;
+      if (Array.isArray(saved.posTags)) state.savedTags = saved.posTags.filter((tag) => typeof tag === "string");
+      if (Array.isArray(saved.levelRange) && saved.levelRange.length === 2
+          && saved.levelRange.every((level) => LEVELS.includes(level))) {
+        state.levelRange = saved.levelRange.slice().sort((a, b) => LEVELS.indexOf(a) - LEVELS.indexOf(b));
+      }
     } catch (error) { /* ignore */ }
   }
 
   function eligibleWords() {
-    return state.posFilter
-      ? state.words.filter((word) => state.posFilter.matches(word))
-      : state.words;
+    let firstDate = "";
+    let lastDate = "";
+    if (state.dateRange !== "all") {
+      const today = new Date();
+      const formatDate = (date) => [
+        String(date.getFullYear()).padStart(4, "0"),
+        String(date.getMonth() + 1).padStart(2, "0"),
+        String(date.getDate()).padStart(2, "0"),
+      ].join("-");
+      lastDate = formatDate(today);
+      today.setDate(today.getDate() - (Number(state.dateRange) - 1));
+      firstDate = formatDate(today);
+    }
+    return state.words.filter((word) => {
+      if (state.posFilter && !state.posFilter.matches(word)) return false;
+      if (state.levelRange) {
+        const index = LEVELS.indexOf(String(word.jlpt_level || "").trim().toUpperCase());
+        if (index < LEVELS.indexOf(state.levelRange[0]) || index > LEVELS.indexOf(state.levelRange[1])) return false;
+      }
+      if (state.dateRange === "all") return true;
+      const added = word.added_on;
+      if (typeof added !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(added)) return false;
+      const date = new Date(added + "T00:00:00Z");
+      return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === added
+        && added >= firstDate && added <= lastDate;
+    });
   }
 
   function isKanaOnly(text) {
@@ -56,6 +90,8 @@
     try {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify({
         show: state.show, guess: state.guess, answer: state.answer,
+        levelRange: state.levelRange, posTags: state.posFilter ? state.posFilter.tags : state.savedTags,
+        dateRange: state.dateRange,
       }));
     } catch (error) { /* ignore */ }
   }
@@ -387,10 +423,12 @@
 
   async function gradeReview(rating) {
     if (!state.answered || !state.word) return;
+    const wordId = state.word.id;
+    const token = state.token;
     const buttons = $("revision-grade").querySelectorAll("[data-rating]");
     for (const button of buttons) button.disabled = true;
     try {
-      const data = await SA.api("/api/study/" + encodeURIComponent(state.word.id) + "/grade", {
+      const data = await SA.api("/api/study/" + encodeURIComponent(wordId) + "/grade", {
         method: "POST",
         body: {
           rating,
@@ -399,13 +437,13 @@
         },
       });
       if (data.progress && typeof data.progress.weight === "number") {
-        state.weights[state.word.id] = data.progress.weight;
+        state.weights[wordId] = data.progress.weight;
         refreshDefault();
       }
-      nextQuestion();
+      if (state.token === token) nextQuestion();
     } catch (error) {
       SA.toast(SA.t("revision.save_result_error", { message: error.message }), "error");
-      for (const button of buttons) button.disabled = false;
+      if (state.token === token) for (const button of buttons) button.disabled = false;
     }
   }
 
@@ -445,6 +483,59 @@
     if (updateAvailability()) nextQuestion(Boolean(state.word));
   }
 
+  function renderLevelFilter() {
+    $("revision-level-all").hidden = Boolean(state.levelRange);
+    $("revision-level-range").hidden = !state.levelRange;
+    if (state.levelRange) {
+      $("revision-level-from").value = state.levelRange[0];
+      $("revision-level-to").value = state.levelRange[1];
+    }
+  }
+
+  function filterChanged() {
+    state.token += 1;
+    saveSettings();
+    if (updateAvailability()) nextQuestion();
+    else state.word = null;
+  }
+
+  $("revision-level-all").addEventListener("click", () => {
+    state.levelRange = ["N5", "N1"];
+    renderLevelFilter();
+    filterChanged();
+  });
+  $("revision-level-reset").addEventListener("click", () => {
+    state.levelRange = null;
+    renderLevelFilter();
+    filterChanged();
+  });
+  $("revision-date-range").addEventListener("change", (event) => {
+    const value = event.target.value;
+    if (!DATE_RANGES.includes(value) || value === state.dateRange) return;
+    state.dateRange = value;
+    filterChanged();
+  });
+  for (const id of ["revision-level-from", "revision-level-to"]) {
+    const select = $(id);
+    select.addEventListener("change", () => {
+      const range = [$("revision-level-from").value, $("revision-level-to").value];
+      if (!range.every((level) => LEVELS.includes(level))) return;
+      state.levelRange = range.sort((a, b) => LEVELS.indexOf(a) - LEVELS.indexOf(b));
+      renderLevelFilter();
+      filterChanged();
+    });
+    select.addEventListener("wheel", (event) => {
+      if (!event.deltaY) return;
+      event.preventDefault();
+      const index = LEVELS.indexOf(select.value);
+      const next = Math.max(0, Math.min(LEVELS.length - 1, index + (event.deltaY > 0 ? 1 : -1)));
+      if (index >= 0 && next !== index) {
+        select.value = LEVELS[next];
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }, { passive: false });
+  }
+
   $("guess-group").addEventListener("click", (event) => {
     const button = event.target.closest("[data-guess]");
     if (!button || button.dataset.guess === state.guess) return;
@@ -477,6 +568,7 @@
   document.addEventListener("keydown", (event) => {
     if (event.isComposing || event.keyCode === 229) return;
     if (document.querySelector("dialog[open]") || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.target && event.target.tagName === "SELECT") return;
     const key = event.key;
     const entry = $("quiz-entry");
     const inEntry = event.target === entry;
@@ -509,14 +601,16 @@
   });
 
   function updateAvailability() {
+    $("revision-level-count").textContent = SA.t("revision.matching_words", { count: eligibleWords().length });
+    const matches = eligibleWords().length;
     const enough = questionWords().length >= 2;
     $("quiz-card").hidden = !enough;
     $("quiz-foot").hidden = !enough;
     $("revision-empty").hidden = enough;
-    const missingMeanings = !enough && eligibleWords().length >= 2;
+    const missingMeanings = !enough && matches >= 2;
     $("revision-empty-title").textContent = missingMeanings
       ? SA.t("revision.need_kana_meanings")
-      : state.words.length < 2 ? SA.t("revision.need_two") : SA.t("review.no_matching");
+      : matches === 0 && state.words.length >= 2 ? SA.t("review.no_matching") : SA.t("revision.need_two");
     $("revision-empty-help").textContent = SA.t(missingMeanings
       ? "revision.need_kana_meanings_help" : "revision.need_two_help");
     return enough;
@@ -525,9 +619,11 @@
   async function init() {
     readSettings();
     applySettings();
+    renderLevelFilter();
+    $("revision-date-range").value = state.dateRange;
     state.posFilter = SATagFilter($("revision-pos-filter"), () => {
-      if (updateAvailability()) nextQuestion();
-    });
+      filterChanged();
+    }, state.savedTags);
     try {
       const data = await SA.api("/api/words");
       state.words = data.words;

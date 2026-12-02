@@ -34,6 +34,30 @@
         </div>
       </div>
     </div>
+    <div class="revision-level-filter">
+      <span class="tag-filter-label" data-i18n="word.jlpt_level">JLPT level</span>
+      <button class="btn sm" id="revision-level-all" type="button" data-i18n="reading.all_levels">All levels</button>
+      <div class="revision-level-range" id="revision-level-range" hidden>
+        <select class="input revision-level-select" id="revision-level-from" aria-label="First JLPT level" data-i18n-aria-label="revision.level_from">
+          <option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option>
+        </select>
+        <button class="btn sm revision-level-reset" id="revision-level-reset" type="button" aria-label="Show all levels" data-i18n-aria-label="revision.level_all">~</button>
+        <select class="input revision-level-select" id="revision-level-to" aria-label="Last JLPT level" data-i18n-aria-label="revision.level_to">
+          <option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option>
+        </select>
+      </div>
+      <span class="revision-level-count" id="revision-level-count" role="status" aria-live="polite"></span>
+    </div>
+    <div class="revision-date-filter">
+      <label class="tag-filter-label" for="revision-date-range" data-i18n="revision.added_date">Date added</label>
+      <select class="input revision-date-select" id="revision-date-range">
+        <option value="all" data-i18n="revision.date_all">All dates</option>
+        <option value="1" data-i18n="revision.date_today">Today</option>
+        <option value="3" data-i18n="revision.date_three">Last 3 days</option>
+        <option value="7" data-i18n="revision.date_seven">Last 7 days</option>
+        <option value="30" data-i18n="revision.date_thirty">Last 30 days</option>
+      </select>
+    </div>
     <div id="revision-pos-filter"></div>
   </div>
   <div class="revision-stats">
@@ -91,5 +115,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/revision.js') }}"></script>
+<script src="{{ url_for('static', filename='js/revision.js', v=3) }}"></script>
 {% endblock %}

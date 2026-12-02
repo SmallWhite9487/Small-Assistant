@@ -47,18 +47,6 @@
       element.setAttribute("data-placeholder", SA.t(element.dataset.i18nDataPlaceholder));
     });
   };
-  SA.translateMeaning = async function (word) {
-    if (language === "en" || language === "dev") return "";
-    const key = "sa.meaning." + language + "." + word.id;
-    try {
-      const cached = localStorage.getItem(key);
-      if (cached) return cached;
-    } catch (error) { /* continue without cache */ }
-    const data = await SA.api("/api/translate/meaning", { method: "POST", body: { meaning: word.meaning, language } });
-    try { localStorage.setItem(key, data.translation); } catch (error) { /* cache is optional */ }
-    return data.translation;
-  };
-
   SA.api = async function (path, options) {
     const config = Object.assign({ method: "GET" }, options || {});
     config.headers = Object.assign({ Accept: "application/json" }, config.headers || {});

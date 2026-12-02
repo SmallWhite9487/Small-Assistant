@@ -54,7 +54,7 @@
         <tr>
           <th data-i18n="grammar.pattern">Grammar / particle</th>
           <th data-i18n="grammar.connection">Connection</th>
-          <th class="meaning-head"><span data-i18n="home.meaning">Meaning</span> <button class="meaning-translate" id="translate-meanings" type="button" title="Translate visible meanings" data-i18n-title="home.translate_meanings">A/文</button><small class="mt-note" data-i18n="home.machine_translation_note">Machine translation, quality not guaranteed</small></th>
+          <th class="meaning-head"><span data-i18n="home.meaning">Meaning</span></th>
           <th data-i18n="grammar.example">Example</th>
           <th data-i18n="grammar.category">Category</th>
           <th data-i18n="word.jlpt_level">JLPT level</th>
@@ -152,5 +152,5 @@
 
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/related_words.js') }}"></script>
-<script src="{{ url_for('static', filename='js/grammar.js') }}"></script>
+<script src="{{ url_for('static', filename='js/grammar.js', v=2) }}"></script>
 {% endblock %}

@@ -6,7 +6,6 @@
     query: "",
     filter: "all",
     posFilter: null,
-    showTranslations: false,
     aiSuggestions: [],
     aiSelected: new Set(),
     aiPending: false,
@@ -65,6 +64,14 @@
     return counts;
   }
 
+  function displayedMeaning(word) {
+    const language = SA.language();
+    const key = { en: "en-us", dev: "en-us", "zh-TW": "zh-tw", "zh-CN": "zh-cn", ko: "ko", ja: "jp" }[language];
+    return (word.meanings && word.meanings[key])
+      || ((language === "en" || language === "dev") && word.meaning)
+      || SA.t("home.translation_missing");
+  }
+
   function visibleWords(duplicates) {
     const query = state.query.trim().toLowerCase();
     return state.words.filter((word) => {
@@ -73,7 +80,7 @@
           (duplicates.get(duplicateKey(word.word, word.reading)) || 0) < 2) return false;
       if (state.posFilter && !state.posFilter.matches(word)) return false;
       if (!query) return true;
-      return [word.word, word.reading, word.meaning, word.part_of_speech, word.jlpt_level, word.added_on]
+      return [word.word, word.reading, word.meaning, displayedMeaning(word), word.part_of_speech, word.jlpt_level, word.added_on]
         .join(" ")
         .toLowerCase()
         .includes(query);
@@ -271,6 +278,7 @@
         meaning: suggestion.meaning,
         part_of_speech: suggestion.part_of_speech,
         jlpt_level: suggestion.jlpt_level,
+        meanings: suggestion.meanings,
       }));
       const data = await SA.api("/api/words/apply", {
         method: "POST",
@@ -333,17 +341,9 @@
 
       const meaningCell = document.createElement("td");
       meaningCell.className = "w-meaning";
-      const meaning = document.createElement("span");
-      meaning.textContent = word.meaning;
-      meaningCell.append(meaning);
-      if (state.showTranslations && SA.language() !== "en" && SA.language() !== "dev") {
-        const translated = document.createElement("span");
-        translated.className = "meaning-translation";
-        translated.dataset.wordId = word.id;
-        translated.textContent = "…";
-        meaningCell.append(translated);
-      }
-      meaningCell.title = word.meaning;
+      meaningCell.dataset.label = SA.t("home.meaning");
+      meaningCell.textContent = displayedMeaning(word);
+      meaningCell.title = meaningCell.textContent;
       tr.append(meaningCell);
 
       const partOfSpeechCell = document.createElement("td");
@@ -411,7 +411,6 @@
     $("word-page-prev").disabled = state.page === 0;
     $("word-page-next").disabled = state.page >= pages - 1;
     $("word-page-position").textContent = SA.t("review.position", { current: state.page + 1, total: pages });
-    if (state.showTranslations) translateVisibleMeanings();
 
     const empty = $("word-empty");
     const scroll = $("table-scroll");
@@ -543,39 +542,6 @@
   });
   $("word-page-prev").addEventListener("click", () => { state.page -= 1; render(); });
   $("word-page-next").addEventListener("click", () => { state.page += 1; render(); });
-
-  $("translate-meanings").addEventListener("click", () => {
-    if ((SA.language() === "en" || SA.language() === "dev")) {
-      SA.toast(SA.t("home.choose_translation_language"));
-      return;
-    }
-    state.showTranslations = !state.showTranslations;
-    $("translate-meanings").classList.toggle("active", state.showTranslations);
-    render();
-  });
-
-  async function translateVisibleMeanings() {
-    const targets = Array.from(document.querySelectorAll(".meaning-translation[data-word-id]"));
-    const words = new Map(state.words.map((word) => [word.id, word]));
-    let index = 0;
-    let failed = false;
-    async function worker() {
-      while (index < targets.length && !failed) {
-        const target = targets[index];
-        index += 1;
-        const word = words.get(target.dataset.wordId);
-        if (!word) continue;
-        try {
-          target.textContent = await SA.translateMeaning(word);
-        } catch (error) {
-          target.textContent = "—";
-          if (!failed) SA.toast(error.message, "error");
-          failed = true;
-        }
-      }
-    }
-    await Promise.all([worker(), worker(), worker()]);
-  }
 
   state.posFilter = SATagFilter($("home-pos-filter"), () => { state.page = 0; render(); });
 

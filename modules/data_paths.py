@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "Data"
 WORDS_FILE = DATA_DIR / "words.csv"
+WORD_MEANINGS_FILE = DATA_DIR / "word_meanings.csv"
 GRAMMAR_FILE = DATA_DIR / "grammar.csv"
 NOTES_DIR = DATA_DIR / "Notes"
 ARTICLES_DIR = DATA_DIR / "Articles"

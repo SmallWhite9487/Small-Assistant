@@ -6,7 +6,6 @@ from web_services.ai import AIChecker
 from web_services.common import ApiError
 from web_services.composition import used_words
 from web_services.conjugation import ConjugationService
-from web_services.translation import MachineTranslationService
 from .common import body, notes, words
 
 
@@ -43,12 +42,6 @@ def api_composition_used_words():
 @bp.post("/api/ai/note")
 def api_ai_note():
     return jsonify(AIChecker.note_writing(body()))
-
-
-@bp.post("/api/translate/meaning")
-def api_translate_meaning():
-    data = body()
-    return jsonify(translation=MachineTranslationService.meaning(data.get("meaning"), data.get("language")))
 
 
 @bp.get("/api/conjugation")

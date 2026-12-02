@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const state = { items: [], query: "", filter: "all", category: "", showTranslations: false };
+  const state = { items: [], query: "", filter: "all", category: "" };
   const FIELDS = ["pattern", "connection", "meaning", "example", "category", "jlpt_level"];
   const FIELD_LABELS = {
     pattern: "grammar.pattern",
@@ -76,42 +76,7 @@
   }
 
   function meaningCell(item) {
-    const td = cell("w-meaning", item.meaning, "home.meaning");
-    if (item.meaning && state.showTranslations && SA.language() !== "en" && SA.language() !== "dev") {
-      const translated = document.createElement("span");
-      translated.className = "meaning-translation";
-      translated.dataset.itemId = item.id;
-      translated.textContent = "…";
-      const original = td.textContent;
-      td.textContent = "";
-      const text = document.createElement("span");
-      text.textContent = original;
-      td.append(text, translated);
-    }
-    return td;
-  }
-
-  async function translateVisibleMeanings() {
-    const targets = Array.from(document.querySelectorAll(".meaning-translation[data-item-id]"));
-    const items = new Map(state.items.map((item) => [item.id, item]));
-    let index = 0;
-    let failed = false;
-    async function worker() {
-      while (index < targets.length && !failed) {
-        const target = targets[index];
-        index += 1;
-        const item = items.get(target.dataset.itemId);
-        if (!item) continue;
-        try {
-          target.textContent = await SA.translateMeaning(item);
-        } catch (error) {
-          target.textContent = "—";
-          if (!failed) SA.toast(error.message, "error");
-          failed = true;
-        }
-      }
-    }
-    await Promise.all([worker(), worker(), worker()]);
+    return cell("w-meaning", item.meaning, "home.meaning");
   }
 
   function button(iconName, title, handler, extra) {
@@ -382,16 +347,6 @@
   $("search").addEventListener("input", (event) => {
     state.query = event.target.value;
     render();
-  });
-  $("translate-meanings").addEventListener("click", () => {
-    if (SA.language() === "en" || SA.language() === "dev") {
-      SA.toast(SA.t("home.choose_translation_language"));
-      return;
-    }
-    state.showTranslations = !state.showTranslations;
-    $("translate-meanings").classList.toggle("active", state.showTranslations);
-    render();
-    if (state.showTranslations) translateVisibleMeanings();
   });
   $("category-filter").addEventListener("change", (event) => {
     state.category = event.target.value;
