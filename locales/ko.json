@@ -316,7 +316,7 @@
   "revision.reading": "읽기",
   "revision.guess": "추측",
   "revision.need_kana_meanings": "뜻이 있는 단어가 부족합니다",
-  "revision.need_kana_meanings_help": "가나 단어에 뜻을 추가하거나 입력 모드로 전환하세요.",
+  "revision.need_kana_meanings_help": "선택한 언어의 뜻을 추가하거나 필터를 조정하거나 입력 모드로 전환하세요.",
   "revision.meaning": "뜻",
   "revision.answer": "정답",
   "revision.choices": "객관식",

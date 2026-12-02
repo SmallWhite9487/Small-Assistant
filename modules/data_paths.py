@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "Data"
 WORDS_FILE = DATA_DIR / "words.csv"
-WORD_MEANINGS_FILE = DATA_DIR / "word_meanings.csv"
+I18N_MEANINGS_FILE = DATA_DIR / "i18n_meanings.csv"
 GRAMMAR_FILE = DATA_DIR / "grammar.csv"
 NOTES_DIR = DATA_DIR / "Notes"
 ARTICLES_DIR = DATA_DIR / "Articles"
@@ -98,6 +98,7 @@ def migrate_data(root: Path = ROOT) -> None:
     for source, target in (
         (root / "words.csv", data / "words.csv"),
         (root / "grammar.csv", data / "grammar.csv"),
+        (data / "word_meanings.csv", data / "i18n_meanings.csv"),
         (root / "Notes", data / "Notes"),
         (root / "user_data", data / "user_data"),
         (root / "user_data" / "reading", data / "Articles"),

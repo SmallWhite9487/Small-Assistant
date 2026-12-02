@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import csv
-import threading
 import unicodedata
 import uuid
 from datetime import date
@@ -9,19 +8,9 @@ from pathlib import Path
 
 from modules.atomic import atomic_text_writer
 from modules.storage import CSV_FIELDS, VocabularyStore
-from modules.data_paths import WORD_MEANINGS_FILE
+from modules.data_paths import I18N_MEANINGS_FILE
 from .common import ApiError, WEB_WORDS, _flag, _text, jlpt_level
-
-MEANING_LANGUAGES = ("zh-tw", "zh-cn", "en-us", "ko", "jp")
-MEANING_FIELDS = ("uuid", *MEANING_LANGUAGES)
-
-
-def _validated_meanings(value: object) -> dict[str, str]:
-    if not isinstance(value, dict) or set(value) != set(MEANING_LANGUAGES):
-        raise ApiError("Invalid multilingual meanings.")
-    if any(not isinstance(value[key], str) or len(value[key].strip()) > 500 for key in MEANING_LANGUAGES):
-        raise ApiError("Invalid multilingual meaning text.")
-    return {key: value[key].strip() for key in MEANING_LANGUAGES}
+from .meanings import MEANING_LANGUAGES, MeaningsStore, validated_meanings
 
 
 def _atomic_write(path: Path, words: list[dict[str, str]]) -> None:
@@ -47,34 +36,20 @@ class WordService:
 
     def __init__(self, path: Path | None = None, meanings_path: Path | None = None) -> None:
         self.path = path or WEB_WORDS
-        self.meanings_path = meanings_path or (self.path.with_name("word_meanings.csv") if path else WORD_MEANINGS_FILE)
+        self.meanings_path = meanings_path or (self.path.with_name("i18n_meanings.csv") if path else I18N_MEANINGS_FILE)
+        self.meaning_store = MeaningsStore(self.meanings_path)
         self.store = VocabularyStore(self.path)
-        self.lock = threading.RLock()
+        self.lock = self.meaning_store.lock
 
     def _meanings(self) -> dict[str, dict[str, str]]:
-        if not self.meanings_path.exists():
-            return {}
-        with self.meanings_path.open(encoding="utf-8", newline="") as file:
-            reader = csv.DictReader(file)
-            if tuple(reader.fieldnames or ()) != MEANING_FIELDS:
-                raise ApiError("The multilingual meanings CSV has invalid columns.", 500)
-            result = {}
-            for row in reader:
-                word_id = row.get("uuid", "")
-                if not word_id or word_id in result or None in row or any(row.get(key) is None for key in MEANING_LANGUAGES):
-                    raise ApiError("The multilingual meanings CSV has invalid or duplicate IDs.", 500)
-                result[word_id] = {key: row[key] for key in MEANING_LANGUAGES}
-            return result
+        return self.meaning_store.load()
 
     def _save_meanings(self, meanings: dict[str, dict[str, str]]) -> None:
-        with atomic_text_writer(self.meanings_path, newline="") as file:
-            writer = csv.DictWriter(file, fieldnames=MEANING_FIELDS)
-            writer.writeheader()
-            writer.writerows({"uuid": word_id, **value} for word_id, value in meanings.items())
+        self.meaning_store.save(meanings)
 
     @staticmethod
     def _with_meanings(words: list[dict[str, str]], meanings: dict[str, dict[str, str]]) -> list[dict]:
-        return [{**word, "meanings": meanings.get(word["id"], {})} for word in words]
+        return MeaningsStore.attach(words, meanings)
 
     def all(self) -> list[dict]:
         with self.lock:
@@ -217,7 +192,7 @@ class WordService:
                 if all(entry[key] == original[key] for key in ("word", "reading", "meaning", "part_of_speech", "jlpt_level")):
                     suggestion = suggested[entry["id"]]
                     if all(entry[key] == suggestion[key] for key in ("word", "reading", "meaning", "part_of_speech")):
-                        meanings[entry["id"]] = _validated_meanings(suggestion["meanings"])
+                        meanings[entry["id"]] = validated_meanings(suggestion["meanings"])
                     if proposed[entry["id"]]:
                         entry["jlpt_level"] = proposed[entry["id"]]
                     entry["check_ai"] = "False"
@@ -253,7 +228,7 @@ class WordService:
             if "jlpt_level" in change:
                 prepared[word_id]["jlpt_level"] = jlpt_level(change)
             if "meanings" in change:
-                translated[word_id] = _validated_meanings(change["meanings"])
+                translated[word_id] = validated_meanings(change["meanings"])
         with self.lock:
             words = self.store.load()
             known = {item["id"] for item in words}

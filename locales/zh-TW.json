@@ -316,7 +316,7 @@
   "revision.reading": "讀音",
   "revision.guess": "猜測",
   "revision.need_kana_meanings": "有意思的詞語不足",
-  "revision.need_kana_meanings_help": "請為純假名詞語新增意思，或切換至輸入模式。",
+  "revision.need_kana_meanings_help": "請補充目前語言的意思、調整篩選條件，或切換至輸入模式。",
   "revision.meaning": "意思",
   "revision.answer": "答案",
   "revision.choices": "選擇題",

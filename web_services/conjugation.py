@@ -43,7 +43,7 @@ class ConjugationService:
         return {"recognized": True, "base": base, "kind": kind, "groups": payload}
 
     @staticmethod
-    def overview(words: list[dict[str, str]], mode: str, query: str, page: int) -> dict:
+    def overview(words: list[dict], mode: str, query: str, page: int) -> dict:
         groups = VERB_GROUPS if mode == "verb" else ADJECTIVE_GROUPS
         columns = [name for _, names in groups for name in names]
         column_groups = [
@@ -59,7 +59,8 @@ class ConjugationService:
             is_adjective = any(tag in {"adj", "adjective"} or tag.startswith("adj-") for tag in tags)
             if not (is_verb if mode == "verb" else is_adjective):
                 continue
-            searchable = " ".join(word.get(key, "") for key in ("word", "reading", "meaning"))
+            searchable = " ".join([*(word.get(key, "") for key in ("word", "reading", "meaning")),
+                                   *word.get("meanings", {}).values()])
             if normalized_query not in unicodedata.normalize("NFKC", searchable).casefold():
                 continue
             selected.append((word, tags))
@@ -90,6 +91,7 @@ class ConjugationService:
                 "word": word.get("word", ""),
                 "reading": word.get("reading", ""),
                 "meaning": word.get("meaning", ""),
+                "meanings": word.get("meanings", {}),
                 "recognized": result["recognized"],
                 "base": result.get("base", ""),
                 "verb_group": verb_group(text) if mode == "verb" and result["recognized"] else None,

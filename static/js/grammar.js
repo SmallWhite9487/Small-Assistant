@@ -52,7 +52,7 @@
       if (state.filter === "flagged" && item.check_ai !== "True") return false;
       if (state.category && item.category !== state.category) return false;
       if (!query) return true;
-      return [item.pattern, item.connection, item.meaning, item.example, item.category, item.jlpt_level, item.notes]
+      return [item.pattern, item.connection, item.meaning, SA.meaning(item, ""), item.example, item.category, item.jlpt_level, item.notes]
         .join(" ")
         .toLowerCase()
         .includes(query);
@@ -76,7 +76,7 @@
   }
 
   function meaningCell(item) {
-    return cell("w-meaning", item.meaning, "home.meaning");
+    return cell("w-meaning", SA.meaning(item), "home.meaning");
   }
 
   function button(iconName, title, handler, extra) {
@@ -321,6 +321,7 @@
       .map((suggestion) => ({
         id: suggestion.id,
         notes: byId.get(suggestion.id).notes,
+        meanings: suggestion.meanings,
         ...Object.fromEntries(FIELDS.map((field) => [field, suggestion[field]])),
       }));
     if (changes.length === 0) {

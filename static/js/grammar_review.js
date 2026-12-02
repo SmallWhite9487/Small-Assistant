@@ -47,7 +47,7 @@
     const item = state.queue[state.index];
     $("flash-pattern").textContent = item.pattern;
     setText("flash-connection", item.connection);
-    $("flash-meaning").textContent = item.meaning;
+    $("flash-meaning").textContent = SA.meaning(item);
     setText("flash-example", item.example);
     setText("flash-category", item.category ? "#." + item.category : "");
     setText("flash-notes", item.notes);

@@ -33,7 +33,7 @@ class Element {
   contains() { return false; }
 }
 
-async function quiz(words, storage = new Map(), apiExtra, DateClass = Date) {
+async function quiz(words, storage = new Map(), apiExtra, DateClass = Date, language = "en") {
   const elements = new Map();
   const get = (id) => {
     if (!elements.has(id)) elements.set(id, new Element());
@@ -71,6 +71,7 @@ async function quiz(words, storage = new Map(), apiExtra, DateClass = Date) {
     Date: DateClass,
     SA: {
       ready: Promise.resolve(),
+      language: () => language,
       api: async (url, options) => {
         if (url === "/api/words") return { words };
         if (url === "/api/weights") return { weights: {} };
@@ -84,6 +85,9 @@ async function quiz(words, storage = new Map(), apiExtra, DateClass = Date) {
     },
   };
   context.window.SA = context.SA;
+  const shuffle = context.SA.shuffle;
+  vm.runInNewContext(source("study_helpers.js"), context);
+  context.SA.shuffle = shuffle;
   vm.runInNewContext(source("tag_filter.js"), context);
   context.SATagFilter = context.window.SATagFilter;
   vm.runInNewContext(source("revision.js"), context);
@@ -212,4 +216,50 @@ test("date filters cross the year boundary", async () => {
   const ui = await quiz(dated, new Map(), undefined, NewYearDate);
   ui.change("revision-date-range", "3");
   assert.match(ui.get("revision-level-count").textContent, /"count":2/);
+});
+
+const localizedWords = words.slice(0, 3).map((word, index) => ({
+  ...word,
+  meanings: { "zh-tw": ["貓", "狗", "鳥"][index], "zh-cn": ["猫", "狗", "鸟"][index],
+    "en-us": ["cat", "dog", "bird"][index], ko: ["고양이", "개", "새"][index],
+    jp: ["ネコ科の動物", "イヌ科の動物", "羽のある動物"][index] },
+}));
+
+test("choices, both hints and feedback use the selected language", async () => {
+  for (const [language, key] of [["en", "en-us"], ["zh-TW", "zh-tw"], ["zh-CN", "zh-cn"], ["ko", "ko"], ["ja", "jp"]]) {
+    const ui = await quiz(localizedWords, new Map(), undefined, Date, language);
+    const expected = localizedWords[0].meanings[key];
+    assert.deepEqual(ui.get("quiz-options").children.map((button) => button.dataset.value),
+      localizedWords.map((word) => word.meanings[key]));
+    ui.click("tip-btn");
+    ui.click("tip-btn");
+    assert.ok(ui.get("quiz-tip").textContent.endsWith(expected));
+    ui.get("quiz-options").children[0].dispatchEvent({ type: "click" });
+    assert.ok(ui.get("quiz-feedback").textContent.endsWith(expected));
+
+    const storage = new Map([["sa.revision.settings", JSON.stringify({ answer: "typing" })]]);
+    const typed = await quiz(localizedWords, storage, undefined, Date, language);
+    typed.click("tip-btn");
+    assert.equal(typed.get("quiz-tip").textContent, expected);
+    typed.get("quiz-entry").value = "wrong";
+    typed.click("quiz-check");
+    typed.click("quiz-override");
+    assert.ok(typed.get("quiz-feedback").textContent.endsWith(expected));
+
+    const guessing = await quiz(localizedWords,
+      new Map([["sa.revision.settings", JSON.stringify({ guess: "word" })]]), undefined, Date, language);
+    guessing.click("tip-btn");
+    assert.equal(guessing.get("quiz-tip").textContent, expected);
+  }
+});
+
+test("kana-only questions use localized meanings and untranslated distractors are excluded", async () => {
+  const kana = localizedWords.map((word) => ({ ...word, word: word.reading }));
+  const untranslated = { ...words[4], meaning: "", meanings: {} };
+  const ui = await quiz([...kana, untranslated],
+    new Map([["sa.revision.settings", JSON.stringify({ guess: "word" })]]), undefined, Date, "zh-CN");
+  assert.deepEqual(ui.get("quiz-options").children.map((button) => button.dataset.value), ["猫", "狗", "鸟"]);
+  const empty = await quiz([untranslated, { ...untranslated, id: "missing" }], new Map(), undefined, Date, "ko");
+  assert.equal(empty.get("quiz-card").hidden, true);
+  assert.equal(empty.get("revision-empty-title").textContent, "revision.need_kana_meanings");
 });

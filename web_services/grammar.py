@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 import csv
-import threading
 import uuid
 from datetime import date
 from pathlib import Path
 
 from modules.atomic import atomic_text_writer
+from modules.data_paths import I18N_MEANINGS_FILE
 from .common import ApiError, WEB_GRAMMAR, _flag, _text, jlpt_level
+from .meanings import MEANING_LANGUAGES, MeaningsStore, validated_meanings
 
 
 GRAMMAR_FIELDS = [
@@ -37,9 +38,10 @@ GRAMMAR_LIMITS = {
 class GrammarService:
     """Serialised access to grammar.csv (grammar points and particles)."""
 
-    def __init__(self, path: Path | None = None) -> None:
+    def __init__(self, path: Path | None = None, meanings_path: Path | None = None) -> None:
         self.path = path or WEB_GRAMMAR
-        self.lock = threading.RLock()
+        self.meaning_store = MeaningsStore(meanings_path or (self.path.with_name("i18n_meanings.csv") if path else I18N_MEANINGS_FILE))
+        self.lock = self.meaning_store.lock
 
     def _load(self) -> list[dict[str, str]]:
         if not self.path.exists():
@@ -65,11 +67,11 @@ class GrammarService:
             raise ApiError("Enter a grammar point or particle.")
         return values
 
-    def all(self) -> list[dict[str, str]]:
+    def all(self) -> list[dict]:
         with self.lock:
-            return self._load()
+            return self.meaning_store.attach(self._load(), self.meaning_store.load())
 
-    def create(self, data: dict) -> dict[str, str]:
+    def create(self, data: dict) -> dict:
         entry = {
             "id": str(uuid.uuid4()),
             **self._fields(data),
@@ -79,22 +81,30 @@ class GrammarService:
         }
         with self.lock:
             items = self._load()
+            meanings = self.meaning_store.load()
             items.append(entry)
             self._save(items)
-        return entry
+            meanings[entry["id"]] = dict.fromkeys(MEANING_LANGUAGES, "")
+            self.meaning_store.save(meanings)
+            return self.meaning_store.attach([entry], meanings)[0]
 
-    def update(self, item_id: str, data: dict) -> dict[str, str]:
+    def update(self, item_id: str, data: dict) -> dict:
         values = self._fields(data)
+        level = jlpt_level(data) if "jlpt_level" in data else None
         with self.lock:
             items = self._load()
             entry = next((item for item in items if item["id"] == item_id), None)
             if entry is None:
                 raise ApiError("That grammar point no longer exists.", 404)
+            meanings = self.meaning_store.load()
+            if any(entry[key] != values[key] for key in ("pattern", "connection", "meaning")):
+                meanings[item_id] = dict.fromkeys(MEANING_LANGUAGES, "")
+                self.meaning_store.save(meanings)
             entry.update(values, check_ai=_flag(data, "check_ai", entry["check_ai"] == "True"))
-            if "jlpt_level" in data:
-                entry["jlpt_level"] = jlpt_level(data)
+            if level is not None:
+                entry["jlpt_level"] = level
             self._save(items)
-            return dict(entry)
+            return self.meaning_store.attach([entry], meanings)[0]
 
     def delete(self, item_id: str) -> None:
         with self.lock:
@@ -102,7 +112,11 @@ class GrammarService:
             remaining = [item for item in items if item["id"] != item_id]
             if len(remaining) == len(items):
                 raise ApiError("That grammar point no longer exists.", 404)
+            meanings = self.meaning_store.load()
             self._save(remaining)
+            if item_id in meanings:
+                del meanings[item_id]
+                self.meaning_store.save(meanings)
 
     def set_check(self, item_id: str, enabled: bool) -> dict[str, str]:
         with self.lock:
@@ -114,11 +128,12 @@ class GrammarService:
             self._save(items)
             return dict(entry)
 
-    def apply_corrections(self, changes: object) -> list[dict[str, str]]:
+    def apply_corrections(self, changes: object) -> list[dict]:
         """Apply AI corrections in one atomic save and clear their AI flags."""
         if not isinstance(changes, list) or not changes:
             raise ApiError("No corrections were supplied.")
         prepared: dict[str, dict[str, str]] = {}
+        translated: dict[str, dict[str, str]] = {}
         for change in changes:
             if not isinstance(change, dict):
                 raise ApiError("A correction was malformed.")
@@ -129,29 +144,47 @@ class GrammarService:
             if item_id in prepared:
                 raise ApiError("The same grammar point was corrected twice.")
             prepared[item_id] = values
+            if "meanings" in change:
+                translated[item_id] = validated_meanings(change["meanings"], 1000)
         with self.lock:
             items = self._load()
             if not prepared.keys() <= {item["id"] for item in items}:
                 raise ApiError("One of the grammar points no longer exists.", 409)
+            meanings = self.meaning_store.load()
+            for entry in items:
+                change = prepared.get(entry["id"])
+                if change and any(entry[key] != change[key] for key in ("pattern", "connection", "meaning")):
+                    meanings[entry["id"]] = dict.fromkeys(MEANING_LANGUAGES, "")
+            self.meaning_store.save(meanings)
             for entry in items:
                 if entry["id"] in prepared:
                     entry.update(prepared[entry["id"]], check_ai="False")
             self._save(items)
-            return items
+            meanings.update(translated)
+            self.meaning_store.save(meanings)
+            return self.meaning_store.attach(items, meanings)
 
-    def save_ai_levels(self, suggestions: list[dict], snapshot: list[dict]) -> list[dict[str, str]]:
+    def save_ai_levels(self, suggestions: list[dict], snapshot: list[dict]) -> list[dict]:
         proposed = {item["id"]: jlpt_level(item) for item in suggestions}
+        suggested = {item["id"]: item for item in suggestions}
+        translated = {item["id"]: validated_meanings(item["meanings"], 1000) for item in suggestions}
         originals = {item["id"]: item for item in snapshot}
         with self.lock:
             items = self._load()
+            meanings = self.meaning_store.load()
             for entry in items:
                 original = originals.get(entry["id"])
                 if entry["id"] not in proposed or not original:
                     continue
-                if proposed[entry["id"]] and all(entry[key] == original[key] for key in ("pattern", "connection", "meaning", "example", "category", "jlpt_level")):
-                    entry["jlpt_level"] = proposed[entry["id"]]
+                if all(entry[key] == original[key] for key in ("pattern", "connection", "meaning", "example", "category", "jlpt_level")):
+                    suggestion = suggested[entry["id"]]
+                    if all(entry[key] == suggestion[key] for key in ("pattern", "connection", "meaning")):
+                        meanings[entry["id"]] = translated[entry["id"]]
+                    if proposed[entry["id"]]:
+                        entry["jlpt_level"] = proposed[entry["id"]]
             self._save(items)
-            return [entry for entry in items if entry["id"] in proposed]
+            self.meaning_store.save(meanings)
+            return self.meaning_store.attach([entry for entry in items if entry["id"] in proposed], meanings)
 
     def clear_flags(self, ids: set[str]) -> None:
         with self.lock:

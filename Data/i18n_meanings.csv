@@ -109,8 +109,8 @@ b959004d-9d58-419e-ad46-bece4fe42256,夢；夢想,梦；梦想,dream,꿈,眠っ�
 db465d04-efd8-4405-a77e-13fd3b813a47,親切；熱心助人,亲切；热心助人,kind,친절함,人を思いやって助けるさま
 2b7cb1c9-94de-45e1-bfe2-23b3c8d0d99c,方便,方便,convenient,편리함,使いやすく役に立つさま
 33c713bd-3fc9-4941-8ce0-aff36ad31180,很棒；美好,很棒；美好,lovely/nice,멋짐; 근사함,心を引かれるほどすばらしいさま
-900b5df3-5af8-4255-9c49-cbfbd03eb24e,大的,大的,big,크다,形や規模が普通より大である
-8952a4bf-2d10-4faa-98c6-25fd035e9070,小的,小的,small,작다,形や規模が普通より小である
+900b5df3-5af8-4255-9c49-cbfbd03eb24e,大的,大的,big,큰,大きい
+8952a4bf-2d10-4faa-98c6-25fd035e9070,小的,小的,small,작은,小さい
 f2770af3-54f2-4063-9b39-3e314b025750,好的,好的,good,좋다,望ましく好ましい
 4865b019-61bd-4e0c-9929-a02747db839e,壞的；不好的,坏的；不好的,bad,나쁘다,好ましくない、または良好でない
 25e33fef-d528-473a-844e-a2326cb3a7db,炎熱的,炎热的,hot,덥다,気温が高く感じられる
@@ -856,7 +856,6 @@ e6d65dd7-0f42-499f-94ba-2a36456203ff,替代；代替品,替代；替代品,"subs
 042f495b-c13f-478b-88ba-9576e77bf8f1,登場；出現,登场；出现,"appearance (on stage), entering (the scene)",등장,舞台や場面に現れること
 461805b5-8a50-4d90-ae74-7f9bc6885a20,登機；搭乘（飛機、船）,登机；乘坐（飞机、船）,boarding (a plane or ship),탑승,飛行機や船などに乗り込むこと
 000fa68b-d28a-4f3b-a9d5-4015d1364c8d,許可；批准,许可；批准,"permission, approval",허가; 승인,してもよいと認めること
-53790ba6-577b-41e4-a0be-b311412da70c,尋求；要求；想要,寻求；要求；想要,"to seek, to request, to want",구하다; 요청하다; 바라다,必要なものを探す。また、相手に要求する
 63e7e169-9684-45cd-8cd9-7a9fe40cef7e,禁止事項,禁止事项,"prohibited items, forbidden matters",금지 사항,してはいけない事柄
 829a16a9-3830-4e8c-b265-1e84ae7d73d6,身邊的；熟悉的,身边的；熟悉的,"near oneself, close to one, familiar",가까운; 친숙한,自分の近くにあり、よく知っている
 964ee7dd-5cef-4b7f-bca2-dbcb1c471934,製作；做,制作；做,"to make, to produce",만들다,材料を使って物を作り出す
@@ -1100,3 +1099,25 @@ f80a0c19-5aef-4d27-827e-06b5f40a94cb,慢慢地；從容地,慢慢地；从容地
 328ba70a-b699-4213-a7cc-ae98eec4b865,最近；近來,最近；近来,"Recently, lately",최근; 요즘,現在に近い過去
 d8e5e99e-4602-49ce-ab1c-de4c8acf773e,大概；或許,大概；或许,"Probably, perhaps",아마; 어쩌면,確かではないが、そうかもしれないさま
 134e83d3-e375-44a7-9838-faedcb89978e,沒那麼；不太（常與否定搭配）,没那么；不太（常与否定搭配）,"Not so much, not that much",그렇게까지; 그다지,その程度には及ばないさま。多くは否定表現と使う
+4dcf974e-edea-4824-8d88-f8ef70926c5b,約在某個時間；……左右,约在某个时间；……左右,Around a certain time or hour,어떤 시각쯤; 무렵,ある時刻のおおよその前後を表す
+0591f90c-ea1b-4b87-b374-9c192a91a964,想要做某事,想要做某事,To want to do something,무엇을 하고 싶다,ある行為をしたいという希望を表す
+40e449d0-5925-412e-9b0f-dff306ed3388,提示句子的主題,提示句子的主题,Topic marker indicating the theme of the sentence,문장의 화제를 나타내는 조사,文で取り上げる話題を示す助詞
+233158a8-63a0-466b-8c50-bb4fcf9ee1d9,表示動作發生的場所,表示动作发生的场所,Indicates the location where an action takes place,동작이 이루어지는 장소를 나타냄,動作が行われる場所を示す
+d99c58b8-d40e-4db0-9a2f-3a3bbcc0120d,標示動作的直接受詞,标示动作的直接宾语,Marks the direct object of an action,동작의 직접 목적어를 나타냄,動作が直接及ぶ対象を示す
+f8c4204c-0180-4263-b1c9-321705ddbe82,表示對象、目的地或到達點,表示对象、目的地或到达点,"Indicates the target, destination, or point of arrival.",대상이나 목적지 또는 도착점을 나타냄,動作の対象や目的地、到達点を示す
+64f3a2b6-a6aa-43f5-bab1-3ac8e2bc6d73,標示句子的主語,标示句子的主语,Marks the grammatical subject of a sentence,문장의 문법적 주어를 나타내는 조사,文の主語を示す助詞
+ea697694-ef3b-4d5a-bfd1-fd86fcb09830,不完全列舉名詞；……和……等,不完全列举名词；……和……等,Used to list nouns non-exhaustively (such as... and...) flavoring,명사를 예시하여 나열함; ~와 ~ 등,複数の名詞を例として挙げる
+bd55dfb4-9283-451c-bd13-b259c98b5117,從……起；表示時間或地點的起點,从……起；表示时间或地点的起点,From (indicating starting point in time or place),~부터; 시간이나 장소의 출발점,時間や場所の始まりを示す
+671045c8-e764-4485-84f6-d511dbec397b,直到……；表示時間或地點的終點,直到……；表示时间或地点的终点,Until / up to (indicating endpoint in time or place),~까지; 시간이나 장소의 끝점,時間や場所の終わりや限界を示す
+1c3a0aa8-0cca-40d6-bc9c-60888120affc,表示兩個名詞間的所有、屬性或修飾關係,表示两个名词间的所有、属性或修饰关系,"Indicates possession, attribution, or modification between two nouns.",두 명사 사이의 소유·속성·수식 관계를 나타냄,名詞と名詞を結び所有や属性などを示す
+ee9c0322-41e3-4ff0-84cf-08a3dc678274,只有……；表示限定,只有……；表示限定,"Indicates a limit or restriction, meaning 'only' or 'just'.",~만; 한정이나 제한을 나타냄,範囲や数量を限定する
+5fbb7420-7905-4cf3-9e03-aa6e4f8e71e8,比……；或表示起點的「從……」,比……；或表示起点的“从……”,"Used for comparison, meaning 'than', or to indicate a starting point, meaning 'from'.",~보다; 비교의 기준이나 출발점을 나타냄,比較の基準や起点を示す
+ce585e26-02ac-4b6b-bfbd-98b2d8ca30d1,表示疑問、不確定或選擇,表示疑问、不确定或选择,"Used to indicate a question, uncertainty, or an alternative.",의문·불확실함·선택을 나타냄,疑問や不確かさ、選択を示す
+afa13620-7133-458c-88c0-5401e8630908,是……還是……；列出選擇,是……还是……；列出选择,Used to present two or more alternatives (either A or B).,~인지 ~인지; 둘 이상의 선택지를 제시함,二つ以上の選択肢を並べて示す
+1a2e8590-77e3-4456-b5ff-5cea5fbf0774,尋求認同、確認或緩和語氣,寻求认同、确认或缓和语气,"Used to seek agreement, confirmation, or to soften a statement.",동의나 확인을 구하거나 말투를 부드럽게 함,同意や確認を求めたり表現を和らげたりする
+e8f55a65-f2e7-4631-b881-2320b4320152,強調陳述、告知新資訊或表達強烈意見,强调陈述、告知新信息或表达强烈意见,"Used to emphasize a statement, provide new information, or express a strong opinion.",진술을 강조하거나 새 정보를 알리거나 강한 의견을 나타냄,内容を強調したり相手の知らない情報を伝えたりする
+fe082116-611c-4599-9275-62d200f3272d,約在……時；……左右,约在……时；……左右,around (time); about,~시쯤; ~무렵,時刻のおおよその前後を表す
+ac8348b9-2898-4fa9-ae8d-dc1b4d2c84b1,只有；僅僅,只有；仅仅,only; just,~만; 오직,ある物事だけに範囲を限る
+afc59db6-f260-47ec-b774-7d13e9fce9f9,大約；左右,大约；左右,"about, approximately",~쯤; ~정도,数量や期間のおおよその程度を表す
+54b7b750-e95b-4aed-b3c8-e7c51e52c7ef,同意,同意,"agreement, consent",동의,同意
+04223d8f-2c51-429a-9e59-61279a748608,尋求、要求,寻求、要求,"to seek, to request, to demand","구하다, 요구하다",求める

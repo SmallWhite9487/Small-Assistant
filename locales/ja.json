@@ -316,7 +316,7 @@
   "revision.reading": "読み",
   "revision.guess": "推測",
   "revision.need_kana_meanings": "意味のある単語が足りません",
-  "revision.need_kana_meanings_help": "かなのみの単語に意味を追加するか、入力モードに切り替えてください。",
+  "revision.need_kana_meanings_help": "選択中の言語の意味を追加するか、絞り込み条件を変えるか、入力モードに切り替えてください。",
   "revision.meaning": "意味",
   "revision.answer": "答え",
   "revision.choices": "選択式",

@@ -94,7 +94,7 @@
     const word = state.queue[state.index];
     $("flash-word").textContent = word.word;
     $("flash-reading").textContent = word.reading || "—";
-    $("flash-meaning").textContent = word.meaning;
+    $("flash-meaning").textContent = SA.meaning(word);
     $("flash-pos").textContent = word.part_of_speech ? "#." + word.part_of_speech : "";
     $("flash-pos").hidden = !word.part_of_speech;
     $("flash-hint-text").textContent = state.revealed ? SA.t("review.answer_shown") : SA.t("review.click_or_press");

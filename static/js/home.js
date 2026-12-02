@@ -64,14 +64,6 @@
     return counts;
   }
 
-  function displayedMeaning(word) {
-    const language = SA.language();
-    const key = { en: "en-us", dev: "en-us", "zh-TW": "zh-tw", "zh-CN": "zh-cn", ko: "ko", ja: "jp" }[language];
-    return (word.meanings && word.meanings[key])
-      || ((language === "en" || language === "dev") && word.meaning)
-      || SA.t("home.translation_missing");
-  }
-
   function visibleWords(duplicates) {
     const query = state.query.trim().toLowerCase();
     return state.words.filter((word) => {
@@ -80,7 +72,7 @@
           (duplicates.get(duplicateKey(word.word, word.reading)) || 0) < 2) return false;
       if (state.posFilter && !state.posFilter.matches(word)) return false;
       if (!query) return true;
-      return [word.word, word.reading, word.meaning, displayedMeaning(word), word.part_of_speech, word.jlpt_level, word.added_on]
+      return [word.word, word.reading, word.meaning, SA.meaning(word, ""), word.part_of_speech, word.jlpt_level, word.added_on]
         .join(" ")
         .toLowerCase()
         .includes(query);
@@ -342,7 +334,7 @@
       const meaningCell = document.createElement("td");
       meaningCell.className = "w-meaning";
       meaningCell.dataset.label = SA.t("home.meaning");
-      meaningCell.textContent = displayedMeaning(word);
+      meaningCell.textContent = SA.meaning(word);
       meaningCell.title = meaningCell.textContent;
       tr.append(meaningCell);
 

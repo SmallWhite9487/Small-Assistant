@@ -316,7 +316,7 @@
   "revision.reading": "Reading",
   "revision.guess": "Guess",
   "revision.need_kana_meanings": "Not enough words with meanings",
-  "revision.need_kana_meanings_help": "Add meanings to kana-only words, or switch to typing mode.",
+  "revision.need_kana_meanings_help": "Add meanings in the selected language, change the filters, or switch to typing mode.",
   "revision.meaning": "Meaning",
   "revision.answer": "Answer",
   "revision.choices": "Choices",

@@ -3,6 +3,14 @@
 
   const SA = window.SA;
 
+  SA.meaning = function (item, missing = SA.t("home.translation_missing")) {
+    const language = SA.language();
+    const key = { en: "en-us", dev: "en-us", "zh-TW": "zh-tw", "zh-CN": "zh-cn", ko: "ko", ja: "jp" }[language];
+    return (item.meanings && item.meanings[key])
+      || ((language === "en" || language === "dev") && item.meaning)
+      || missing;
+  };
+
   SA.checkBatches = async function (items, options) {
     const total = Math.ceil(items.length / options.size);
     for (let index = 0; index < total; index += 1) {

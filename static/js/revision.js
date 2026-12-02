@@ -83,7 +83,7 @@
 
   function questionWords() {
     return eligibleWords().filter((word) =>
-      state.answer !== "choices" || !isKanaOnly(word.word) || (word.meaning || "").trim());
+      state.answer !== "choices" || (state.guess === "word" && !isKanaOnly(word.word)) || SA.meaning(word, "").trim());
   }
 
   function saveSettings() {
@@ -138,7 +138,7 @@
 
   function expectedValue(word) {
     const field = answerField();
-    if (field === "meaning" && isKanaOnly(word.word)) return word.meaning.trim();
+    if (field === "meaning") return SA.meaning(word, "").trim();
     return word[field] || word.word;
   }
 
@@ -221,7 +221,6 @@
   function renderChoices() {
     const word = state.word;
     const field = answerField();
-    const kanaMeaning = isKanaOnly(word.word);
     const correctValue = expectedValue(word);
     const options = [correctValue];
     const seen = new Set(options);
@@ -230,7 +229,7 @@
       .filter((item) => item.id !== word.id
         && partOfSpeech
         && (item.part_of_speech || "").trim().toLowerCase() === partOfSpeech)
-      .map((item) => kanaMeaning ? (item.meaning || "").trim() : (item[field] || item.word))
+      .map((item) => field === "meaning" ? SA.meaning(item, "").trim() : (item[field] || item.word))
       .filter((value) => value));
     for (const value of others) {
       if (!seen.has(value)) {
@@ -326,8 +325,8 @@
     const hint = typing ? "" : "  (T)";
     if (state.tips === 1) {
       let text;
-      if (typing) text = word.meaning;
-      else if (guessingWord) text = word.meaning;
+      if (typing) text = SA.meaning(word);
+      else if (guessingWord) text = SA.meaning(word);
       else if (state.show === "reading" && !isKanaOnly(word.word)) text = word.word;
       else text = word.reading || word.word;
       $("quiz-tip").textContent = text;
@@ -337,7 +336,7 @@
       let extra;
       if (typing) extra = expectedValue(word);
       else if (guessingWord) extra = word.word;
-      else extra = word.meaning;
+      else extra = SA.meaning(word);
       $("quiz-tip").textContent = $("quiz-tip").textContent + "  =  " + extra;
       $("tip-btn").innerHTML = SA.t("revision.tip") + hint;
       $("tip-btn").disabled = true;
@@ -387,7 +386,7 @@
     state.answerDuration = Math.max(0, (performance.now() - state.questionStartedAt) / 1000);
     updateStats();
 
-    const reveal = word.word + "（" + word.reading + "） = " + word.meaning;
+    const reveal = word.word + "（" + word.reading + "） = " + SA.meaning(word);
     if (counted) {
       $("quiz-feedback").textContent = SA.t("revision.correct") + "  " + reveal;
       $("quiz-feedback").className = "quiz-feedback ok";
@@ -417,7 +416,7 @@
     stats.streak = streak + 1;
     state.answerCorrect = true;
     updateStats();
-    $("quiz-feedback").textContent = SA.t("revision.marked_correct") + "  " + state.word.word + "（" + state.word.reading + "） = " + state.word.meaning;
+    $("quiz-feedback").textContent = SA.t("revision.marked_correct") + "  " + state.word.word + "（" + state.word.reading + "） = " + SA.meaning(state.word);
     $("quiz-feedback").className = "quiz-feedback ok";
   }
 

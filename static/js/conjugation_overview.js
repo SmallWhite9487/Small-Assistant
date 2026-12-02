@@ -96,7 +96,7 @@
       if (state.mode === "verb" && item.verb_group) {
         meaning.classList.add("overview-verb-group-" + item.verb_group);
       }
-      meaning.textContent = item.meaning || "—";
+      meaning.textContent = SA.meaning(item);
       tr.append(meaning);
       for (const [index, name] of data.columns.entries()) {
         const cell = document.createElement("td");
