@@ -937,7 +937,6 @@ b983c6ee-a84e-435a-a30d-a1dded46f509,重要；珍貴,重要；珍贵,important,�
 87f3f1c0-3a87-42aa-bd51-81bc9d3cd5e8,禁止吸菸,禁止吸烟,no smoking,금연,たばこを吸ってはいけないこと
 2bc32b00-fa65-474a-b9f0-dd208c09fa3c,疾病；生病,疾病；生病,"illness, sickness",병; 질병,体や心の調子が悪くなること
 ea24bc8a-2eda-4519-bfec-9fc41fbf2f89,內衣；內褲,内衣；内裤,underwear,속옷,服の下に着る衣類
-c77e68b4-cf95-4533-9f82-dccef34d828a,穿（鞋襪、褲子等）,穿（鞋袜、裤子等）,to wear (on feet/legs),신다; 입다,靴や靴下、ズボンなどを身につける
 87db0c7b-c482-437f-95bb-6db1d092aa2c,感冒,感冒,cold (illness),감기,鼻水やせき、熱などが出る病気
 de294211-f459-4518-82d3-f79d87067f5e,疼痛；痛,疼痛；痛,painful,아프다; 통증이 있다,体に痛みを感じる
 df4d39f8-f02b-41e9-a9c0-995e925abf9e,請保重；多保重,请保重；多保重,take care of yourself,몸조리 잘하세요,病人の健康を気遣う丁寧な言葉
@@ -1092,13 +1091,11 @@ cff0642b-d789-4a58-aca3-6f3052ec9dbd,到達；抵達；附著,到达；抵达；
 ade31105-b7a4-4fc3-9d10-32702104d5df,常常；經常,常常；经常,Often; frequently,자주; 잘,何度も繰り返して行うさま
 216222f0-15ca-4755-b2f4-54131a495fde,不太；不怎麼（常與否定搭配）,不太；不怎么（常与否定搭配）,Not much; not very,별로; 그다지,程度が大きくないさま。多くは否定表現と使う
 7e8fd2b1-a74b-470c-b30c-ae8ffa66a531,完全不；一點也不,完全不；一点也不,Not at all,전혀; 하나도,全くそうでないさま。否定表現と使う
-1b7dae77-534d-4dd9-94d8-24804f889b09,非常；很,非常；很,Very,매우; 아주,程度が大きいさま
 865fc930-0be7-4dcc-977c-8a8cf1393aab,稍微；一下子,稍微；一点儿,A little; a bit,조금; 잠깐,量や程度が少ないさま。短い時間
 f80a0c19-5aef-4d27-827e-06b5f40a94cb,慢慢地；從容地,慢慢地；从容地,Slowly; at ease,천천히; 느긋하게,急がず、時間をかけて行うさま
 0daf25a0-e0ce-49d2-ab35-283350369bba,一定；肯定,一定；肯定,"Surely, certainly, undoubtedly",틀림없이; 반드시,確かなこととして強く信じているさま
 328ba70a-b699-4213-a7cc-ae98eec4b865,最近；近來,最近；近来,"Recently, lately",최근; 요즘,現在に近い過去
 d8e5e99e-4602-49ce-ab1c-de4c8acf773e,大概；或許,大概；或许,"Probably, perhaps",아마; 어쩌면,確かではないが、そうかもしれないさま
-134e83d3-e375-44a7-9838-faedcb89978e,沒那麼；不太（常與否定搭配）,没那么；不太（常与否定搭配）,"Not so much, not that much",그렇게까지; 그다지,その程度には及ばないさま。多くは否定表現と使う
 4dcf974e-edea-4824-8d88-f8ef70926c5b,約在某個時間；……左右,约在某个时间；……左右,Around a certain time or hour,어떤 시각쯤; 무렵,ある時刻のおおよその前後を表す
 0591f90c-ea1b-4b87-b374-9c192a91a964,想要做某事,想要做某事,To want to do something,무엇을 하고 싶다,ある行為をしたいという希望を表す
 40e449d0-5925-412e-9b0f-dff306ed3388,提示句子的主題,提示句子的主题,Topic marker indicating the theme of the sentence,문장의 화제를 나타내는 조사,文で取り上げる話題を示す助詞
@@ -1121,3 +1118,100 @@ ac8348b9-2898-4fa9-ae8d-dc1b4d2c84b1,只有；僅僅,只有；仅仅,only; just,
 afc59db6-f260-47ec-b774-7d13e9fce9f9,大約；左右,大约；左右,"about, approximately",~쯤; ~정도,数量や期間のおおよその程度を表す
 54b7b750-e95b-4aed-b3c8-e7c51e52c7ef,同意,同意,"agreement, consent",동의,同意
 04223d8f-2c51-429a-9e59-61279a748608,尋求、要求,寻求、要求,"to seek, to request, to demand","구하다, 요구하다",求める
+7f71de9d-2252-4d7a-b995-71cae018c287,非洲,非洲,Africa,아프리카,アフリカ大陸
+88e37181-98f7-4957-9b38-1776343cb1a3,歐洲,欧洲,Europe,유럽,ヨーロッパ
+3940a206-4ad6-4a5e-b57b-4e0eecb9ef5a,大陸,大陆,continent,대륙,大陸
+ac0c3081-91b3-4eef-87b3-63a7ecdcc6fc,西班牙,西班牙,Spain,스페인,スペイン
+02a8de87-e1e7-487c-ac0a-c53136bb0434,大佛,大佛,giant Buddha statue,대불,大きな仏像
+0597c4e4-af58-46d8-a9a8-c2724b919053,鎌倉,镰仓,Kamakura,가마쿠라,神奈川県の市名
+c78c2642-b512-4e07-b0ea-9209725f5d36,九州,九州,Kyushu,규슈,日本の四大島の一つ
+48755322-8fc6-4b4c-9efa-1b9c2eaaac17,佛像,佛像,Buddha statue,불상,仏の姿をかたどった像
+98411f70-6e84-4fed-999a-aea8ed520684,參拜,参拜,worship at a shrine or temple,참배,神社や寺院に参って拝むこと
+39c96a64-529e-4ed5-b0ea-c68f4d5badae,神奈川縣,神奈川县,Kanagawa Prefecture,가나가와현,日本の県の一つ
+f7edda2e-58e4-4b94-a043-95142141e8df,觀光地,观光地,tourist spot,관광지,観光客が多く訪れる場所
+2eaab469-03d1-48f6-9473-7a2f7937c674,歷史,历史,history,역사,過去の出来事の記録
+830b2a1c-c783-4c9e-bfab-8df39a40efdc,本州,本州,Honshu,혼슈,日本列島最大の島
+4831c624-41a3-46aa-a940-6c580db63b2e,四國,四国,Shikoku,시코쿠,日本列島を構成する主要な島の一つ
+6f694798-8a02-4a54-8b81-4e0ad9d0c129,地方,地方,region,지방,ある特定の地域
+c42ebafd-c563-4f38-8ef3-cd78e1e4a4bd,寺院,寺院,temple,사원,寺院
+4d9a9388-e238-4671-b566-f5c2647cc038,雕刻,雕刻,sculpture,조각,彫刻
+c5814a5b-1273-4fb8-a7db-74695a0a5310,禮拜、祈禱,礼拜、祈祷,to pray,절하다,拝む
+dd15fb45-9342-4f58-98cc-ec78bfff2c4d,寺廟,寺庙,temple,절,お寺
+1779a74c-63b3-4bdb-8b01-dde9663b9ce1,參拜者,参拜者,worshipper,참배객,参拝客
+54ddfe61-70e5-4d9c-ba3b-670cdcac1394,橫濱,横滨,Yokohama,요코하마,横浜
+8f62fbfe-dc80-427f-bb7a-eed9a9aa94cc,關東地區,关东地区,Kanto region,간토 지방,関東
+4b6a28c4-2937-473f-9e73-0aa8da9e5ea4,觀光客,观光客,tourist,관광객,観光客
+bc0583af-c9b0-40d4-a3d5-1a829531f251,名勝,名胜,famous place,명소,名所
+fd0def7f-1c37-48ff-9475-1b355fa57eee,時代,时代,era,시대,時代
+a1ec9d05-45c8-4c73-a872-662db635728d,史蹟,史迹,historic site,사적,歴史的な事跡を伝える場所
+2de11969-0af2-4c4d-a988-723514763820,傳統,传统,tradition,전통,古くから伝わる習わし
+1c44fe90-c2f2-4cae-b518-326bc28dcec0,日本列島,日本列岛,Japanese archipelago,일본 열도,日本を構成する島々の連なり
+100b2109-eb01-4e6f-9008-faa5c7e39423,瀨戶內海,濑户内海,Seto Inland Sea,세토 내해,本州・四国・九州に囲まれた海
+b243823d-12a8-4d35-b65c-51761be9703d,島,岛,island,섬,周囲を海に囲まれた陸地
+94e7a856-f7c8-4de5-93fb-1273cd9ce1b8,地區,地区,area,지역,ある一定の範囲の土地
+f0f098b9-a81c-4bbb-a155-6bc4ba15d0e8,都市,都市,city,도시,人口が多く、政治・経済の中心となる場所
+6a655aae-749d-40fa-80b1-0d3fa54641f0,全國,全国,nationwide,전국,国全体
+5428c28b-b020-4fc3-a63c-7dd6f7fa55f0,以下；不超過,以下；不超过,less than or equal to; below,이하,ある基準より低いこと。また、その数や量。
+36d08595-2a1d-46dc-b0b5-885c949b6569,部長,部长,department manager,부장,部署の責任者
+872ccd9b-e45d-42ab-b09d-c9afcfbffc29,課長,课长,section manager,과장,課の責任者
+73f94858-2dee-43db-9076-ba22cb72aee5,社長,社长,company president,사장,会社の代表者
+d9b93d68-7a09-4e69-a5bc-a34aa6d12e8b,董事、高級職員,董事、高级职员,"executive, officer",임원,会社の経営に携わる人
+16f9212e-0a31-4e4f-b9ba-67a952f67bd0,股長、課長助理,股长、课长助理,"chief clerk, section chief",계장,係の責任者
+acdb3be5-fc30-489e-81db-65a5567b72e8,經營者,经营者,"manager, business owner",경영자,事業を経営する人
+7025d496-2bee-41d2-a50c-5047575c72a4,副社長、副總裁,副社长、副总裁,vice president,부사장,社長を補佐する役職
+f2951ef1-6e5b-44fd-bd58-ee17e36b90f1,那麼地,那么地,so much; like that,그렇게,それほど
+e13ca94d-8fa8-42e5-8954-a984521e6555,一次也（不）,一次也（不）,not even once,한 번도,一回も
+78e81662-5676-4120-9709-02db6e3af5ee,非常,非常,very,매우,非常に
+6c628f41-8644-4940-b7fa-2b4ef1214e2b,哪一個（兩者之中）,哪一个（两者之中）,which (of two),어느 쪽,どちら
+61c0db0e-b0be-4efb-b2bd-b693715bb215,那樣地,那样地,to that extent,그렇게,あのように
+e37d0e88-ffe7-4dc8-ace5-e53f589de8a4,這樣地,这样地,to this extent,이렇게,このように
+e777e450-e59a-4df4-9da0-a32eb54d1e58,多少,多少,how much,얼마나,どの程度
+0c7e3205-ec2d-40ab-9015-bee5276ffa1f,絕不,绝不,never,결코,決して
+d02b975d-a27c-49bf-81e5-d23317a4d3bc,相當,相当,quite,꽤,相当
+efe35ed4-abbe-4ac6-bdd2-e4dac36c8983,非常,非常,terribly; very,매우,非常に
+01140527-abb0-4ce5-99f0-a3a7f58964ea,哪一個（禮貌）,哪一个（礼貌）,which (polite),어느 쪽 (정중함),どちら
+91f7930a-fd6f-4734-94c5-b25ca42f8ab2,這邊、這一邊,这边、这一边,this one (of two),이쪽,こちら
+0f60e09d-b195-4c90-853a-78aee3e79cb1,那邊、那一邊,那边、那一边,that one (of two),그쪽,そちら
+acf1df5e-0d24-4616-b879-1235282d404c,牧師,牧师,pastor,목사,牧師
+8f7d1262-8d3e-4001-a234-5acf6085dbc2,贊成,赞成,"approval, agreement",찬성,賛成
+40f13269-39aa-43b5-a3b3-0190b7279ba4,承諾,承诺,"consent, acceptance",승낙,承諾
+d2ffb735-d392-4ef5-914e-5cd9c2b8f75b,反對,反对,"opposition, objection",반대,反対
+d9594ae2-067d-49f0-9724-e3e48cd0de3b,支持,支持,support,지지,支持
+646b95ba-788e-4f60-8014-28eb6bb28a75,承認、認可,承认、认可,"recognition, approval",승인,承認
+192e78ef-8d4b-4b25-b68e-6561b1ddfb47,拒絕,拒绝,refusal,거부,拒否
+668aad0b-9c7f-4867-a80c-30ed8a053fd1,批判、批評,批判、批评,criticism,비판,批判
+ff3559eb-ed85-4fa0-953a-d6cd732bd126,支援,支援,"support, assistance",지원,支えること
+25d4d883-7e86-4ccb-a449-cc2518cd4845,承認、認可,承认、认可,"to admit, to approve",인정하다,そうであると判断する
+832ca928-e76b-43b9-894e-d7294ba6b3c8,拒絕,拒绝,"rejection, refusal",거절,受け入れないこと
+9471068e-6f71-4384-94da-02d7a8b24b70,非難、責備,非难、责备,"blame, criticism",비난,相手の欠点や過失を責めること
+158ccf00-4aa3-4e32-8836-814d624fa95e,評論,评论,"criticism, review",평론,物事の価値や内容を論じること
+45441726-05f9-45c6-ac13-17fb57176aec,意見,意见,opinion,의견,心に思うこと
+cedffcd7-e944-4ca5-89f3-07e1769bda70,合作、協力,合作、协力,cooperation,협력,協力
+838d0f3f-50ff-49a9-8007-008011ab4003,援助、幫助,援助、帮助,"aid, assistance",원조,援助
+dbe22e1e-2aeb-4597-8489-c1dfcfd6e54a,否定,否定,"denial, negation",부정,否定
+79651931-e1a5-4630-8cdd-ae1b224928b3,責備、譴責,责备、谴责,"to blame, to condemn","책망하다, 비난하다",責める
+f87c283d-4d4a-46b4-8f4f-21b390c0433b,稱讚、讚賞,称赞、赞赏,"praise, admiration",칭찬,称賛
+ff594e78-d541-4af1-8d1e-0ca05a8789ad,批評、評論,批评、评论,"criticism, review",비평,批評
+82d3e00b-340f-458c-b469-faa8e1e59ee6,解說、解釋,解说、解释,"explanation, commentary",해설,解説
+588753e5-691c-43de-91b9-bce52a23010b,想法、意見,想法、意见,"thought, idea, opinion",생각,考え
+c8e77ccd-aaa4-4449-a45a-01398ef1b678,提案、建議,提案、建议,"proposal, suggestion",제안,提案
+feceb10b-01d6-470f-86d7-88c98218ffc6,穿（鞋、襪、褲子）,穿（鞋、袜、裤子）,to wear (on feet or legs),신다,靴やズボンなどを身につける
+9781da6a-5daf-40e1-aa29-cb95d0a993ff,戴（帽子等）,戴（帽子等）,to wear (on head),쓰다,頭にのせる
+1640b977-b4e6-4dba-8b62-fdd8589806c7,掛,挂,to hang,걸다,ぶら下がる
+ff38d5b9-cf8a-4aa7-9d72-372cec673b89,外套,外套,coat,코트,上着
+c5c51218-b1ea-43a6-9ef1-d20b86431097,毛衣,毛衣,sweater,스웨터,毛糸の編み物
+baae0f1e-a98c-4ff1-ac79-ba1b521fdd6c,西裝,西装,suit,정장,背広
+e043b343-4c83-432c-aa5e-a0ba0de0d7ff,機器人,机器人,robot,로봇,自動人形
+c8dff5fc-7b5d-4701-92bf-ab1391e08c26,情況、方便,情况、方便,"circumstances, convenience","형편, 사정",事情
+c2d7582c-da80-42af-a4d7-fabc6371d1f9,壁櫥,壁橱,closet,벽장,和室の収納スペース
+68e9bc76-a9d9-44f5-a5b6-8dc4b7a92bd4,棉被,棉被,futon,이불,寝具
+085ebd0a-9ca3-4413-a7d1-64e4700be6bc,褲子,裤子,trousers,바지,ズボン
+01caaa33-fd9e-41ac-81a9-0be35f22e116,襪子,袜子,socks,양말,靴下
+6fe7b90e-6f6e-444e-86f5-8a8461465526,帽子,帽子,hat,모자,帽子
+2ccb06b3-c443-4774-82b3-0a3f14a0bed8,安全帽,头盔,helmet,헬멧,ヘルメット
+db4359a2-c6e2-47ff-aa4e-302cf604a3e1,牆壁,墙壁,wall,벽,壁
+11f28359-e91c-46e9-8bbd-80ac99c87370,技術,技术,technology,기술,技術
+7b31f5fd-26dd-453d-a5c7-3a614dc54587,科學,科学,science,과학,科学
+ae6df3f3-df71-4168-9731-fa71797495d7,機械,机械,machine,기계,機械
+b1fdc998-2cbd-48ea-94e2-a42731dc248e,預定,预定,schedule,예정,予定
+a6756cc1-1495-4910-9f36-303a72363ee4,收納,收纳,storage,수납,収納

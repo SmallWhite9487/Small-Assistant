@@ -937,7 +937,6 @@ b983c6ee-a84e-435a-a30d-a1dded46f509,大切,たいせつ,important,adj,N5,,False
 87f3f1c0-3a87-42aa-bd51-81bc9d3cd5e8,禁煙,きんえん,no smoking,n,N4,,False,2026-11-16
 2bc32b00-fa65-474a-b9f0-dd208c09fa3c,病気,びょうき,"illness, sickness",n,N5,,False,2026-11-16
 ea24bc8a-2eda-4519-bfec-9fc41fbf2f89,下着,したぎ,underwear,n,N3,,False,2026-11-16
-c77e68b4-cf95-4533-9f82-dccef34d828a,履く,はく,to wear (on feet/legs),v,N5,,False,2026-11-16
 87db0c7b-c482-437f-95bb-6db1d092aa2c,風邪,かぜ,cold (illness),n,N5,,False,2026-11-16
 de294211-f459-4518-82d3-f79d87067f5e,痛い,いたい,painful,adj,N5,,False,2026-11-16
 df4d39f8-f02b-41e9-a9c0-995e925abf9e,お大事に,おだいじに,take care of yourself,exp,N4,,False,2026-11-16
@@ -1092,12 +1091,107 @@ cff0642b-d789-4a58-aca3-6f3052ec9dbd,つく,つく,"to arrive, to reach, to be a
 ade31105-b7a4-4fc3-9d10-32702104d5df,よく,よく,Often; frequently,adv,N5,,False,2026-11-12
 216222f0-15ca-4755-b2f4-54131a495fde,あまり,あまり,Not much; not very,adv,N5,,False,2026-11-12
 7e8fd2b1-a74b-470c-b30c-ae8ffa66a531,全然,ぜんぜん,Not at all,adv,N5,,False,2026-11-12
-1b7dae77-534d-4dd9-94d8-24804f889b09,とても,とても,Very,adv,N5,,False,2026-11-12
 865fc930-0be7-4dcc-977c-8a8cf1393aab,ちょっと,ちょっと,A little; a bit,adv,N5,,False,2026-11-12
 f80a0c19-5aef-4d27-827e-06b5f40a94cb,ゆっくり,ゆっくり,Slowly; at ease,adv,N5,,False,2026-11-12
 0daf25a0-e0ce-49d2-ab35-283350369bba,きっと,きっと,"Surely, certainly, undoubtedly",adv,N4,,False,2026-12-01
 328ba70a-b699-4213-a7cc-ae98eec4b865,最近,さいきん,"Recently, lately",adv,N5,,False,2026-12-01
 d8e5e99e-4602-49ce-ab1c-de4c8acf773e,多分,たぶん,"Probably, perhaps",adv,N4,,False,2026-12-01
-134e83d3-e375-44a7-9838-faedcb89978e,そんなに,そんなに,"Not so much, not that much",adv,N4,,False,2026-12-01
 54b7b750-e95b-4aed-b3c8-e7c51e52c7ef,同意,どうい,"agreement, consent","n, vs",N3,,False,2026-12-02
 04223d8f-2c51-429a-9e59-61279a748608,求める,もとめる,"to seek, to request, to demand",v,N3,,False,2026-12-02
+7f71de9d-2252-4d7a-b995-71cae018c287,アフリカ,あふりか,Africa,n,N5,,False,2026-12-02
+88e37181-98f7-4957-9b38-1776343cb1a3,ヨーロッパ,よーろっぱ,Europe,n,N5,,False,2026-12-02
+3940a206-4ad6-4a5e-b57b-4e0eecb9ef5a,大陸,たいりく,continent,n,N3,,False,2026-12-02
+ac0c3081-91b3-4eef-87b3-63a7ecdcc6fc,スペイン,すぺいん,Spain,n,N5,,False,2026-12-02
+02a8de87-e1e7-487c-ac0a-c53136bb0434,大仏,だいぶつ,giant Buddha statue,n,N2,,False,2026-12-02
+0597c4e4-af58-46d8-a9a8-c2724b919053,鎌倉,かまくら,Kamakura (city in Kanagawa Prefecture),n,N2,,False,2026-12-02
+c78c2642-b512-4e07-b0ea-9209725f5d36,九州,きゅうしゅう,Kyushu (one of the four main islands of Japan),n,N3,,False,2026-12-02
+48755322-8fc6-4b4c-9efa-1b9c2eaaac17,仏像,ぶつぞう,Buddha statue,n,N2,,False,2026-12-02
+98411f70-6e84-4fed-999a-aea8ed520684,参拝,さんぱい,worship at a shrine or temple,n,N2,,False,2026-12-02
+39c96a64-529e-4ed5-b0ea-c68f4d5badae,神奈川県,かながわけん,Kanagawa Prefecture,n,N3,,False,2026-12-02
+f7edda2e-58e4-4b94-a043-95142141e8df,観光地,かんこうち,tourist spot,n,N3,,False,2026-12-02
+2eaab469-03d1-48f6-9473-7a2f7937c674,歴史,れきし,history,n,N4,,False,2026-12-02
+830b2a1c-c783-4c9e-bfab-8df39a40efdc,本州,ほんしゅう,Honshu,n,N3,,False,2026-12-02
+4831c624-41a3-46aa-a940-6c580db63b2e,四国,しこく,Shikoku,n,N3,,False,2026-12-02
+6f694798-8a02-4a54-8b81-4e0ad9d0c129,地方,ちほう,region,n,N3,,False,2026-12-02
+c42ebafd-c563-4f38-8ef3-cd78e1e4a4bd,寺院,じいん,temple,n,N2,,False,2026-12-02
+4d9a9388-e238-4671-b566-f5c2647cc038,彫刻,ちょうこく,sculpture,n,N2,,False,2026-12-02
+c5814a5b-1273-4fb8-a7db-74695a0a5310,拝む,おがむ,to pray,v,N2,,False,2026-12-02
+dd15fb45-9342-4f58-98cc-ec78bfff2c4d,お寺,おてら,temple,n,N5,,False,2026-12-02
+1779a74c-63b3-4bdb-8b01-dde9663b9ce1,参拝客,さんぱいきゃく,worshipper,n,N2,,False,2026-12-02
+54ddfe61-70e5-4d9c-ba3b-670cdcac1394,横浜,よこはま,Yokohama,n,N3,,False,2026-12-02
+8f62fbfe-dc80-427f-bb7a-eed9a9aa94cc,関東,かんとう,Kanto region,n,N3,,False,2026-12-02
+4b6a28c4-2937-473f-9e73-0aa8da9e5ea4,観光客,かんこうきゃく,tourist,n,N3,,False,2026-12-02
+bc0583af-c9b0-40d4-a3d5-1a829531f251,名所,めいしょ,famous place,n,N2,,False,2026-12-02
+fd0def7f-1c37-48ff-9475-1b355fa57eee,時代,じだい,era,n,N3,,False,2026-12-02
+a1ec9d05-45c8-4c73-a872-662db635728d,史跡,しせき,historic site,n,N1,,False,2026-12-02
+2de11969-0af2-4c4d-a988-723514763820,伝統,でんとう,tradition,n,N2,,False,2026-12-02
+1c44fe90-c2f2-4cae-b518-326bc28dcec0,日本列島,にほんれっとう,Japanese archipelago,n,N2,,False,2026-12-02
+100b2109-eb01-4e6f-9008-faa5c7e39423,瀬戸内海,せとないかい,Seto Inland Sea,n,N2,,False,2026-12-02
+b243823d-12a8-4d35-b65c-51761be9703d,島,しま,island,n,N4,,False,2026-12-02
+94e7a856-f7c8-4de5-93fb-1273cd9ce1b8,地域,ちいき,area,n,N3,,False,2026-12-02
+f0f098b9-a81c-4bbb-a155-6bc4ba15d0e8,都市,とし,city,n,N3,,False,2026-12-02
+6a655aae-749d-40fa-80b1-0d3fa54641f0,全国,ぜんこく,nationwide,n,N3,,False,2026-12-02
+5428c28b-b020-4fc3-a63c-7dd6f7fa55f0,以下,いか,less than or equal to; below,n,N4,,False,2026-12-02
+36d08595-2a1d-46dc-b0b5-885c949b6569,部長,ぶちょう,department manager,n,N3,,False,2026-12-02
+872ccd9b-e45d-42ab-b09d-c9afcfbffc29,課長,かちょう,section manager,n,N3,,False,2026-12-02
+73f94858-2dee-43db-9076-ba22cb72aee5,社長,しゃちょう,company president,n,N3,,False,2026-12-02
+d9b93d68-7a09-4e69-a5bc-a34aa6d12e8b,役員,やくいん,executive,n,N2,,False,2026-12-02
+16f9212e-0a31-4e4f-b9ba-67a952f67bd0,係長,かかりちょう,chief clerk,n,N3,,False,2026-12-02
+acdb3be5-fc30-489e-81db-65a5567b72e8,経営者,けいえいしゃ,manager/executive,n,N2,,False,2026-12-02
+7025d496-2bee-41d2-a50c-5047575c72a4,副社長,ふくしゃちょう,vice president,n,N3,,False,2026-12-02
+f2951ef1-6e5b-44fd-bd58-ee17e36b90f1,そんなに,そんなに,so much; like that,adv,N4,,False,2026-12-02
+e13ca94d-8fa8-42e5-8954-a984521e6555,一度も,いちども,not even once,adv,N4,,False,2026-12-02
+78e81662-5676-4120-9709-02db6e3af5ee,とても,とても,very,adv,N5,,False,2026-12-02
+6c628f41-8644-4940-b7fa-2b4ef1214e2b,どっち,どっち,which (of two),pron,N4,,False,2026-12-02
+61c0db0e-b0be-4efb-b2bd-b693715bb215,あんなに,あんなに,to that extent,adv,N4,,False,2026-12-02
+e37d0e88-ffe7-4dc8-ace5-e53f589de8a4,こんなに,こんなに,to this extent,adv,N4,,False,2026-12-02
+e777e450-e59a-4df4-9da0-a32eb54d1e58,どれくらい,どれくらい,how much,adv,N4,,False,2026-12-02
+0c7e3205-ec2d-40ab-9015-bee5276ffa1f,決して,けっして,never,adv,N3,,False,2026-12-02
+d02b975d-a27c-49bf-81e5-d23317a4d3bc,かなり,かなり,quite,adv,N3,,False,2026-12-02
+efe35ed4-abbe-4ac6-bdd2-e4dac36c8983,すごく,すごく,terribly; very,adv,N4,,False,2026-12-02
+01140527-abb0-4ce5-99f0-a3a7f58964ea,どちら,どちら,which (polite),pron,N4,,False,2026-12-02
+91f7930a-fd6f-4734-94c5-b25ca42f8ab2,こっち,こっち,this one (of two),pron,N4,,False,2026-12-02
+0f60e09d-b195-4c90-853a-78aee3e79cb1,そっち,そっち,that one (of two),pron,N4,,False,2026-12-02
+acf1df5e-0d24-4616-b879-1235282d404c,牧師,ぼくし,pastor,n,N2,,False,2026-12-02
+8f7d1262-8d3e-4001-a234-5acf6085dbc2,賛成,さんせい,"approval, agreement","n, vs",N3,,False,2026-12-02
+40f13269-39aa-43b5-a3b3-0190b7279ba4,承諾,しょうだく,"consent, acceptance","n, vs",N2,,False,2026-12-02
+d2ffb735-d392-4ef5-914e-5cd9c2b8f75b,反対,はんたい,"opposition, objection","n, vs",N4,,False,2026-12-02
+d9594ae2-067d-49f0-9724-e3e48cd0de3b,支持,しじ,support,"n, vs",N2,,False,2026-12-02
+646b95ba-788e-4f60-8014-28eb6bb28a75,承認,しょうにん,"recognition, approval","n, vs",N2,,False,2026-12-02
+192e78ef-8d4b-4b25-b68e-6561b1ddfb47,拒否,きょひ,refusal,"n, vs",N2,,False,2026-12-02
+668aad0b-9c7f-4867-a80c-30ed8a053fd1,批判,ひはん,criticism,"n, vs",N2,,False,2026-12-02
+ff3559eb-ed85-4fa0-953a-d6cd732bd126,支援,しえん,"assistance, support","n, vs",N2,,False,2026-12-02
+25d4d883-7e86-4ccb-a449-cc2518cd4845,認める,みとめる,"to admit, to approve",v,N3,,False,2026-12-02
+832ca928-e76b-43b9-894e-d7294ba6b3c8,拒絶,きょぜつ,rejection,"n, vs",N1,,False,2026-12-02
+9471068e-6f71-4384-94da-02d7a8b24b70,非難,ひなん,"blame, criticism","n, vs",N1,,False,2026-12-02
+158ccf00-4aa3-4e32-8836-814d624fa95e,評論,ひょうろん,"criticism, review","n, vs",N2,,False,2026-12-02
+45441726-05f9-45c6-ac13-17fb57176aec,意見,いけん,opinion,n,N5,,False,2026-12-02
+cedffcd7-e944-4ca5-89f3-07e1769bda70,協力,きょうりょく,cooperation,"n, vs",N3,,False,2026-12-02
+838d0f3f-50ff-49a9-8007-008011ab4003,援助,えんじょ,"aid, assistance","n, vs",N2,,False,2026-12-02
+dbe22e1e-2aeb-4597-8489-c1dfcfd6e54a,否定,ひてい,denial,"n, vs",N3,,False,2026-12-02
+79651931-e1a5-4630-8cdd-ae1b224928b3,責める,せめる,to blame,v,N3,,False,2026-12-02
+f87c283d-4d4a-46b4-8f4f-21b390c0433b,称賛,しょうさん,praise,"n, vs",N1,,False,2026-12-02
+ff594e78-d541-4af1-8d1e-0ca05a8789ad,批評,ひひょう,"criticism, review","n, vs",N2,,False,2026-12-02
+82d3e00b-340f-458c-b469-faa8e1e59ee6,解説,かいせつ,explanation,"n, vs",N3,,False,2026-12-02
+588753e5-691c-43de-91b9-bce52a23010b,考え,かんがえ,"thought, idea",n,N4,,False,2026-12-02
+c8e77ccd-aaa4-4449-a45a-01398ef1b678,提案,ていあん,proposal,"n, vs",N3,,False,2026-12-02
+feceb10b-01d6-470f-86d7-88c98218ffc6,履く,はく,to wear (on feet or legs),v,N4,,False,2026-12-02
+9781da6a-5daf-40e1-aa29-cb95d0a993ff,被る,かぶる,to wear (on head),v,N4,,False,2026-12-02
+1640b977-b4e6-4dba-8b62-fdd8589806c7,掛く,かく,to hang,v,N3,,False,2026-12-02
+ff38d5b9-cf8a-4aa7-9d72-372cec673b89,コート,こーと,coat,n,N5,,False,2026-12-02
+c5c51218-b1ea-43a6-9ef1-d20b86431097,セーター,せーたー,sweater,n,N4,,False,2026-12-02
+baae0f1e-a98c-4ff1-ac79-ba1b521fdd6c,スーツ,すーつ,suit,n,N4,,False,2026-12-02
+e043b343-4c83-432c-aa5e-a0ba0de0d7ff,ロボット,ろぼっと,robot,n,N3,,False,2026-12-02
+c8dff5fc-7b5d-4701-92bf-ab1391e08c26,都合,つごう,"circumstances, convenience",n,N3,,False,2026-12-02
+c2d7582c-da80-42af-a4d7-fabc6371d1f9,押し入れ,おしいれ,closet,n,N3,,False,2026-12-02
+68e9bc76-a9d9-44f5-a5b6-8dc4b7a92bd4,布団,ふとん,futon,n,N5,,False,2026-12-02
+085ebd0a-9ca3-4413-a7d1-64e4700be6bc,ズボン,ずぼん,trousers,n,N4,,False,2026-12-02
+01caaa33-fd9e-41ac-81a9-0be35f22e116,靴下,くつした,socks,n,N5,,False,2026-12-02
+6fe7b90e-6f6e-444e-86f5-8a8461465526,帽子,ぼうし,hat,n,N5,,False,2026-12-02
+2ccb06b3-c443-4774-82b3-0a3f14a0bed8,ヘルメット,へるめっと,helmet,n,N4,,False,2026-12-02
+db4359a2-c6e2-47ff-aa4e-302cf604a3e1,壁,かべ,wall,n,N4,,False,2026-12-02
+11f28359-e91c-46e9-8bbd-80ac99c87370,技術,ぎじゅつ,technology,n,N3,,False,2026-12-02
+7b31f5fd-26dd-453d-a5c7-3a614dc54587,科学,かがく,science,n,N4,,False,2026-12-02
+ae6df3f3-df71-4168-9731-fa71797495d7,機械,きかい,machine,n,N4,,False,2026-12-02
+b1fdc998-2cbd-48ea-94e2-a42731dc248e,予定,よてい,schedule,n,N4,,False,2026-12-02
+a6756cc1-1495-4910-9f36-303a72363ee4,収納,しゅうのう,storage,n,N3,,False,2026-12-02

@@ -1228,7 +1228,18 @@ kbd {
 
 .comp-split { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 18px; align-items: start; }
 .comp-left { display: flex; flex-direction: column; gap: 18px; }
-.comp-right { display: flex; flex-direction: column; min-width: 0; gap: 18px; }
+.comp-right {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  gap: 18px;
+}
+.comp-right > .card { flex-shrink: 0; }
 .provider-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .provider-row .side-label { color: var(--muted); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .composition-input { min-height: 200px; font-size: 16px; line-height: 1.8; }
@@ -1351,6 +1362,7 @@ kbd {
   .page { padding: 32px 30px 64px; }
   .conv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .comp-split { grid-template-columns: 1fr; }
+  .comp-right { position: static; max-height: none; overflow: visible; }
 }
 
 @media (max-width: 960px) {
