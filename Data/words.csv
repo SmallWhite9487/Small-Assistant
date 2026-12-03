@@ -201,7 +201,6 @@ c9dc7911-ffb4-4a7c-9e2e-e9e819422ca9,天ぷら,てんぷら,Tempura,n,N4,,False,
 0b0a3ef3-d980-49d3-8110-526ed286d120,イタリア,イタリア,Italy,n,N4,,False,2026-10-22
 1b174949-68c0-4467-820d-e97b5e6a76b0,ピザ,ピザ,Pizza,n,N4,,False,2026-10-22
 751f6609-49c0-44f5-aabd-c40f40dce540,広東,かんとん,Guangdong,n,,,False,2026-10-22
-87721c8a-97f2-4169-a97c-ac9e342034c8,台湾,たいわん,Taiwan,n,,,False,2026-10-22
 fbc7711c-34c9-42b7-b988-cf734b75db16,アメリカ,アメリカ,America,n,N5,,False,2026-10-22
 3a35b92d-ef24-4b40-a147-8bb9b04812b9,イギリス,イギリス,UK,n,N5,,False,2026-10-22
 dca9c4c9-0218-4c3f-9ea9-9e4850b0017d,欧米,おうべい,Europe and America,n,N3,,False,2026-10-22
@@ -823,7 +822,6 @@ ec8493ad-74ce-4903-abc6-0d0f0489fd68,教える,おしえる,teach,v,N5,,False,20
 9f5da3da-f9ac-4aab-824c-36054e1b4a50,出る,でる,exit,v,N5,,False,2026-11-06
 75962a08-1a19-421c-bd44-487ae2c338d9,降りる,おりる,get off,v,N5,,False,2026-11-06
 db8abe46-859c-4df6-9d83-25d47e025861,住所,じゅうしょ,address,n,N5,,False,2026-11-06
-101e3342-80b0-41a2-a973-016719b8ede8,地図,ちず,map,n,N5,,False,2026-11-06
 cf100511-24a4-4e57-b51b-566d434cc99d,塩,しお,salt,n,N5,,False,2026-11-06
 0ab49cec-1082-41a6-acf5-46f292853d95,砂糖,さとう,sugar,n,N5,,False,2026-11-06
 ece2a1b4-6a16-4a99-902e-74ac3b1b6ebe,すぐ,すぐ,immediately,adv,N5,,False,2026-11-06
@@ -935,7 +933,6 @@ dc01ed7b-9da4-478a-8643-58a5239956d9,出張,しゅっちょう,business trip,n,N
 b983c6ee-a84e-435a-a30d-a1dded46f509,大切,たいせつ,important,adj,N5,,False,2026-11-16
 8d3c9a2d-522c-4e78-b2a4-9947ab235773,危ない,あぶない,dangerous,adj,N5,,False,2026-11-16
 87f3f1c0-3a87-42aa-bd51-81bc9d3cd5e8,禁煙,きんえん,no smoking,n,N4,,False,2026-11-16
-2bc32b00-fa65-474a-b9f0-dd208c09fa3c,病気,びょうき,"illness, sickness",n,N5,,False,2026-11-16
 ea24bc8a-2eda-4519-bfec-9fc41fbf2f89,下着,したぎ,underwear,n,N3,,False,2026-11-16
 87db0c7b-c482-437f-95bb-6db1d092aa2c,風邪,かぜ,cold (illness),n,N5,,False,2026-11-16
 de294211-f459-4518-82d3-f79d87067f5e,痛い,いたい,painful,adj,N5,,False,2026-11-16
@@ -1046,7 +1043,6 @@ ff9c475d-e051-4343-9210-7231acd5b696,辞める,やめる,"to resign, to quit",v,
 a56d4b43-4f22-4d70-836f-12aeef7f2b30,デザイン,でざいん,design,n,N3,,False,2026-12-01
 b476cf79-080c-40ca-8a5b-d751e66addc8,天才,てんさい,genius,n,N2,,False,2026-12-01
 f4d077e9-9c13-4349-9520-ce6f885f0f53,試合,しあい,match; game,n,N4,,False,2026-12-01
-fca2dfff-bfb2-4378-a6e3-ce8bed95cbca,注意,ちゅうい,attention; caution,n,N4,,False,2026-12-01
 98cc25ed-3434-4385-813f-d285c0f2c085,久しぶり,ひさしぶり,after a long time,n,N4,,False,2026-12-01
 070296ac-863b-43d0-9d24-bf62d552fc88,もちろん,もちろん,of course,adv,N4,,False,2026-12-01
 50990cc5-44ad-48a8-8127-ba094d7a6fc1,故障,こしょう,"breakdown, failure",n,N3,,False,2026-12-01
@@ -1195,3 +1191,116 @@ db4359a2-c6e2-47ff-aa4e-302cf604a3e1,壁,かべ,wall,n,N4,,False,2026-12-02
 ae6df3f3-df71-4168-9731-fa71797495d7,機械,きかい,machine,n,N4,,False,2026-12-02
 b1fdc998-2cbd-48ea-94e2-a42731dc248e,予定,よてい,schedule,n,N4,,False,2026-12-02
 a6756cc1-1495-4910-9f36-303a72363ee4,収納,しゅうのう,storage,n,N3,,False,2026-12-02
+41dc8cf3-d7bb-4ca3-92c4-5ebc9b871ffa,死刑,しけい,death penalty,n,N1,,False,2026-12-03
+f248b8f5-dcde-428c-b98c-9c8b05c998ce,上海,シャンハイ,Shanghai,n,,,False,2026-12-03
+63ede275-b26b-4cbd-ae16-692414f406b1,北京,ペキン,Beijing,n,,,False,2026-12-03
+5cbb7cdd-3b7e-46e5-909c-9dd1c0159ed1,広東,カントン,Guangdong,n,,,False,2026-12-03
+57384edd-7488-4875-a60f-47defbb5034e,南京,ナンキン,Nanjing,n,,,False,2026-12-03
+68fa4ca0-078a-453b-a07d-a14f1e7eba5b,香港,ホンコン,Hong Kong,n,,,False,2026-12-03
+c322d1d7-a936-4dc5-a785-bd3351d56490,台湾,たいわん,Taiwan,n,,,False,2026-12-03
+b04ba0c6-22ca-407e-a339-713e2957c717,澳門,マカオ,Macau,n,,,False,2026-12-03
+2ff65331-a842-4f2a-846a-d62ff909e1aa,注意,ちゅうい,"attention, caution","n, v",N4,,False,2026-12-03
+605c39fb-7f28-4d36-83f8-c6041a240a81,地図,ちず,map,n,N5,,False,2026-12-03
+fa445ada-efbc-4f6c-ab26-685ff0842adb,刑務所,けいむしょ,prison,n,N2,,False,2026-12-03
+27112e39-2e73-49d4-8648-4904d9213f9f,裁判,さいばん,trial,n,N2,,False,2026-12-03
+0cab4608-cbe9-469d-8d8e-1e890dc810d4,海外,かいがい,overseas,n,N3,,False,2026-12-03
+e4224d72-138e-494a-9492-71ee551d2fe3,首都,しゅと,capital city,n,N2,,False,2026-12-03
+2b3fa164-054f-43bf-a6d5-32ac8a4061bb,観光,かんこう,sightseeing,n,N3,,False,2026-12-03
+683c0417-11fd-4f2d-8bd3-7a03202a32b8,カジノ,カジノ,casino,n,,,False,2026-12-03
+5fbf4cea-166f-4ac7-a8a4-d1ac4a334b4e,気をつける,きをつける,to be careful,v,N4,,False,2026-12-03
+d816288d-1c2f-45d7-8cde-da1976f50687,警告,けいこく,warning,"n, v",N2,,False,2026-12-03
+ae8a4087-ca64-4026-a249-ab9bed0dafd0,道,みち,road,n,N5,,False,2026-12-03
+04971958-bbeb-43cd-9da4-c370aaf7c7c4,逮捕,たいほ,arrest,"n, vs",N2,,False,2026-12-03
+93934c3b-50f8-44b8-b8e3-3ca152f3ae46,弁護士,べんごし,lawyer,n,N2,,False,2026-12-03
+c1e8da19-fd7d-42a3-ad9c-0f73a9cc5db0,判決,はんけつ,judicial decision,n,N2,,False,2026-12-03
+8c9df82f-7715-47af-b0b9-6ef1e55921f6,裁判所,さいばんしょ,court,n,N2,,False,2026-12-03
+08abce8a-63d8-4b18-b959-75b383f84080,国内,こくない,domestic,n,N3,,False,2026-12-03
+5f66a1dd-40f6-4932-8990-35186f8ff151,都会,とかい,city,n,N3,,False,2026-12-03
+33dd7634-ca61-4712-b0fa-76d3a71f699e,ギャンブル,ギャンブル,gambling,n,N3,,False,2026-12-03
+f85f9472-dd1d-4ebb-a92c-7b740833ebba,娯楽,ごらく,entertainment,n,N2,,False,2026-12-03
+5e3c430a-783c-4674-910b-3f759ad1b0e5,安心,あんしん,"relief, peace of mind","n, vs, adj-na",N4,,False,2026-12-03
+1210b866-d4bf-40f7-a115-9c70c89c7ff5,禁止,きんし,prohibition,"n, vs",N3,,False,2026-12-03
+c4a329bd-7516-45d6-af08-2c4d636b76ce,盲導犬,もうどうけん,guide dog,n,N1,,False,2026-12-03
+aabcdaa5-105c-435c-b5b3-e9d68327965a,多数,たすう,large number,n,N2,,False,2026-12-03
+6cd847d1-c596-4295-91da-0cca53a46c99,少数,しょうすう,small number,n,N2,,False,2026-12-03
+bc2b12ad-18e0-48cf-b1ae-dc78fe9764d0,病気,びょうき,illness,n,N5,,False,2026-12-03
+65619f6a-513b-4c8a-8075-29263f4302c2,暑中見舞い,しょちゅうみまい,summer greeting card,n,N2,,False,2026-12-03
+87c234c7-d42c-464d-a2f7-dc94cf9a6cff,防寒,ぼうかん,protection against cold,n,N2,,False,2026-12-03
+e4fbafc4-840b-4750-af29-c2a66e32506f,防火,ぼうか,fire prevention,n,N2,,False,2026-12-03
+9d620f74-62d9-4b53-9f5d-6d0da5ee1ec5,青春,せいしゅん,youth,n,N2,,False,2026-12-03
+ba3028f7-0891-445a-a992-d62d8bc7ae4a,歩道,ほどう,sidewalk,n,N3,,False,2026-12-03
+9910e7eb-8cb8-4324-9ae8-1bd8f3fa85db,油,あぶら,oil,n,N4,,False,2026-12-03
+a3c36abc-3b85-4956-a45c-054ea326ac38,汁,しる,"soup, juice, broth",n,N3,,False,2026-12-03
+8c637557-34d0-418d-b54a-63477b2d884b,汗,あせ,sweat,n,N3,,False,2026-12-03
+a9814d56-a4ea-4365-b7c8-1ec82511a82d,多人数,たにんずう,large number of people,n,N3,,False,2026-12-03
+d4a5a2cb-d5e7-4969-a4c9-3fe50921171e,過半数,かはんすう,majority,n,N2,,False,2026-12-03
+f615f2c5-1ed5-4a74-b579-f03f2bc0f9c3,少数派,しょうすうは,minority group,n,N2,,False,2026-12-03
+d19b6f3b-039a-4de8-aa21-31fb931e54f0,残暑見舞い,ざんしょみまい,late summer greeting card,n,N2,,False,2026-12-03
+4c5400ad-f026-42da-9568-a0d3964c5575,防寒着,ぼうかんぎ,winter clothing,n,N2,,False,2026-12-03
+3341eb68-1ae7-427f-a178-b8452fba6faf,保温,ほおん,keeping warm,n,N2,,False,2026-12-03
+57d6a9b8-614c-496f-b9a8-20255a910f30,火災,かさい,fire,n,N2,,False,2026-12-03
+e8e06a8c-d27f-4cbe-917d-09b1afa940e9,消火,しょうか,fire extinguishing,n,N2,,False,2026-12-03
+14c7dae0-4f5f-49d0-8e4d-d7f18e6a9fcf,若者,わかもの,young person,n,N3,,False,2026-12-03
+97cc111c-7241-437e-bd6b-4674c3c28d1f,思い出,おもいで,memory,n,N3,,False,2026-12-03
+7fca6931-93e5-49a8-8590-8e45df7a94e9,車道,しゃどう,roadway,n,N3,,False,2026-12-03
+467124c1-3b9a-4b92-981e-25618a9f9edd,横断歩道,おうだんほどう,pedestrian crossing,n,N4,,False,2026-12-03
+5c7eb8d5-381a-46a2-814c-8458e6295e0d,歩行者,ほこうしゃ,pedestrian,n,N3,,False,2026-12-03
+bed4b19a-6787-4b58-9939-1c507b0fec2f,揚げ物,あげもの,deep-fried food,n,N3,,False,2026-12-03
+3ff74b14-ec46-41a1-b6ab-e1df1b0937ae,石油,せきゆ,petroleum,n,N3,,False,2026-12-03
+8c874d75-8f79-45cc-9eee-b831538b79c1,味噌汁,みそしる,miso soup,n,N5,,False,2026-12-03
+efcdf4b9-4508-479f-a8c0-3cbca97e2b01,果汁,かじゅう,fruit juice,n,N3,,False,2026-12-03
+6aa197a7-dedb-43b0-8d13-e83bf5cf5622,出汁,だし,soup stock,n,N2,,False,2026-12-03
+901d640d-5036-488d-8876-9f274b0a1f6c,汗をかく,あせをかく,to sweat,v,N4,,False,2026-12-03
+38bec04f-4d84-4155-9a5d-5ede5b69a433,汗だく,あせだく,covered in sweat,adj,N2,,False,2026-12-03
+bad73675-3c8b-497e-8343-4df1b5118873,冷や汗,ひやあせ,cold sweat,n,N2,,False,2026-12-03
+d40449e8-64fc-4ee3-b0c4-3dbb3f084ff8,わずか,わずか,only a little,adj-na,N2,,False,2026-12-03
+8073c569-4b0f-4ba8-a8db-0018139f9738,蕎麦,そば,buckwheat noodles,n,N3,,False,2026-12-03
+0a658dd6-d651-41ef-b1f0-8fa6142c2ff1,経緯,いきさつ,"details, sequence of events",n,N1,,False,2026-12-03
+983c32f2-6557-4572-8a12-2e292b973872,うどん,うどん,wheat noodles,n,N4,,False,2026-12-03
+cd537659-7fbe-43d1-a59f-26bb71c85a0d,麺類,めんるい,noodles,n,N3,,False,2026-12-03
+b62b5321-8557-4429-b5ae-919de60fddcf,事情,じじょう,circumstances,n,N3,,False,2026-12-03
+07f2477f-ddc7-4c60-92ac-6c4bbaf710e0,経過,けいか,"progress, passage of time",n,N3,,False,2026-12-03
+cf625c65-56e3-4b2a-ae94-03da0a2ece94,説明,せつめい,explanation,n,N4,,False,2026-12-03
+ef5e8bbd-d1b1-4b27-a32a-b9223154fcb7,過程,かてい,process,n,N2,,False,2026-12-03
+c17674bd-ae4a-407c-bbea-f4ef20e4ee75,軍事,ぐんじ,military affairs,n,N2,,False,2026-12-03
+e0788d85-d420-4757-9037-a1a15a410a27,兵器,へいき,weapon,n,N2,,False,2026-12-03
+146dd5e1-ea53-4172-a957-ee7633680a81,防衛,ぼうえい,defense,n,N2,,False,2026-12-03
+499d1eae-6412-4406-85a1-5603c1989b21,恋人,こいびと,"lover, sweetheart, boyfriend/girlfriend",n,N3,,False,2026-12-03
+c577ff59-ba90-4f3c-a5e1-9c8df3c70ae4,ユーモア,ユーモア,humor,n,N2,,False,2026-12-03
+53a5c3b8-6903-4013-bf95-f4e67f646be3,株式会社,かぶしきがいしゃ,"public company, corporation",n,N3,,False,2026-12-03
+104a33ce-a369-44c2-8170-bc5d2d829152,株式市場,かぶしきしじょう,stock market,n,N2,,False,2026-12-03
+9f844aaf-89ef-4fb4-afbe-7bbf7a728495,株価,かぶか,stock price,n,N2,,False,2026-12-03
+e32b2a1c-cbed-4258-a030-8f16f31ba0e3,笑い,わらい,laughter,n,N3,,False,2026-12-03
+9373fb16-cde9-476f-b59d-0bd864c136fd,投資,とうし,investment,n,N2,,False,2026-12-03
+c7ba6e70-1f9b-4afc-8d37-b2efcd09dc94,取引,とりひき,"transaction, trade",n,N2,,False,2026-12-03
+c1446d3f-8d0e-47e3-9d01-fc7042cd8f09,変動,へんどう,fluctuation,n,N2,,False,2026-12-03
+bac230ef-2985-4d83-beaf-47900edf3993,冗談,じょうだん,joke,n,N3,,False,2026-12-03
+1a2124ae-c7f9-4194-bc1e-6bd8b3d21ccc,笑う,わらう,to laugh,v,N5,,False,2026-12-03
+a525f2fa-72d8-4691-8d13-9fa9fe099c5e,笑顔,えがお,smiling face,n,N3,,False,2026-12-03
+f3dc9ef9-00b3-44c9-a075-2dd73e5092f6,爆笑,ばくしょう,burst of laughter,n,N2,,False,2026-12-03
+3fa413b3-7645-4eda-8677-cdaab74c2d31,投資家,とうしか,investor,n,N2,,False,2026-12-03
+c754986d-bedd-4e6b-99ca-2db44278480e,資産,しさん,assets,n,N2,,False,2026-12-03
+997e51b1-27fd-4cf2-8f5c-746f6a3e1beb,株,かぶ,stock,n,N3,,False,2026-12-03
+e08edee5-cc1d-4688-b623-e985abed1ca9,取引先,とりひきさき,"client, business partner",n,N2,,False,2026-12-03
+2b240543-a698-4f92-9e71-cdb573d2fd35,契約,けいやく,contract,n,N3,,False,2026-12-03
+e029521b-7dc8-407a-bd22-5695685ca54c,相場,そうば,market price,n,N2,,False,2026-12-03
+c44d9c5a-550c-4053-ba9b-e3dae0e52d67,激しい,はげしい,"intense, severe",adj,N3,,False,2026-12-03
+aeec21a4-4f38-44ad-abfe-f44b74b8ce72,本気,ほんき,seriousness,n,N3,,False,2026-12-03
+282594a6-76d5-4b5e-bf2e-b0f91ad441c8,微笑む,ほほえむ,to smile,v,N2,,False,2026-12-03
+c53cf869-a60f-4551-8d2a-2fcb2b9ba34b,笑い声,わらいごえ,laughter,n,N3,,False,2026-12-03
+5b39b40a-4682-41b8-ade0-8f0a2b66f591,大笑い,おおわらい,big laugh,n,N3,,False,2026-12-03
+e6bec0ae-8d08-4952-b4f0-dcaab7713794,表情,ひょうじょう,facial expression,n,N3,,False,2026-12-03
+d5e2ae67-3b25-4323-b947-d8bba61fbf1f,泣き顔,なきがお,tearful face,n,N2,,False,2026-12-03
+143696f9-0958-4638-8639-9f5d5e0aa68a,笑い転げる,わらいころげる,to roll with laughter,v,N1,,False,2026-12-03
+60ba6287-d60d-4146-ac87-627886f17cc1,運用,うんよう,"management, application",n,N2,,False,2026-12-03
+c4199b3c-f76a-405a-afb1-d07a8f5a3488,契約書,けいやくしょ,contract document,n,N3,,False,2026-12-03
+65eda201-92de-4648-8fcd-3657a3812ae8,結ぶ,むすぶ,"to tie, to conclude",v,N3,,False,2026-12-03
+4cb29baf-25bf-44af-9a99-516a7cad8694,激化,げきか,intensification,n,N1,,False,2026-12-03
+64ac9be1-f052-4d1d-be95-8b363016c0ce,競争,きょうそう,competition,n,N3,,False,2026-12-03
+a4aa2c87-9410-4480-9b06-c1624cdc216a,手続き,てつづき,procedure,n,N3,,False,2026-12-03
+64c2425b-dce3-48f0-a19a-653560eb8afd,彼氏,かれし,boyfriend,n,N4,,False,2026-12-03
+4257929d-bf66-4877-8014-b87d1c874f57,入口,いりぐち,entrance,n,N5,,False,2026-12-03
+5081a9ad-1673-49c0-8837-8ec39512f27c,出口,でぐち,exit,n,N5,,False,2026-12-03
+8aa07d66-624f-4ef0-bd01-6ed1f06a9ae8,改札口,かいさつぐち,ticket gate,n,N4,,False,2026-12-03
+41b6e6ab-9aaf-4911-8375-0bd4678b2dfe,非常口,ひじょうぐち,emergency exit,n,N3,,False,2026-12-03
+f42f9917-20b6-43ce-ac77-1c83589b5c4b,自動改札機,じどうかいさつき,automatic ticket gate,n,N3,,False,2026-12-03
