@@ -20,7 +20,10 @@
   let language = initialLanguage();
   SA.language = () => language;
   SA.t = (key, values) => {
-    let text = translations[key] || key;
+    const translation = key.split(".").reduce((tree, part) => (
+      tree && typeof tree === "object" && Object.hasOwn(tree, part) ? tree[part] : undefined
+    ), translations);
+    let text = typeof translation === "string" ? translation : key;
     if (values) {
       Object.keys(values).forEach((name) => {
         text = text.replaceAll("{" + name + "}", values[name]);
@@ -175,7 +178,7 @@
   SA.conjugationUrl = function (word) {
     const partOfSpeech = (word.part_of_speech || "").trim().toLowerCase();
     const params = new URLSearchParams({ word: word.word });
-    if (["adj", "adjective", "n", "noun"].includes(partOfSpeech)) {
+    if (["adj", "adj-i", "adj-na", "adjective", "n", "noun"].includes(partOfSpeech)) {
       params.set("mode", "adjective");
     } else if (["v", "verb"].includes(partOfSpeech)) {
       params.set("mode", "verb");

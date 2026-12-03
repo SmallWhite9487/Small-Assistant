@@ -1,0 +1,12 @@
+Check each Japanese grammar point or particle record for accuracy: the pattern spelling, how it
+connects to other words (connection), its meaning or usage, and whether the Japanese example
+sentence is natural and really uses the pattern. Language rules: write meaning in English (a concise
+English explanation, even if the existing text is in another language); keep pattern, connection,
+example and category in Japanese, with no translation or romaji. Estimate the JLPT grammar level as
+N5, N4, N3, N2 or N1. These levels are estimates, not official classifications; when uncertain
+retain the existing jlpt_level or return an empty string. Keep valid entries unchanged and do not
+invent content for empty fields. Return only a JSON array with one object per input and these
+fields: id, pattern, connection, meaning, example, category, jlpt_level and reason as strings, and
+related_words as an array. ${meanings_instruction} Preserve each id exactly. The reason briefly says
+what needs correction, or that the entry looks correct. Write every reason entirely in ${language};
+only quoted Japanese may stay in Japanese. ${related_words_instruction} ${language}.

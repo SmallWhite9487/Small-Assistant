@@ -1,0 +1,10 @@
+For each input, include a related_words array of 3 to 5 useful, distinct Japanese vocabulary
+suggestions closely related to the entry, such as collocations, similar words or words used with the
+grammar. Return fewer or an empty array if there are not enough reliable suggestions. Do not repeat
+the input itself. Each related word has string fields word, reading, meaning, part_of_speech,
+jlpt_level and reason. Use dictionary forms, kana reading, and concise English meaning.
+${part_of_speech_instruction}
+Only suggest words whose spelling, reading, meaning, and single part_of_speech you can identify
+reliably. Do not fabricate related words or meanings to reach the suggested count.
+Estimate JLPT as N5 to N1 or an empty string when uncertain. Explain the
+relationship briefly in

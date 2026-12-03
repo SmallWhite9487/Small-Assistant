@@ -219,6 +219,9 @@
   });
   document.addEventListener("keydown", (event) => {
     if (event.isComposing || event.keyCode === 229) return;
+    if (!$("counter-module").open || event.target.closest("input, textarea, select, [contenteditable=true]")) return;
+    const module = event.target.closest(".mini-test-module");
+    if (module && module !== $("counter-module")) return;
     if (!state.started || state.mode !== "choices" || state.answered) return;
     if (document.querySelector("dialog[open]") || event.metaKey || event.ctrlKey || event.altKey) return;
     if (!/^[1-4]$/.test(event.key)) return;

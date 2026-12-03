@@ -3,7 +3,7 @@
 {% block content %}
 <div class="page-head">
   <div>
-    <p class="eyebrow" data-i18n="nav.tools">Tools</p>
+    <p class="eyebrow" data-i18n="nav.study">Study</p>
     <h1 class="page-title" data-i18n="overview.title">Conjugation overview</h1>
     <p class="page-sub" data-i18n="overview.subtitle">Compare forms of verbs and adjectives from your word list. Automatic results may need checking.</p>
   </div>
@@ -14,6 +14,8 @@
     </div>
   </div>
 </div>
+{% include "_conjugation_pages.html" %}
+
 <div class="toolbar">
   <label class="search-box">
     <svg class="icon"><use href="#i-search"/></svg>
@@ -45,5 +47,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/conjugation_overview.js', v=2) }}"></script>
+<script src="{{ url_for('static', filename='js/conjugation_overview.js', v=3) }}"></script>
 {% endblock %}

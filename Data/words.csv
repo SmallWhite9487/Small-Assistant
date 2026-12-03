@@ -13,9 +13,9 @@ ad9e5b55-0538-4f90-9cbd-dbe184c4ea92,喫煙所,きつえんじょ,smoking area,n
 2826c922-9649-421b-8217-ca349f5f29f6,自習室,じしゅうしつ,self-learning room,n,N3,,False,2026-10-13
 f0fb87da-9184-46a0-bd70-d4df03a6d247,横山,よこやま,name,n,,,False,2026-10-13
 43c96a6a-bd5c-4198-a61b-8c6456490c9b,山,やま,mountain,n,N5,,False,2026-10-13
-3172fc22-5fc7-40f2-9846-743dddaf88cf,違う,ちがう,wrong,v,N5,,False,2026-10-13
-c9d30f8e-45bc-4df9-9eaa-e98639161558,何,なん,what,n,N5,,False,2026-10-13
-16717523-a1b2-4421-98a9-a644277525f5,何,なに,what,n,N5,,False,2026-10-13
+3172fc22-5fc7-40f2-9846-743dddaf88cf,違う,ちがう,to differ; to be different; to be wrong,v,N5,,False,2026-10-13
+c9d30f8e-45bc-4df9-9eaa-e98639161558,何,なん,what,pron,N5,,False,2026-10-13
+16717523-a1b2-4421-98a9-a644277525f5,何,なに,what,pron,N5,,False,2026-10-13
 d4742124-563c-4d42-8e4d-fbd5a1f207c0,価格,かかく,price,n,N3,,False,2026-10-13
 0c6afc20-d4e6-4eac-95c8-ea4e99aa242b,扇子,せんす,folding fan,n,N4,,False,2026-10-13
 8b7a700e-909d-4eb1-9d08-837be7394087,ネクタイ,ねくたい,tie,n,N5,,False,2026-10-13
@@ -23,8 +23,8 @@ d4742124-563c-4d42-8e4d-fbd5a1f207c0,価格,かかく,price,n,N3,,False,2026-10-
 c73c618f-9673-40ac-95fa-80286a501d28,エスカレーター,えすかれーたー,escalator,n,N4,,False,2026-10-14
 3c81e087-89d6-497d-9f2c-17e53d59d722,夕食,ゆうしょく,dinner,n,N4,,False,2026-10-14
 79f2bee7-a9ff-427d-ac28-5864b9d116a1,答え,こたえ,answer,n,N5,,False,2026-10-14
-daa19837-e7d2-4c79-aad9-2e64c351af43,彼,かれ,he / boyfriend,n,N5,,False,2026-10-16
-c56f15b3-6fc6-43c8-b764-6a2e97cf95d8,彼女,かのじょ,she / girlfriend,n,N5,,False,2026-10-16
+daa19837-e7d2-4c79-aad9-2e64c351af43,彼,かれ,he / boyfriend,pron,N5,作代词表示「他」；作名词时也可表示「男朋友」。,False,2026-10-16
+c56f15b3-6fc6-43c8-b764-6a2e97cf95d8,彼女,かのじょ,she / girlfriend,pron,N5,作代词表示「她」；作名词时也可表示「女朋友」。,False,2026-10-16
 d42713a3-7463-4b9e-a0c9-89da07d5e35f,家族,かぞく,family,n,N5,,False,2026-10-16
 5fdef748-8aa7-4cd7-9c04-d44168d59c73,独り,ひとり,alone,adv,N3,,False,2026-10-16
 b3679b8e-ebf7-4459-bb0e-2896d001f31d,先週,せんしゅう,last week,n,N5,,False,2026-10-16
@@ -129,7 +129,7 @@ f819b925-d2a4-4733-bdab-1aa8b917c779,忙しい,いそがしい,busy,adj,N5,,Fals
 d7218393-6c0e-489e-ae22-3ce31e5973d3,多く,おおく,many,adv,N4,,False,2026-10-21
 e8f45f16-79e1-4396-9ced-cec56f5e1f94,労働者,ろうどうしゃ,worker,n,N3,,False,2026-10-21
 634fd1b6-65fc-4a0f-9478-7a34c0252604,渡る,わたる,to cross,v,N4,,False,2026-10-21
-59007fcb-0d17-436a-931e-969721e8058f,自分,じぶん,myself,n,N4,,False,2026-10-21
+59007fcb-0d17-436a-931e-969721e8058f,自分,じぶん,myself,pron,N4,,False,2026-10-21
 bbd53f69-4d13-46d4-8c91-a115c83579ec,運命,うんめい,fate,n,N3,,False,2026-10-21
 ed0d6ca9-ee21-462c-ad23-6deaeff0790b,餃子,ぎょうざ,dumpling,n,N4,,False,2026-10-21
 63147432-0630-41d8-ac1b-bf727b030b44,焼き,やき,"grilling, baking, roasting",n,N3,,False,2026-10-21
@@ -427,7 +427,7 @@ a5e83f58-4f97-4d86-b8ce-79abb31e4436,人生,じんせい,life,n,N4,,False,2026-1
 35345f85-a7bb-42e8-b8fe-70a9ca4c0bc4,相談,そうだん,consultation,n,N4,,False,2026-10-26
 aecb8643-87c3-4872-bfdd-911091cc3a63,塗る,ぬる,to paint/apply,v,N4,,False,2026-10-26
 93eb991b-075d-4455-9faf-9e313dda0cb3,変える,かえる,to change,v,N4,,False,2026-10-26
-2c789bd4-60b8-43b3-8573-f1d4591684b4,大逸,たいいつ,great deviation or omission,n,,,False,2026-10-26
+2c789bd4-60b8-43b3-8573-f1d4591684b4,大逸,たいいつ,great deviation or omission,n,,待核对：暂不能可靠确认词形、读音和意思。请结合原句或来源核对；现有解释不宜直接用于记忆，不要按汉字字面猜义。,False,2026-10-26
 62fc9f2f-5a98-42c6-90da-e58337507a13,俳優,はいゆう,actor,n,N4,,False,2026-10-26
 2a26acdd-51aa-44d9-bcce-bffe67b083cb,成る,なる,to become,v,N5,,False,2026-10-26
 827c11d8-dbed-4d68-8c61-20084d38ff89,インターネット,インターネット,internet,n,N4,,False,2026-10-26
@@ -487,7 +487,7 @@ a6251f6a-262e-489f-87e9-119cf20b24d7,毎日,まいにち,every day,n,N5,,False,2
 fefe0c1c-11ac-446b-a0f1-e95ab2f5d395,船,ふね,ship,n,N4,,False,2026-10-26
 16583a71-2e26-4b0a-9636-ac2660a9106a,行く,いく,to go,v,N5,,False,2026-10-26
 5a14d4bd-8f81-47fa-ac51-1c8d35bdcd91,来る,くる,to come,v,N5,,False,2026-10-26
-b0f47998-0119-4c28-acdd-cc0cacff4eda,いつ,いつ,when,adv,N5,,False,2026-10-26
+b0f47998-0119-4c28-acdd-cc0cacff4eda,いつ,いつ,when,pron,N5,,False,2026-10-26
 07242640-6039-4ba9-8794-40ff73b6f2b0,電車,でんしゃ,train,n,N5,,False,2026-10-26
 7582457d-f3fc-41bf-aad3-f18ed2421eee,タクシー,タクシー,taxi,n,N5,,False,2026-10-26
 ae8b88a2-967f-472b-87bf-019a3d14f8ec,歩く,あるく,to walk,v,N5,,False,2026-10-26
@@ -836,7 +836,7 @@ d2d3ba85-7b76-4f7c-aaec-ebbe08692109,お釣り,おつり,change,n,N4,,False,2026
 55294345-3544-434f-9ae0-1bb57971579c,大事,だいじ,"important, valuable",adj,N4,,False,2026-11-09
 de0bfabd-b9f4-472b-b9bf-d8055cdb2cf6,重要,じゅうよう,"important, essential",adj,N3,,False,2026-11-09
 93c1cd84-8485-4f6d-bf35-d25d7aad9256,急に,きゅうに,"suddenly, abruptly",adv,N4,,False,2026-11-09
-e5b74f09-b898-496a-aa7f-07393c8a4a24,突然,とつぜん,"sudden, unexpected",adv,N3,,False,2026-11-09
+e5b74f09-b898-496a-aa7f-07393c8a4a24,突然,とつぜん,suddenly; unexpectedly,adv,N3,,False,2026-11-09
 efe3d4dc-6781-4fb3-90f4-d531ccf183ca,努力,どりょく,"effort, exertion",n,N4,,False,2026-11-09
 03333ba4-eecf-4c94-a286-302f38f51a0f,地震,じしん,earthquake,n,N4,,False,2026-11-09
 3e07d3e1-d9ed-4d52-9df6-a395891b37d1,作り方,つくりかた,"how to make, way of making",n,N4,,False,2026-11-09
@@ -848,7 +848,7 @@ efe3d4dc-6781-4fb3-90f4-d531ccf183ca,努力,どりょく,"effort, exertion",n,N4
 af77e2b9-1cb0-41f4-b326-9296ccf458b2,手巻き,てまき,"hand-rolled (e.g., sushi); manual winding (e.g., watch)",n,,,False,2026-11-09
 6e87e0ab-d75d-493b-9506-1f280e47f80b,弾く,ひく,to play (a stringed instrument or piano),v,N5,,False,2026-11-09
 702d153c-1bdf-474a-aaeb-7deff18fcd45,夕方,ゆうがた,evening,n,N5,,False,2026-11-10
-2908dcc0-a118-457b-9348-aaddad733e26,変わり,かわり,"substitute, change",n,N3,,False,2026-11-10
+2908dcc0-a118-457b-9348-aaddad733e26,変わり,かわり,change; alteration; difference,n,N3,,False,2026-11-10
 e6d65dd7-0f42-499f-94ba-2a36456203ff,替わり,かわり,"substitute, taking the place of",n,N3,,False,2026-11-10
 4659c013-1984-4bbb-b148-11849443bb2a,依頼,いらい,"request, commission",n,N3,,False,2026-11-10
 042f495b-c13f-478b-88ba-9576e77bf8f1,登場,とうじょう,"appearance (on stage), entering (the scene)",n,N3,,False,2026-11-10
@@ -936,7 +936,7 @@ b983c6ee-a84e-435a-a30d-a1dded46f509,大切,たいせつ,important,adj,N5,,False
 ea24bc8a-2eda-4519-bfec-9fc41fbf2f89,下着,したぎ,underwear,n,N3,,False,2026-11-16
 87db0c7b-c482-437f-95bb-6db1d092aa2c,風邪,かぜ,cold (illness),n,N5,,False,2026-11-16
 de294211-f459-4518-82d3-f79d87067f5e,痛い,いたい,painful,adj,N5,,False,2026-11-16
-df4d39f8-f02b-41e9-a9c0-995e925abf9e,お大事に,おだいじに,take care of yourself,exp,N4,,False,2026-11-16
+df4d39f8-f02b-41e9-a9c0-995e925abf9e,お大事に,おだいじに,take care of yourself,exp,N4,固定寒暄语，表示「请保重、祝早日康复」，常对生病的人说；不是名词或代词。,False,2026-11-16
 6faa3f15-7293-41ed-bae3-3d713516dd40,失くす,なくす,to lose something,v,N3,,False,2026-11-16
 68dbde0e-a0af-438a-b311-64a1d9296cf5,無くす,なくす,"to lose, to get rid of",v,N3,,False,2026-11-16
 fb151091-dd24-449c-b9c6-db9dfab11efe,虫歯,むしば,"cavity, tooth decay",n,N4,,False,2026-11-16
@@ -990,7 +990,7 @@ ac2d397d-8ab2-4f99-a337-6ac9308e00db,逸脱,いつだつ,deviation,n,N1,,False,2
 6e2f188b-1c7f-4a55-bcb1-640a555cf85a,逸する,いっする,to miss or deviate,v,N1,,False,2026-11-29
 09016709-f461-4545-8b25-44997a71578d,する,する,to do,v,N5,,False,2026-11-30
 60147103-c7f5-49fc-a2c7-62c3930fcb53,町内,ちょうない,within a town or neighborhood,n,N3,,False,2026-11-30
-a5aec19f-f5bb-47e6-9b38-66acb7a7ee5d,大真似,おおまね,great imitation,n,,,False,2026-11-30
+a5aec19f-f5bb-47e6-9b38-66acb7a7ee5d,大真似,おおまね,great imitation,n,,待核对：暂不能可靠确认词形、读音和意思。请结合原句或来源核对；现有解释不宜直接用于记忆，不要按汉字字面猜义。,False,2026-11-30
 171f3f5e-b42a-4cff-afa0-ec43b34cc123,大人,おとな,adult,n,N5,,False,2026-11-30
 c540e73c-dadb-4663-9f0b-d5d3d0a05a2c,小鳥,ことり,small bird,n,N4,,False,2026-11-30
 bef7cff2-ce63-4b58-97db-b18bda8f5be9,小学校,しょうがっこう,elementary school,n,N5,,False,2026-11-30
@@ -1026,7 +1026,7 @@ e743ce8e-91f0-4453-9dba-6d19cbcdfc16,いけん,いけん,"opinion, view",n,N3,,F
 a51bb7d6-60f5-4fb6-9eb7-29a18247f3e1,勝つ,かつ,to win,v,N3,,False,2026-12-01
 34972e96-98d0-4fb1-bc87-805dca3c6f50,思う,おもう,to think,v,N5,,False,2026-12-01
 12bf92b9-ad55-4461-8cb3-527820e5c7a4,言う,いう,to say,v,N5,,False,2026-12-01
-ba9d8d48-48a6-402e-8bc8-5528b5bd9067,負く,まく,to carry on one's back,v,N4,,False,2026-12-01
+ba9d8d48-48a6-402e-8bc8-5528b5bd9067,負く,まく,to lose; to be defeated (classical form of 負ける),v,,文语词，读「まく」，相当于现代日语「負ける（まける）」，表示输、败。不是表示背负的「負う（おう）」。,False,2026-12-01
 b9003e15-d7bf-4202-aa33-a2a82dbbae70,役,やく,"role, duty, use",n,N3,,False,2026-12-01
 66531f9c-498f-4dc9-8cf8-1fcfd9d62acd,立つ,たつ,"to stand, to rise",v,N4,,False,2026-12-01
 5f60e49e-dd61-4057-8ddc-ba42e7361852,事,こと,"thing, matter, incident",n,N5,,False,2026-12-01
@@ -1092,7 +1092,7 @@ f80a0c19-5aef-4d27-827e-06b5f40a94cb,ゆっくり,ゆっくり,Slowly; at ease,a
 0daf25a0-e0ce-49d2-ab35-283350369bba,きっと,きっと,"Surely, certainly, undoubtedly",adv,N4,,False,2026-12-01
 328ba70a-b699-4213-a7cc-ae98eec4b865,最近,さいきん,"Recently, lately",adv,N5,,False,2026-12-01
 d8e5e99e-4602-49ce-ab1c-de4c8acf773e,多分,たぶん,"Probably, perhaps",adv,N4,,False,2026-12-01
-54b7b750-e95b-4aed-b3c8-e7c51e52c7ef,同意,どうい,"agreement, consent","n, vs",N3,,False,2026-12-02
+54b7b750-e95b-4aed-b3c8-e7c51e52c7ef,同意,どうい,"agreement, consent",n,N3,这里记录名词用法；接「する」可作动词，如「同意する」。,False,2026-12-02
 04223d8f-2c51-429a-9e59-61279a748608,求める,もとめる,"to seek, to request, to demand",v,N3,,False,2026-12-02
 7f71de9d-2252-4d7a-b995-71cae018c287,アフリカ,あふりか,Africa,n,N5,,False,2026-12-02
 88e37181-98f7-4957-9b38-1776343cb1a3,ヨーロッパ,よーろっぱ,Europe,n,N5,,False,2026-12-02
@@ -1146,34 +1146,34 @@ e777e450-e59a-4df4-9da0-a32eb54d1e58,どれくらい,どれくらい,how much,ad
 d02b975d-a27c-49bf-81e5-d23317a4d3bc,かなり,かなり,quite,adv,N3,,False,2026-12-02
 efe35ed4-abbe-4ac6-bdd2-e4dac36c8983,すごく,すごく,terribly; very,adv,N4,,False,2026-12-02
 01140527-abb0-4ce5-99f0-a3a7f58964ea,どちら,どちら,which (polite),pron,N4,,False,2026-12-02
-91f7930a-fd6f-4734-94c5-b25ca42f8ab2,こっち,こっち,this one (of two),pron,N4,,False,2026-12-02
-0f60e09d-b195-4c90-853a-78aee3e79cb1,そっち,そっち,that one (of two),pron,N4,,False,2026-12-02
+91f7930a-fd6f-4734-94c5-b25ca42f8ab2,こっち,こっち,this way; this side; here; this one (informal),pron,N4,,False,2026-12-02
+0f60e09d-b195-4c90-853a-78aee3e79cb1,そっち,そっち,that way; that side; there; that one (informal),pron,N4,,False,2026-12-02
 acf1df5e-0d24-4616-b879-1235282d404c,牧師,ぼくし,pastor,n,N2,,False,2026-12-02
-8f7d1262-8d3e-4001-a234-5acf6085dbc2,賛成,さんせい,"approval, agreement","n, vs",N3,,False,2026-12-02
-40f13269-39aa-43b5-a3b3-0190b7279ba4,承諾,しょうだく,"consent, acceptance","n, vs",N2,,False,2026-12-02
-d2ffb735-d392-4ef5-914e-5cd9c2b8f75b,反対,はんたい,"opposition, objection","n, vs",N4,,False,2026-12-02
-d9594ae2-067d-49f0-9724-e3e48cd0de3b,支持,しじ,support,"n, vs",N2,,False,2026-12-02
-646b95ba-788e-4f60-8014-28eb6bb28a75,承認,しょうにん,"recognition, approval","n, vs",N2,,False,2026-12-02
-192e78ef-8d4b-4b25-b68e-6561b1ddfb47,拒否,きょひ,refusal,"n, vs",N2,,False,2026-12-02
-668aad0b-9c7f-4867-a80c-30ed8a053fd1,批判,ひはん,criticism,"n, vs",N2,,False,2026-12-02
-ff3559eb-ed85-4fa0-953a-d6cd732bd126,支援,しえん,"assistance, support","n, vs",N2,,False,2026-12-02
+8f7d1262-8d3e-4001-a234-5acf6085dbc2,賛成,さんせい,"approval, agreement",n,N3,这里记录名词用法；接「する」可作动词，如「賛成する」。,False,2026-12-02
+40f13269-39aa-43b5-a3b3-0190b7279ba4,承諾,しょうだく,"consent, acceptance",n,N2,这里记录名词用法；接「する」可作动词，如「承諾する」。,False,2026-12-02
+d2ffb735-d392-4ef5-914e-5cd9c2b8f75b,反対,はんたい,"opposition, objection",n,N4,这里记录名词用法；接「する」可作动词，如「反対する」。,False,2026-12-02
+d9594ae2-067d-49f0-9724-e3e48cd0de3b,支持,しじ,support,n,N2,这里记录名词用法；接「する」可作动词，如「支持する」。,False,2026-12-02
+646b95ba-788e-4f60-8014-28eb6bb28a75,承認,しょうにん,"recognition, approval",n,N2,这里记录名词用法；接「する」可作动词，如「承認する」。,False,2026-12-02
+192e78ef-8d4b-4b25-b68e-6561b1ddfb47,拒否,きょひ,refusal,n,N2,这里记录名词用法；接「する」可作动词，如「拒否する」。,False,2026-12-02
+668aad0b-9c7f-4867-a80c-30ed8a053fd1,批判,ひはん,criticism,n,N2,这里记录名词用法；接「する」可作动词，如「批判する」。,False,2026-12-02
+ff3559eb-ed85-4fa0-953a-d6cd732bd126,支援,しえん,"assistance, support",n,N2,这里记录名词用法；接「する」可作动词，如「支援する」。,False,2026-12-02
 25d4d883-7e86-4ccb-a449-cc2518cd4845,認める,みとめる,"to admit, to approve",v,N3,,False,2026-12-02
-832ca928-e76b-43b9-894e-d7294ba6b3c8,拒絶,きょぜつ,rejection,"n, vs",N1,,False,2026-12-02
-9471068e-6f71-4384-94da-02d7a8b24b70,非難,ひなん,"blame, criticism","n, vs",N1,,False,2026-12-02
-158ccf00-4aa3-4e32-8836-814d624fa95e,評論,ひょうろん,"criticism, review","n, vs",N2,,False,2026-12-02
+832ca928-e76b-43b9-894e-d7294ba6b3c8,拒絶,きょぜつ,rejection,n,N1,这里记录名词用法；接「する」可作动词，如「拒絶する」。,False,2026-12-02
+9471068e-6f71-4384-94da-02d7a8b24b70,非難,ひなん,"blame, criticism",n,N1,这里记录名词用法；接「する」可作动词，如「非難する」。,False,2026-12-02
+158ccf00-4aa3-4e32-8836-814d624fa95e,評論,ひょうろん,"criticism, review",n,N2,这里记录名词用法；接「する」可作动词，如「評論する」。,False,2026-12-02
 45441726-05f9-45c6-ac13-17fb57176aec,意見,いけん,opinion,n,N5,,False,2026-12-02
-cedffcd7-e944-4ca5-89f3-07e1769bda70,協力,きょうりょく,cooperation,"n, vs",N3,,False,2026-12-02
-838d0f3f-50ff-49a9-8007-008011ab4003,援助,えんじょ,"aid, assistance","n, vs",N2,,False,2026-12-02
-dbe22e1e-2aeb-4597-8489-c1dfcfd6e54a,否定,ひてい,denial,"n, vs",N3,,False,2026-12-02
+cedffcd7-e944-4ca5-89f3-07e1769bda70,協力,きょうりょく,cooperation,n,N3,这里记录名词用法；接「する」可作动词，如「協力する」。,False,2026-12-02
+838d0f3f-50ff-49a9-8007-008011ab4003,援助,えんじょ,"aid, assistance",n,N2,这里记录名词用法；接「する」可作动词，如「援助する」。,False,2026-12-02
+dbe22e1e-2aeb-4597-8489-c1dfcfd6e54a,否定,ひてい,denial,n,N3,这里记录名词用法；接「する」可作动词，如「否定する」。,False,2026-12-02
 79651931-e1a5-4630-8cdd-ae1b224928b3,責める,せめる,to blame,v,N3,,False,2026-12-02
-f87c283d-4d4a-46b4-8f4f-21b390c0433b,称賛,しょうさん,praise,"n, vs",N1,,False,2026-12-02
-ff594e78-d541-4af1-8d1e-0ca05a8789ad,批評,ひひょう,"criticism, review","n, vs",N2,,False,2026-12-02
-82d3e00b-340f-458c-b469-faa8e1e59ee6,解説,かいせつ,explanation,"n, vs",N3,,False,2026-12-02
+f87c283d-4d4a-46b4-8f4f-21b390c0433b,称賛,しょうさん,praise,n,N1,这里记录名词用法；接「する」可作动词，如「称賛する」。,False,2026-12-02
+ff594e78-d541-4af1-8d1e-0ca05a8789ad,批評,ひひょう,"criticism, review",n,N2,这里记录名词用法；接「する」可作动词，如「批評する」。,False,2026-12-02
+82d3e00b-340f-458c-b469-faa8e1e59ee6,解説,かいせつ,explanation,n,N3,这里记录名词用法；接「する」可作动词，如「解説する」。,False,2026-12-02
 588753e5-691c-43de-91b9-bce52a23010b,考え,かんがえ,"thought, idea",n,N4,,False,2026-12-02
-c8e77ccd-aaa4-4449-a45a-01398ef1b678,提案,ていあん,proposal,"n, vs",N3,,False,2026-12-02
+c8e77ccd-aaa4-4449-a45a-01398ef1b678,提案,ていあん,proposal,n,N3,这里记录名词用法；接「する」可作动词，如「提案する」。,False,2026-12-02
 feceb10b-01d6-470f-86d7-88c98218ffc6,履く,はく,to wear (on feet or legs),v,N4,,False,2026-12-02
 9781da6a-5daf-40e1-aa29-cb95d0a993ff,被る,かぶる,to wear (on head),v,N4,,False,2026-12-02
-1640b977-b4e6-4dba-8b62-fdd8589806c7,掛く,かく,to hang,v,N3,,False,2026-12-02
+1640b977-b4e6-4dba-8b62-fdd8589806c7,掛く,かく,to hang; to suspend (classical; modern form: 掛ける),v,,表示「挂上、悬挂」时是文语，现代通常用「掛ける（かける）」。也见于「あぐらをかく」等固定搭配。,False,2026-12-02
 ff38d5b9-cf8a-4aa7-9d72-372cec673b89,コート,こーと,coat,n,N5,,False,2026-12-02
 c5c51218-b1ea-43a6-9ef1-d20b86431097,セーター,せーたー,sweater,n,N4,,False,2026-12-02
 baae0f1e-a98c-4ff1-ac79-ba1b521fdd6c,スーツ,すーつ,suit,n,N4,,False,2026-12-02
@@ -1199,7 +1199,7 @@ f248b8f5-dcde-428c-b98c-9c8b05c998ce,上海,シャンハイ,Shanghai,n,,,False,2
 68fa4ca0-078a-453b-a07d-a14f1e7eba5b,香港,ホンコン,Hong Kong,n,,,False,2026-12-03
 c322d1d7-a936-4dc5-a785-bd3351d56490,台湾,たいわん,Taiwan,n,,,False,2026-12-03
 b04ba0c6-22ca-407e-a339-713e2957c717,澳門,マカオ,Macau,n,,,False,2026-12-03
-2ff65331-a842-4f2a-846a-d62ff909e1aa,注意,ちゅうい,"attention, caution","n, v",N4,,False,2026-12-03
+2ff65331-a842-4f2a-846a-d62ff909e1aa,注意,ちゅうい,"attention, caution",n,N4,这里记录名词用法；接「する」可作动词，如「注意する」。,False,2026-12-03
 605c39fb-7f28-4d36-83f8-c6041a240a81,地図,ちず,map,n,N5,,False,2026-12-03
 fa445ada-efbc-4f6c-ab26-685ff0842adb,刑務所,けいむしょ,prison,n,N2,,False,2026-12-03
 27112e39-2e73-49d4-8648-4904d9213f9f,裁判,さいばん,trial,n,N2,,False,2026-12-03
@@ -1208,9 +1208,9 @@ e4224d72-138e-494a-9492-71ee551d2fe3,首都,しゅと,capital city,n,N2,,False,2
 2b3fa164-054f-43bf-a6d5-32ac8a4061bb,観光,かんこう,sightseeing,n,N3,,False,2026-12-03
 683c0417-11fd-4f2d-8bd3-7a03202a32b8,カジノ,カジノ,casino,n,,,False,2026-12-03
 5fbf4cea-166f-4ac7-a8a4-d1ac4a334b4e,気をつける,きをつける,to be careful,v,N4,,False,2026-12-03
-d816288d-1c2f-45d7-8cde-da1976f50687,警告,けいこく,warning,"n, v",N2,,False,2026-12-03
+d816288d-1c2f-45d7-8cde-da1976f50687,警告,けいこく,warning,n,N2,这里记录名词用法；接「する」可作动词，如「警告する」。,False,2026-12-03
 ae8a4087-ca64-4026-a249-ab9bed0dafd0,道,みち,road,n,N5,,False,2026-12-03
-04971958-bbeb-43cd-9da4-c370aaf7c7c4,逮捕,たいほ,arrest,"n, vs",N2,,False,2026-12-03
+04971958-bbeb-43cd-9da4-c370aaf7c7c4,逮捕,たいほ,arrest,n,N2,这里记录名词用法；接「する」可作动词，如「逮捕する」。,False,2026-12-03
 93934c3b-50f8-44b8-b8e3-3ca152f3ae46,弁護士,べんごし,lawyer,n,N2,,False,2026-12-03
 c1e8da19-fd7d-42a3-ad9c-0f73a9cc5db0,判決,はんけつ,judicial decision,n,N2,,False,2026-12-03
 8c9df82f-7715-47af-b0b9-6ef1e55921f6,裁判所,さいばんしょ,court,n,N2,,False,2026-12-03
@@ -1218,8 +1218,8 @@ c1e8da19-fd7d-42a3-ad9c-0f73a9cc5db0,判決,はんけつ,judicial decision,n,N2,
 5f66a1dd-40f6-4932-8990-35186f8ff151,都会,とかい,city,n,N3,,False,2026-12-03
 33dd7634-ca61-4712-b0fa-76d3a71f699e,ギャンブル,ギャンブル,gambling,n,N3,,False,2026-12-03
 f85f9472-dd1d-4ebb-a92c-7b740833ebba,娯楽,ごらく,entertainment,n,N2,,False,2026-12-03
-5e3c430a-783c-4674-910b-3f759ad1b0e5,安心,あんしん,"relief, peace of mind","n, vs, adj-na",N4,,False,2026-12-03
-1210b866-d4bf-40f7-a115-9c70c89c7ff5,禁止,きんし,prohibition,"n, vs",N3,,False,2026-12-03
+5e3c430a-783c-4674-910b-3f759ad1b0e5,安心,あんしん,"relief, peace of mind",n,N4,这里记录名词用法；接「する」可作动词，如「安心する」。另有な形容词用法。,False,2026-12-03
+1210b866-d4bf-40f7-a115-9c70c89c7ff5,禁止,きんし,prohibition,n,N3,这里记录名词用法；接「する」可作动词，如「禁止する」。,False,2026-12-03
 c4a329bd-7516-45d6-af08-2c4d636b76ce,盲導犬,もうどうけん,guide dog,n,N1,,False,2026-12-03
 aabcdaa5-105c-435c-b5b3-e9d68327965a,多数,たすう,large number,n,N2,,False,2026-12-03
 6cd847d1-c596-4295-91da-0cca53a46c99,少数,しょうすう,small number,n,N2,,False,2026-12-03
@@ -1267,7 +1267,7 @@ e0788d85-d420-4757-9037-a1a15a410a27,兵器,へいき,weapon,n,N2,,False,2026-12
 146dd5e1-ea53-4172-a957-ee7633680a81,防衛,ぼうえい,defense,n,N2,,False,2026-12-03
 499d1eae-6412-4406-85a1-5603c1989b21,恋人,こいびと,"lover, sweetheart, boyfriend/girlfriend",n,N3,,False,2026-12-03
 c577ff59-ba90-4f3c-a5e1-9c8df3c70ae4,ユーモア,ユーモア,humor,n,N2,,False,2026-12-03
-53a5c3b8-6903-4013-bf95-f4e67f646be3,株式会社,かぶしきがいしゃ,"public company, corporation",n,N3,,False,2026-12-03
+53a5c3b8-6903-4013-bf95-f4e67f646be3,株式会社,かぶしきがいしゃ,stock company; corporation (not necessarily publicly listed),n,N3,,False,2026-12-03
 104a33ce-a369-44c2-8170-bc5d2d829152,株式市場,かぶしきしじょう,stock market,n,N2,,False,2026-12-03
 9f844aaf-89ef-4fb4-afbe-7bbf7a728495,株価,かぶか,stock price,n,N2,,False,2026-12-03
 e32b2a1c-cbed-4258-a030-8f16f31ba0e3,笑い,わらい,laughter,n,N3,,False,2026-12-03

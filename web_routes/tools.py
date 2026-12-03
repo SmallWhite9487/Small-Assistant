@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from flask import Blueprint, current_app as app, jsonify, request
+from flask import Blueprint, current_app as app, jsonify, render_template, request
 
 from web_services.ai import AIChecker
 from web_services.common import ApiError
@@ -13,21 +13,39 @@ LOCALES_DIR = Path(__file__).resolve().parent.parent / "locales"
 bp = Blueprint("tools", __name__)
 
 
+@bp.get("/easter-eggs/kuchinashi")
+def kuchinashi():
+    return render_template(
+        "easter_egg/easter_egg_kuchinashi.html",
+        page="easter_egg_kuchinashi",
+        page_title="クチナシの木が朽ちる前に",
+    )
+
+
+def _locale_translations(data: object, dev: bool, prefix: str = "") -> dict[str, object]:
+    if not isinstance(data, dict) or not data:
+        raise ApiError("Language resources are invalid.", 500)
+    result: dict[str, object] = {}
+    for key, value in data.items():
+        if not isinstance(key, str) or not key or "." in key or not isinstance(value, (str, dict)):
+            raise ApiError("Language resources are invalid.", 500)
+        path = f"{prefix}.{key}" if prefix else key
+        result[key] = (_locale_translations(value, dev, path) if isinstance(value, dict)
+                       else path if dev else value)
+    return result
+
+
 @bp.get("/api/locales/<language>")
 def api_locale(language: str):
-    if language == "dev":
-        with (LOCALES_DIR / "en.json").open(encoding="utf-8") as file:
-            return jsonify(translations={key: key for key in app.json.loads(file.read())})
-    if language not in {"en", "zh-TW", "zh-CN", "ko", "ja"}:
+    if language not in {"en", "zh-TW", "zh-CN", "ko", "ja", "dev"}:
         raise ApiError("Unsupported language.", 404)
+    resource = "en" if language == "dev" else language
     try:
-        with (LOCALES_DIR / f"{language}.json").open(encoding="utf-8") as file:
+        with (LOCALES_DIR / f"{resource}.json").open(encoding="utf-8") as file:
             data = app.json.loads(file.read())
     except (OSError, ValueError) as error:
         raise ApiError(f"Could not load language resources: {error}", 500) from error
-    if not isinstance(data, dict) or not all(isinstance(key, str) and isinstance(value, str) for key, value in data.items()):
-        raise ApiError("Language resources are invalid.", 500)
-    return jsonify(translations=data)
+    return jsonify(translations=_locale_translations(data, language == "dev"))
 
 
 @bp.post("/api/ai/composition")
@@ -67,6 +85,11 @@ def api_conjugation_overview():
     if not page.isascii() or not page.isdigit() or len(page) > 6 or int(page) < 1:
         raise ApiError("Invalid page number.")
     return jsonify(ConjugationService.overview(words.all(), mode, query, int(page)))
+
+
+@bp.get("/api/conjugation/quiz")
+def api_conjugation_quiz():
+    return jsonify(ConjugationService.quiz_items(words.all()))
 
 
 @bp.get("/api/notes")

@@ -3,14 +3,14 @@
 {% block content %}
 <div class="page-head">
   <div>
-    <p class="eyebrow"><span data-i18n="nav.study">Study</span></p>
+    <p class="eyebrow"><span data-i18n="nav.practice">Practice</span></p>
     <h1 class="page-title" data-i18n="mini_tests.title">Mini tests</h1>
     <p class="page-sub" data-i18n="mini_tests.subtitle">Choose a short practice quiz.</p>
   </div>
 </div>
 
 <div class="counter-quiz-shell">
-  <details class="card mini-test-module" open>
+  <details class="card mini-test-module" id="counter-module">
     <summary class="mini-test-summary">
       <span class="mini-test-title" data-i18n="counter_quiz.title">Counter quiz</span>
       <span class="hint" data-i18n="mini_tests.collapse_hint">Click to expand or collapse</span>
@@ -55,9 +55,80 @@
       </div>
     </div>
   </details>
+  <div id="verb-quiz-source-wrap">
+    <p class="card-sub" id="verb-quiz-source" role="status" data-i18n="verb_quiz.loading">Loading saved vocabulary…</p>
+    <button class="btn ghost sm" id="verb-quiz-retry" type="button" hidden data-i18n="verb_quiz.retry">Retry</button>
+  </div>
+  {% for form, title in [('te', 'て形'), ('ta', 'た形'), ('dictionary', '辞書形'), ('nai', 'ない形'), ('past_polite', '過去形（丁寧）'), ('obligation', 'なければなりません'), ('permission', 'ても／でもいいです'), ('plain', '普通形')] %}
+  <details class="card mini-test-module verb-quiz" data-form="{{ form }}">
+    <summary class="mini-test-summary">
+      <span class="mini-test-title" data-i18n="verb_quiz.title_{{ form }}">{{ title }}</span>
+      <span class="hint" data-i18n="mini_tests.collapse_hint">Click to expand or collapse</span>
+    </summary>
+    <div class="counter-quiz-card">
+      <p class="card-sub" data-i18n="verb_quiz.help_{{ form }}"></p>
+      <div class="verb-quiz-kind">
+        <span id="verb-kind-{{ form }}" data-i18n="verb_quiz.word_type">Word type</span>
+        <div class="segmented" role="group" aria-labelledby="verb-kind-{{ form }}">
+          <button class="seg-btn" type="button" data-kind="verb" aria-pressed="false" data-i18n="verb_quiz.verbs">Verbs</button>
+          <button class="seg-btn active" type="button" data-kind="all" aria-pressed="true" data-i18n="verb_quiz.all_types">All</button>
+          <button class="seg-btn" type="button" data-kind="adjective" aria-pressed="false" data-i18n="verb_quiz.adjectives">Adjectives</button>
+        </div>
+      </div>
+      <p class="card-sub" data-role="availability" aria-live="polite"></p>
+      <details class="counter-reference verb-quiz-reference">
+        <summary data-i18n="verb_quiz.rules">Form hints</summary>
+        <p class="card-sub" data-i18n="verb_quiz.group_help"></p>
+        <div class="verb-rule-scroll" tabindex="0" role="region" aria-labelledby="verb-rules-{{ form }}">
+          <table class="verb-rule-table">
+            <caption id="verb-rules-{{ form }}" data-i18n="verb_quiz.form_{{ form }}">{{ title }}</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="verb_quiz.group">Verb group</th>
+              <th scope="col" data-i18n="verb_quiz.rule">Rule</th>
+              <th scope="col" data-i18n="verb_quiz.example">Example</th>
+            </tr></thead>
+            <tbody data-role="rules"></tbody>
+          </table>
+        </div>
+      </details>
+      <div class="quiz-toolbar counter-quiz-toolbar">
+        <div class="segmented-row">
+          <span class="side-label" id="verb-mode-{{ form }}" data-i18n="counter_quiz.answer_mode">Answer mode</span>
+          <div class="segmented" role="group" aria-labelledby="verb-mode-{{ form }}">
+            <button class="seg-btn active" type="button" data-mode="choices" aria-pressed="true" data-i18n="revision.choices">Choices</button>
+            <button class="seg-btn" type="button" data-mode="typing" aria-pressed="false" data-i18n="revision.typing">Typing</button>
+          </div>
+        </div>
+        <span class="badge" data-role="score" aria-live="polite">0 / 0</span>
+        <button class="btn ghost sm" type="button" data-action="stop" hidden data-i18n="counter_quiz.stop">Stop</button>
+      </div>
+      <div class="counter-quiz-start" data-role="start">
+        <p class="placeholder-text" data-i18n="verb_quiz.start_help"></p>
+        <button class="btn primary" type="button" data-action="start" disabled data-i18n="counter_quiz.start">Start practice</button>
+      </div>
+      <div class="counter-question verb-question" data-role="question" hidden>
+        <p class="side-label" data-role="question-label"></p>
+        <div class="verb-prompt" data-role="prompt" lang="ja"></div>
+        <p class="card-sub" data-role="group"></p>
+        <div class="quiz-options" data-role="options" lang="ja"></div>
+        <div class="quiz-input-row" data-role="input-row" hidden>
+          <input class="input" id="verb-entry-{{ form }}" data-role="entry" type="text" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-placeholder="verb_quiz.type_answer" data-i18n-aria-label="verb_quiz.type_answer">
+          <button class="btn primary" type="button" data-action="check" data-i18n="revision.check">Check</button>
+        </div>
+        <p class="quiz-feedback" data-role="feedback" aria-live="polite"></p>
+        <p class="verb-explanation" data-role="explanation" hidden></p>
+        <div class="counter-question-actions">
+          <button class="btn ghost" type="button" data-action="reveal" data-i18n="verb_quiz.reveal">Hint</button>
+          <button class="btn primary" type="button" data-action="next" hidden data-i18n="counter_quiz.next">Next question</button>
+        </div>
+      </div>
+    </div>
+  </details>
+  {% endfor %}
 </div>
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/counter_quiz.js', v=2) }}"></script>
+<script src="{{ url_for('static', filename='js/counter_quiz.js', v=3) }}"></script>
+<script src="{{ url_for('static', filename='js/verb_quiz.js', v=6) }}"></script>
 {% endblock %}

@@ -13,7 +13,7 @@ ad9e5b55-0538-4f90-9cbd-dbe184c4ea92,吸菸區,吸烟区,smoking area,흡연 구
 2826c922-9649-421b-8217-ca349f5f29f6,自習室,自习室,self-learning room,자습실,自分で勉強するための部屋
 f0fb87da-9184-46a0-bd70-d4df03a6d247,橫山（姓氏）,横山（姓氏）,name,요코야마 (성씨),日本の姓の一つ
 43c96a6a-bd5c-4198-a61b-8c6456490c9b,山,山,mountain,산,周囲より高く盛り上がった地形
-3172fc22-5fc7-40f2-9846-743dddaf88cf,不對；不同,不对；不同,wrong,틀리다; 다르다,正しくない、または同じではない
+3172fc22-5fc7-40f2-9846-743dddaf88cf,不對；不同,不对；不同,to differ; to be different; to be wrong,틀리다; 다르다,正しくない、または同じではない
 c9d30f8e-45bc-4df9-9eaa-e98639161558,什麼,什么,what,무엇,物事を尋ねる語
 16717523-a1b2-4421-98a9-a644277525f5,什麼,什么,what,무엇,物事を尋ねる語
 d4742124-563c-4d42-8e4d-fbd5a1f207c0,價格,价格,price,가격,物やサービスの値段
@@ -836,7 +836,7 @@ d2d3ba85-7b76-4f7c-aaec-ebbe08692109,找零；零錢,找零；零钱,change,거�
 55294345-3544-434f-9ae0-1bb57971579c,重要；珍貴,重要；珍贵,"important, valuable",중요하다; 소중하다,大切に扱うべきで価値がある
 de0bfabd-b9f4-472b-b9bf-d8055cdb2cf6,重要；要緊,重要；要紧,"important, essential",중요하다; 필수적이다,物事の中心となり、特に大切である
 93c1cd84-8485-4f6d-bf35-d25d7aad9256,突然；忽然,突然；忽然,"suddenly, abruptly",갑자기,予想していなかったことが急に起こるさま
-e5b74f09-b898-496a-aa7f-07393c8a4a24,突然；出乎意料,突然；出乎意料,"sudden, unexpected",돌연; 갑작스러운,前触れなく急に起こること
+e5b74f09-b898-496a-aa7f-07393c8a4a24,突然；出乎意料,突然；出乎意料,suddenly; unexpectedly,갑자기; 느닷없이,前触れなく、急に、思いがけず
 efe3d4dc-6781-4fb3-90f4-d531ccf183ca,努力；付出,努力；付出,"effort, exertion",노력; 애씀,目標のために力を尽くすこと
 03333ba4-eecf-4c94-a286-302f38f51a0f,地震,地震,earthquake,지진,地下の動きによって地面が揺れる現象
 3e07d3e1-d9ed-4d52-9df6-a395891b37d1,製作方法；做法,制作方法；做法,"how to make, way of making",만드는 방법,物を作る手順や方法
@@ -848,7 +848,7 @@ efe3d4dc-6781-4fb3-90f4-d531ccf183ca,努力；付出,努力；付出,"effort, ex
 af77e2b9-1cb0-41f4-b326-9296ccf458b2,手捲；手動上弦,手卷；手动上弦,"hand-rolled (e.g., sushi); manual winding (e.g., watch)",손으로 말아 만든 것; 수동 태엽 감기,手で巻くこと。また、手で巻いて作ったもの
 6e87e0ab-d75d-493b-9506-1f280e47f80b,彈奏（弦樂器、鋼琴）,弹奏（弦乐器、钢琴）,to play (a stringed instrument or piano),현악기나 피아노를 연주하다,弦楽器やピアノの鍵盤を鳴らして演奏する
 702d153c-1bdf-474a-aaeb-7deff18fcd45,傍晚；黃昏,傍晚；黄昏,evening,저녁 무렵,日が暮れるころ
-2908dcc0-a118-457b-9348-aaddad733e26,變化；替代品,变化；替代品,"substitute, change",변화; 대신하는 것,変わること。また、代わりとなるもの
+2908dcc0-a118-457b-9348-aaddad733e26,變化；改變；差異,变化；改变；差异,change; alteration; difference,변화; 달라짐; 차이,変わること。以前と違うことや違い
 e6d65dd7-0f42-499f-94ba-2a36456203ff,替代；代替品,替代；替代品,"substitute, taking the place of",대신함; 대용품,他のものの代わりをすることや、そのもの
 4659c013-1984-4bbb-b148-11849443bb2a,委託；請求,委托；请求,"request, commission",의뢰; 부탁,人に用事を頼むこと
 042f495b-c13f-478b-88ba-9576e77bf8f1,登場；出現,登场；出现,"appearance (on stage), entering (the scene)",등장,舞台や場面に現れること
@@ -1026,7 +1026,7 @@ e743ce8e-91f0-4453-9dba-6d19cbcdfc16,意見；看法,意见；看法,"opinion, v
 a51bb7d6-60f5-4fb6-9eb7-29a18247f3e1,獲勝；贏,获胜；赢,to win,이기다,競争や試合で相手より優位になる
 34972e96-98d0-4fb1-bc87-805dca3c6f50,思考；認為,思考；认为,to think,생각하다,頭の中で物事について考える
 12bf92b9-ad55-4461-8cb3-527820e5c7a4,說；講,说；讲,to say,말하다,言葉を口に出して相手に伝える
-ba9d8d48-48a6-402e-8bc8-5528b5bd9067,背負（依原英文；與詞形、讀音不符，待確認）,背负（依原英文；与词形、读音不符，待确认）,to carry on one's back,등에 지다 (기존 영어 뜻에 따른 번역이며 표기·읽기와 맞지 않아 확인 필요),元の英訳では背中に載せて運ぶ意。表記・読みとの不一致は要確認
+ba9d8d48-48a6-402e-8bc8-5528b5bd9067,輸；敗（「負ける」的文語形）,输；败（「負ける」的文语形）,to lose; to be defeated (classical form of 負ける),지다; 패배하다 (負ける의 문어형),負ける、勝負に敗れる。「負ける」の文語形
 b9003e15-d7bf-4202-aa33-a2a82dbbae70,角色；職責；用途,角色；职务；用途,"role, duty, use",역할; 직무; 용도,受け持つ役目。また、物事の働きや用途
 66531f9c-498f-4dc9-8cf8-1fcfd9d62acd,站立；起身,站立；起身,"to stand, to rise",서다; 일어서다,足で体を支えてまっすぐになる
 5f60e49e-dd61-4057-8ddc-ba42e7361852,事情；事件；事物,事情；事件；事物,"thing, matter, incident",일; 사물; 사건,物事や出来事
@@ -1166,8 +1166,8 @@ e777e450-e59a-4df4-9da0-a32eb54d1e58,多少,多少,how much,얼마나,どの程�
 d02b975d-a27c-49bf-81e5-d23317a4d3bc,相當,相当,quite,꽤,相当
 efe35ed4-abbe-4ac6-bdd2-e4dac36c8983,非常,非常,terribly; very,매우,非常に
 01140527-abb0-4ce5-99f0-a3a7f58964ea,哪一個（禮貌）,哪一个（礼貌）,which (polite),어느 쪽 (정중함),どちら
-91f7930a-fd6f-4734-94c5-b25ca42f8ab2,這邊、這一邊,这边、这一边,this one (of two),이쪽,こちら
-0f60e09d-b195-4c90-853a-78aee3e79cb1,那邊、那一邊,那边、那一边,that one (of two),그쪽,そちら
+91f7930a-fd6f-4734-94c5-b25ca42f8ab2,這邊、這一邊,这边、这一边,this way; this side; here; this one (informal),이쪽,こちら
+0f60e09d-b195-4c90-853a-78aee3e79cb1,那邊、那一邊,那边、那一边,that way; that side; there; that one (informal),그쪽,そちら
 acf1df5e-0d24-4616-b879-1235282d404c,牧師,牧师,pastor,목사,牧師
 8f7d1262-8d3e-4001-a234-5acf6085dbc2,贊成,赞成,"approval, agreement",찬성,賛成
 40f13269-39aa-43b5-a3b3-0190b7279ba4,承諾,承诺,"consent, acceptance",승낙,承諾
@@ -1193,7 +1193,7 @@ ff594e78-d541-4af1-8d1e-0ca05a8789ad,批評、評論,批评、评论,"criticism,
 c8e77ccd-aaa4-4449-a45a-01398ef1b678,提案、建議,提案、建议,"proposal, suggestion",제안,提案
 feceb10b-01d6-470f-86d7-88c98218ffc6,穿（鞋、襪、褲子）,穿（鞋、袜、裤子）,to wear (on feet or legs),신다,靴やズボンなどを身につける
 9781da6a-5daf-40e1-aa29-cb95d0a993ff,戴（帽子等）,戴（帽子等）,to wear (on head),쓰다,頭にのせる
-1640b977-b4e6-4dba-8b62-fdd8589806c7,掛,挂,to hang,걸다,ぶら下がる
+1640b977-b4e6-4dba-8b62-fdd8589806c7,掛上；懸掛（文語；現代通常說「掛ける」）,挂上；悬挂（文语；现代通常说「掛ける」）,to hang; to suspend (classical; modern form: 掛ける),걸다; 매달다 (문어형; 현대어는 보통 掛ける),物をつり下げることを表す文語。現代語では通常「掛ける（かける）」
 ff38d5b9-cf8a-4aa7-9d72-372cec673b89,外套,外套,coat,코트,上着
 c5c51218-b1ea-43a6-9ef1-d20b86431097,毛衣,毛衣,sweater,스웨터,毛糸の編み物
 baae0f1e-a98c-4ff1-ac79-ba1b521fdd6c,西裝,西装,suit,정장,背広

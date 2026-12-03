@@ -9,8 +9,17 @@ from pathlib import Path
 from modules.atomic import atomic_text_writer
 from modules.storage import CSV_FIELDS, VocabularyStore
 from modules.data_paths import I18N_MEANINGS_FILE
+from modules.word_types import validated_part_of_speech
 from .common import ApiError, WEB_WORDS, _flag, _text, jlpt_level
 from .meanings import MEANING_LANGUAGES, MeaningsStore, validated_meanings
+
+
+def _part_of_speech(data: dict) -> str:
+    value = data.get("part_of_speech", "")
+    try:
+        return validated_part_of_speech("" if value is None else value)
+    except ValueError as error:
+        raise ApiError(str(error)) from error
 
 
 def _atomic_write(path: Path, words: list[dict[str, str]]) -> None:
@@ -70,7 +79,7 @@ class WordService:
             "word": word,
             "reading": _text(data, "reading", 200),
             "meaning": meaning,
-            "part_of_speech": _text(data, "part_of_speech", 40),
+            "part_of_speech": _part_of_speech(data),
             "jlpt_level": jlpt_level(data),
             "notes": _text(data, "notes", 4000),
             "check_ai": _flag(data, "check_ai", True),
@@ -130,7 +139,7 @@ class WordService:
                 reading=_text(data, "reading", 200),
                 meaning=meaning,
                 part_of_speech=(
-                    _text(data, "part_of_speech", 40)
+                    _part_of_speech(data)
                     if "part_of_speech" in data
                     else entry["part_of_speech"]
                 ),
@@ -222,9 +231,7 @@ class WordService:
                 "meaning": meaning,
             }
             if "part_of_speech" in change:
-                prepared[word_id]["part_of_speech"] = _text(
-                    change, "part_of_speech", 40
-                )
+                prepared[word_id]["part_of_speech"] = _part_of_speech(change)
             if "jlpt_level" in change:
                 prepared[word_id]["jlpt_level"] = jlpt_level(change)
             if "meanings" in change:

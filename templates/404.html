@@ -3,8 +3,8 @@
 {% block content %}
 <div class="empty" style="margin-top:10vh">
   <span class="empty-icon"><svg class="icon"><use href="#i-search"/></svg></span>
-  <h3>This page does not exist</h3>
-  <p>The link may be old, or the page moved. Your vocabulary is safe.</p>
-  <a class="btn primary" href="/">Back to your words</a>
+  <h3 data-i18n="error.page_not_found">We could not find this page</h3>
+  <p data-i18n="error.page_not_found_help">The link may be out of date, but your saved words are still here.</p>
+  <a class="btn primary" href="/" data-i18n="error.back_to_words">Back to words</a>
 </div>
 {% endblock %}

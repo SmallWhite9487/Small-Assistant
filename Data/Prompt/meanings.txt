@@ -1,0 +1,3 @@
+Also include a meanings object with string fields zh-tw, zh-cn, en-us, ko and jp: write concise
+meanings in Traditional Chinese, Simplified Chinese, English, Korean and Japanese, respectively, for
+the corrected entry and its intended senses or usage. Use an empty string when uncertain.

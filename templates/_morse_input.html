@@ -1,0 +1,38 @@
+<div class="morse-widget" id="morse-widget">
+  <section class="morse-panel" id="morse-panel" aria-labelledby="morse-title" hidden>
+    <h2 class="sr-only" id="morse-title" data-i18n="morse.title">Kana Morse</h2>
+    <div class="morse-display">
+      <label class="sr-only" for="morse-text" data-i18n="morse.result">Your hiragana</label>
+      <input class="input" id="morse-text" type="text" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr" aria-describedby="morse-status">
+      <div class="morse-reference" id="morse-reference">
+        <button class="morse-info" id="morse-info" type="button" aria-expanded="false" aria-controls="morse-chart" data-i18n-aria-label="morse.chart" aria-label="Kana code chart"><span aria-hidden="true">&#9432;</span></button>
+        <div class="morse-chart" id="morse-chart" hidden>
+          <h3 class="sr-only" data-i18n="morse.chart">Kana code chart</h3>
+          <div class="morse-chart-grid" id="morse-chart-grid" lang="ja"></div>
+        </div>
+      </div>
+    </div>
+    <div class="morse-feedback" aria-live="polite" aria-atomic="true">
+      <output id="morse-code" dir="ltr"></output>
+      <span id="morse-status"></span>
+    </div>
+    <div class="morse-keys">
+      <button id="morse-dot" type="button" aria-label="Dot" data-i18n-aria-label="morse.dot">・</button>
+      <button id="morse-dash" type="button" aria-label="Dash" data-i18n-aria-label="morse.dash">−</button>
+    </div>
+    <div class="morse-actions">
+      <button class="btn ghost small" id="morse-backspace" type="button" data-i18n-aria-label="morse.backspace" aria-label="Delete"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+      <button class="btn ghost small" id="morse-clear" type="button" data-i18n-aria-label="morse.clear" aria-label="Clear"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button>
+      <button class="btn ghost small" id="morse-copy" type="button" data-i18n-aria-label="morse.copy" aria-label="Copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+    </div>
+  </section>
+  <button class="morse-toggle" id="morse-toggle" type="button" aria-controls="morse-panel" aria-expanded="false" aria-label="Kana Morse input" data-i18n-aria-label="morse.title">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <g fill="currentColor">
+        <circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/>
+        <circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>
+        <circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/>
+      </g>
+    </svg>
+  </button>
+</div>

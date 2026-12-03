@@ -3,7 +3,7 @@
 {% block content %}
 <div class="page-head">
   <div>
-    <p class="eyebrow" data-i18n="nav.tools">Tools</p>
+    <p class="eyebrow" data-i18n="nav.study">Study</p>
     <h1 class="page-title" data-i18n="conjugation.title">Conjugation</h1>
     <p class="page-sub" data-i18n="conjugation.subtitle">Type a word in any form. Switch between verbs and adjectives / nouns, then click a tile to copy it.</p>
   </div>
@@ -15,6 +15,8 @@
   </div>
 </div>
 
+{% include "_conjugation_pages.html" %}
+
 <div class="conv-search">
   <svg class="icon"><use href="#i-search"/></svg>
   <input class="conv-input" id="conv-input" type="text" placeholder="食べる、書く、高い…" data-i18n-placeholder="conjugation.placeholder" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -25,5 +27,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/conjugation.js') }}"></script>
+<script src="{{ url_for('static', filename='js/conjugation.js', v=2) }}"></script>
 {% endblock %}

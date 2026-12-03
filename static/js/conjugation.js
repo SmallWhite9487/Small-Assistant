@@ -111,6 +111,11 @@
       line.append(" · " + data.kind);
     }
     line.append(" · " + SA.t("conjugation.click_to_copy"));
+    if (data.modernized_from) {
+      line.append(" · " + SA.t("conjugation.modern_equivalent", {
+        original: data.modernized_from, modern: data.base,
+      }));
+    }
     setMeta(line, false);
 
     groups.replaceChildren();

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const state = { mode: "verb", page: 1, pages: 1, request: 0 };
+  const state = { mode: "verb", page: 1, pages: 1, request: 0, busy: true };
   const $ = (id) => document.getElementById(id);
   const search = $("overview-search");
 
@@ -14,10 +14,16 @@
   }
 
   function loading() {
+    state.busy = true;
     $("overview-status").textContent = SA.t("home.loading");
     $("overview-empty").hidden = true;
     $("overview-scroll").hidden = true;
     $("overview-pagination").hidden = true;
+    for (const suffix of ["", "-top"]) {
+      $("overview-prev" + suffix).disabled = true;
+      $("overview-next" + suffix).disabled = true;
+    }
+    $("overview-pagination-top").setAttribute("aria-busy", "true");
   }
 
   function renderLegend() {
@@ -84,6 +90,14 @@
         reading.textContent = item.reading;
         wordCell.append(reading);
       }
+      if (item.modernized_from) {
+        const note = document.createElement("span");
+        note.className = "overview-reading";
+        note.textContent = SA.t("conjugation.modern_equivalent", {
+          original: item.modernized_from, modern: item.base,
+        });
+        wordCell.append(note);
+      }
       if (!item.recognized) {
         const unavailable = document.createElement("span");
         unavailable.className = "overview-unavailable";
@@ -113,13 +127,17 @@
     }
     state.page = data.page;
     state.pages = data.pages;
+    state.busy = false;
     $("overview-scroll").hidden = data.rows.length === 0;
     $("overview-empty").hidden = data.rows.length !== 0;
     $("overview-status").textContent = SA.t("home.word_count", { count: data.total });
     $("overview-pagination").hidden = data.pages <= 1;
-    $("overview-position").textContent = SA.t("review.position", { current: data.page, total: data.pages });
-    $("overview-prev").disabled = data.page <= 1;
-    $("overview-next").disabled = data.page >= data.pages;
+    for (const suffix of ["", "-top"]) {
+      $("overview-position" + suffix).textContent = SA.t("common.page_position", { current: data.page, total: data.pages });
+      $("overview-prev" + suffix).disabled = data.page <= 1;
+      $("overview-next" + suffix).disabled = data.page >= data.pages;
+    }
+    $("overview-pagination-top").setAttribute("aria-busy", "false");
   }
 
   async function load(token) {
@@ -131,6 +149,8 @@
       render(data);
     } catch (error) {
       if (token !== state.request) return;
+      state.busy = false;
+      $("overview-pagination-top").setAttribute("aria-busy", "false");
       $("overview-status").textContent = error.message;
       SA.toast(error.message, "error");
     }
@@ -157,17 +177,19 @@
     paintMode();
     refresh();
   });
-  $("overview-prev").addEventListener("click", () => {
-    if (state.page > 1) {
-      state.page -= 1;
-      refresh();
-    }
-  });
-  $("overview-next").addEventListener("click", () => {
-    if (state.page < state.pages) {
-      state.page += 1;
-      refresh();
-    }
-  });
+  for (const suffix of ["", "-top"]) {
+    $("overview-prev" + suffix).addEventListener("click", () => {
+      if (!state.busy && state.page > 1) {
+        state.page -= 1;
+        refresh();
+      }
+    });
+    $("overview-next" + suffix).addEventListener("click", () => {
+      if (!state.busy && state.page < state.pages) {
+        state.page += 1;
+        refresh();
+      }
+    });
+  }
   SA.ready.then(refresh);
 })();

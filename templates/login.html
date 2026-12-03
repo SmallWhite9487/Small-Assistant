@@ -53,10 +53,10 @@
   <form class="login-card" method="post" action="{{ url_for('login') }}" autocomplete="off">
     <span class="brand-mark">助</span>
     <h1>Sumou Josyu</h1>
-    <p>Enter your access key to continue.</p>
+    <p>Enter the website password to open your learning space.</p>
     <input type="hidden" name="csrf" value="{{ csrf_token() }}">
     <input type="hidden" name="next" value="{{ next_url }}">
-    <input type="password" name="key" placeholder="Access key" autofocus required aria-label="Access key">
+    <input type="password" name="key" placeholder="Website password" autofocus required aria-label="Website password">
     {% if error %}<div class="login-error" role="alert">{{ error }}</div>{% endif %}
     <button type="submit">Sign in</button>
   </form>

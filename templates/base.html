@@ -15,7 +15,7 @@
   <title>{% if page_title %}{{ page_title }} · {% endif %}Sumou Josyu</title>
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css', v=6) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css', v=16) }}">
   <script>
     (function () {
       var saved = null;
@@ -26,6 +26,7 @@
       if (tc) tc.setAttribute('content', dark ? '#0d1512' : '#f3f6f1');
     })();
   </script>
+  {% block extra_head %}{% endblock %}
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
@@ -72,41 +73,35 @@
         <a class="nav-link {{ 'active' if page == 'home' }}" href="/">
           <svg class="icon"><use href="#i-home"/></svg><span data-i18n="nav.words">Your words</span>
         </a>
-        <a class="nav-link {{ 'active' if page == 'review' }}" href="/review">
-          <svg class="icon"><use href="#i-cards"/></svg><span data-i18n="nav.review">Review</span>
-        </a>
         <a class="nav-link {{ 'active' if page in ('grammar', 'grammar_review') }}" href="/grammar">
           <svg class="icon"><use href="#i-pen"/></svg><span data-i18n="nav.grammar">Grammar</span>
         </a>
+        <a class="nav-link {{ 'active' if page in ('conjugation', 'conjugation_overview') }}" href="/conjugation">
+          <svg class="icon"><use href="#i-swap"/></svg><span data-i18n="nav.conjugation">Conjugation</span>
+        </a>
+        <a class="nav-link {{ 'active' if page == 'notes' }}" href="/notes">
+          <svg class="icon"><use href="#i-note"/></svg><span data-i18n="nav.notes">Notes</span>
+        </a>
+        <a class="nav-link {{ 'active' if page == 'review' }}" href="/review">
+          <svg class="icon"><use href="#i-cards"/></svg><span data-i18n="nav.review">Review</span>
+        </a>
 
-        <p class="nav-label" data-i18n="nav.practice">Practice and statistics</p>
+        <p class="nav-label" data-i18n="nav.practice">Practice</p>
         <a class="nav-link {{ 'active' if page == 'revision' }}" href="/revision">
           <svg class="icon"><use href="#i-target"/></svg><span data-i18n="nav.revision">Revision</span>
-        </a>
-        <a class="nav-link {{ 'active' if page == 'reading' }}" href="/reading">
-          <svg class="icon"><use href="#i-note"/></svg><span data-i18n="nav.reading">Reading</span>
         </a>
         <a class="nav-link {{ 'active' if page == 'counter_quiz' }}" href="/counter-quiz">
           <svg class="icon"><use href="#i-cards"/></svg><span data-i18n="nav.mini_tests">Mini tests</span>
         </a>
-        <a class="nav-link {{ 'active' if page == 'stats' }}" href="/stats">
-          <svg class="icon"><use href="#i-chart"/></svg><span data-i18n="nav.statistics">Statistics</span>
-        </a>
-
-        <p class="nav-label" data-i18n="nav.create">Create</p>
-        <a class="nav-link {{ 'active' if page == 'notes' }}" href="/notes">
-          <svg class="icon"><use href="#i-note"/></svg><span data-i18n="nav.notes">Notes</span>
+        <a class="nav-link {{ 'active' if page == 'reading' }}" href="/reading">
+          <svg class="icon"><use href="#i-note"/></svg><span data-i18n="nav.reading">Reading</span>
         </a>
         <a class="nav-link {{ 'active' if page == 'composition' }}" href="/composition">
           <svg class="icon"><use href="#i-pen"/></svg><span data-i18n="nav.composition">Composition</span>
         </a>
 
-        <p class="nav-label" data-i18n="nav.tools">Tools</p>
-        <a class="nav-link {{ 'active' if page == 'conjugation' }}" href="/conjugation">
-          <svg class="icon"><use href="#i-swap"/></svg><span data-i18n="nav.conjugation">Conjugation</span>
-        </a>
-        <a class="nav-link {{ 'active' if page == 'conjugation_overview' }}" href="/conjugation-overview">
-          <svg class="icon"><use href="#i-swap"/></svg><span data-i18n="overview.title">Conjugation overview</span>
+        <a class="nav-link {{ 'active' if page == 'stats' }}" href="/stats">
+          <svg class="icon"><use href="#i-chart"/></svg><span data-i18n="nav.statistics">Statistics</span>
         </a>
       </nav>
 
@@ -155,6 +150,7 @@
     </main>
   </div>
 
+  {% include "_morse_input.html" %}
   <div class="toast-wrap" id="toasts" role="status" aria-live="polite"></div>
 
   <dialog class="dialog" id="confirm-dialog">
@@ -185,7 +181,8 @@
     </div>
   </dialog>
 
-  <script src="{{ url_for('static', filename='js/app.js', v=2) }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js', v=4) }}"></script>
+  <script src="{{ url_for('static', filename='js/morse_input.js', v=4) }}"></script>
   <script src="{{ url_for('static', filename='js/study_helpers.js', v=2) }}"></script>
   <script src="{{ url_for('static', filename='js/tag_filter.js', v=2) }}"></script>
   {% block scripts %}{% endblock %}

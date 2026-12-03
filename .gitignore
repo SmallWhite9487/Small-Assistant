@@ -235,4 +235,10 @@ Data/Articles/*
 weights.csv
 tests/*
 !tests/test_revision.js
+!tests/test_verb_quiz.js
 !tests/test_word_meanings.py
+!tests/test_locales.js
+!tests/test_locales.py
+!tests/test_prompts.py
+!tests/test_pagination.js
+!tests/test_morse_input.js

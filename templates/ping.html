@@ -3,32 +3,32 @@
 {% block content %}
 <section class="panel">
   <h2>Connection test</h2>
-  <p>Request from {{ user_ip or "unknown" }}.</p>
-  <p id="ping-result" role="status" aria-live="polite">Ping: measuring...</p>
-  <p>HTTP round-trip time from this browser to the website, including server processing. Not ICMP ping.</p>
+  <p>Your IP address: {{ user_ip or "not available" }}.</p>
+  <p id="ping-result" role="status" aria-live="polite">Checking the connection...</p>
+  <p>See how long this browser waits for the website to reply. Smaller numbers mean a quicker response.</p>
   <button class="btn primary" id="ping-retry" type="button">Test again</button>
-  <noscript>Enable JavaScript to measure the connection latency.</noscript>
+  <noscript>Turn on JavaScript in your browser to test the connection.</noscript>
 </section>
 <section class="card">
   <h2>Random number generator</h2>
-  <p>Uses your connection IP plus server time, machine code, IPv4, IPv6 and CPU frequency when available.</p>
+  <p>Pick a range below. Numbers use your IP address and details from the computer running this website.</p>
   <p>For general use only. Not suitable for passwords, verification codes or monetary draws.</p>
   <form id="random-form">
     <label for="random-type">Number type</label>
     <select class="input" id="random-type">
-      <option value="int">int (integer)</option>
-      <option value="float">float (decimal)</option>
+      <option value="int">Whole numbers</option>
+      <option value="float">Numbers with decimals</option>
     </select>
-    <label for="random-minimum">Minimum (inclusive)</label>
+    <label for="random-minimum">Smallest number</label>
     <input class="input" id="random-minimum" type="number" step="1" min="-9007199254740991" max="9007199254740991" value="0" required>
-    <label id="random-maximum-label" for="random-maximum">Maximum (inclusive)</label>
+    <label id="random-maximum-label" for="random-maximum">Largest number</label>
     <input class="input" id="random-maximum" type="number" step="1" min="-9007199254740991" max="9007199254740991" value="1" required>
     <button class="btn primary" id="random-generate" type="submit">Generate</button>
     <button class="btn" id="random-quick" type="button">Generate 0 to 100</button>
   </form>
-  <p>int includes both bounds; float excludes the maximum unless both bounds are equal.</p>
+  <p>Whole numbers can include both ends of your range. Decimal numbers stay below the largest number, unless both ends are the same.</p>
   <p id="random-result" role="status" aria-live="polite">Choose a range and press Generate.</p>
-  <p id="random-sources"></p>
+  <details><summary>How this number was made</summary><p id="random-sources"></p></details>
   <p id="random-warnings" role="status" aria-live="polite"></p>
   <noscript>Enable JavaScript to generate a number.</noscript>
 </section>
@@ -41,7 +41,7 @@
 
   async function measurePing() {
     pingRetry.disabled = true;
-    pingResult.textContent = "Ping: measuring...";
+    pingResult.textContent = "Checking the connection...";
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 5000);
     try {
@@ -55,17 +55,17 @@
         throw new Error("Please sign in again, then reload this page.");
       }
       if (!response.ok) {
-        throw new Error(`Server returned HTTP ${response.status}.`);
+        throw new Error(`The website could not complete the test (${response.status}). Please try again.`);
       }
       const data = await response.json();
       const elapsed = performance.now() - start;
       if (data.pong !== true) {
-        throw new Error("Invalid ping response.");
+        throw new Error("The connection test did not finish correctly. Please try again.");
       }
-      pingResult.textContent = `Ping: ${elapsed.toFixed(1)} ms`;
+      pingResult.textContent = `Response time: ${elapsed.toFixed(1)} ms`;
     } catch (error) {
-      const reason = error.name === "AbortError" ? "Request timed out after 5 seconds." : error.message;
-      pingResult.textContent = `Ping failed: ${reason}`;
+      const reason = error.name === "AbortError" ? "The website did not reply within 5 seconds." : error.message;
+      pingResult.textContent = `Could not test the connection: ${reason}`;
     } finally {
       clearTimeout(timeout);
       pingRetry.disabled = false;
@@ -88,7 +88,7 @@
     const isInteger = randomType.value === "int";
     randomMinimum.step = randomMaximum.step = isInteger ? "1" : "any";
     document.getElementById("random-maximum-label").textContent =
-      isInteger ? "Maximum (inclusive)" : "Maximum (exclusive unless equal to minimum)";
+      isInteger ? "Largest number" : "Upper limit (see the note below)";
   });
   randomQuick.addEventListener("click", () => {
     randomMinimum.value = "0";
@@ -116,7 +116,7 @@
     const validBound = value => Number.isFinite(value) && Math.abs(value) <= Number.MAX_SAFE_INTEGER &&
       (!isInteger || Number.isSafeInteger(value));
     if (!validBound(minimum) || !validBound(maximum) || minimum > maximum) {
-      randomResult.textContent = `Use ${isInteger ? "integer" : "finite numeric"} bounds within the allowed range, with minimum <= maximum.`;
+      randomResult.textContent = `Enter ${isInteger ? "whole numbers" : "numbers"} between -9007199254740991 and 9007199254740991. The smallest number must not be greater than the largest.`;
       return;
     }
     randomGenerate.disabled = true;
@@ -135,13 +135,13 @@
           data.value < minimum || data.value > maximum ||
           (!isInteger && minimum < maximum && data.value === maximum) ||
           !Array.isArray(data.sources) || !Array.isArray(data.warnings)) {
-        throw new Error("Invalid random number response.");
+        throw new Error("The number could not be checked. Please generate another one.");
       }
-      randomResult.textContent = `Random ${isInteger ? "integer" : "float"}: ${data.value}`;
+      randomResult.textContent = `Your number: ${data.value}`;
       randomSources.textContent = `Sources used: ${data.sources.map(name => sourceNames[name] || name).join(", ")}.`;
       randomWarnings.textContent = data.warnings.join(" ");
     } catch (error) {
-      const reason = controller.signal.aborted ? "Request timed out after 15 seconds." : error.message;
+      const reason = controller.signal.aborted ? "The website did not reply within 15 seconds." : error.message;
       randomResult.textContent = `Generation failed: ${reason}`;
     } finally {
       clearTimeout(timeout);

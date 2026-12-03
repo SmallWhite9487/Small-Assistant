@@ -305,7 +305,7 @@
       SA.t("home.duplicate_filter_aria", { count: duplicateRecords }),
     );
     const words = visibleWords(duplicates);
-    const pages = Math.ceil(words.length / PAGE_SIZE);
+    const pages = Math.max(1, Math.ceil(words.length / PAGE_SIZE));
     state.page = Math.min(state.page, Math.max(0, pages - 1));
 
     for (const word of words.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE)) {
@@ -400,9 +400,11 @@
       ? SA.t("home.word_count", { count: state.words.length })
       : SA.t("home.showing_count", { shown: words.length, total: state.words.length });
     $("word-pagination").hidden = pages <= 1;
-    $("word-page-prev").disabled = state.page === 0;
-    $("word-page-next").disabled = state.page >= pages - 1;
-    $("word-page-position").textContent = SA.t("review.position", { current: state.page + 1, total: pages });
+    for (const suffix of ["", "-top"]) {
+      $("word-page-prev" + suffix).disabled = state.page === 0;
+      $("word-page-next" + suffix).disabled = state.page >= pages - 1;
+      $("word-page-position" + suffix).textContent = SA.t("common.page_position", { current: state.page + 1, total: pages });
+    }
 
     const empty = $("word-empty");
     const scroll = $("table-scroll");
@@ -532,8 +534,16 @@
     state.page = 0;
     render();
   });
-  $("word-page-prev").addEventListener("click", () => { state.page -= 1; render(); });
-  $("word-page-next").addEventListener("click", () => { state.page += 1; render(); });
+  for (const suffix of ["", "-top"]) {
+    for (const [direction, offset] of [["prev", -1], ["next", 1]]) {
+      const button = $("word-page-" + direction + suffix);
+      button.addEventListener("click", () => {
+        if (button.disabled) return;
+        state.page += offset;
+        render();
+      });
+    }
+  }
 
   state.posFilter = SATagFilter($("home-pos-filter"), () => { state.page = 0; render(); });
 

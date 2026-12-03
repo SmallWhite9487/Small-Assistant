@@ -49,10 +49,17 @@
   <button class="btn ghost sm" type="button" id="recheck-all">
     <svg class="icon"><use href="#i-refresh"/></svg> <span data-i18n="home.recheck_all">Recheck all words</span>
   </button>
-  <button class="btn ghost sm" id="check-flagged" type="button">
-    <svg class="icon"><use href="#i-check"/></svg> <span id="check-flagged-label" data-i18n="home.check_flagged">Check flagged</span>
-    <span class="badge warn" id="home-flag-count">0</span>
-  </button>
+  <div class="toolbar-actions">
+    <button class="btn ghost sm" id="check-flagged" type="button">
+      <svg class="icon"><use href="#i-check"/></svg> <span id="check-flagged-label" data-i18n="home.check_flagged">Check flagged</span>
+      <span class="badge warn" id="home-flag-count">0</span>
+    </button>
+    <div class="compact-pagination" id="word-pagination-top" role="group" aria-label="Pagination" data-i18n-aria-label="common.pagination">
+      <button class="btn sm" id="word-page-prev-top" type="button" disabled aria-label="Previous" data-i18n-aria-label="review.previous">&lt;</button>
+      <span id="word-page-position-top" aria-live="polite">—</span>
+      <button class="btn sm" id="word-page-next-top" type="button" disabled aria-label="Next" data-i18n-aria-label="review.next">&gt;</button>
+    </div>
+  </div>
 </div>
 <div class="toolbar">
   <div id="home-pos-filter"></div>
@@ -114,8 +121,9 @@
         <input class="input" id="w-meaning" maxlength="500" autocomplete="off">
       </div>
       <div class="field span-2">
-        <label class="label" for="w-part-of-speech"><span data-i18n="word.part_of_speech">Part of speech</span> <span class="hint"><span data-i18n="home.pos_example">(e.g. adj, n, v, adv)</span></span></label>
-        <input class="input" id="w-part-of-speech" maxlength="40" autocomplete="off">
+        <label class="label" for="w-part-of-speech" data-i18n="word.part_of_speech">Part of speech</label>
+        <input class="input" id="w-part-of-speech" maxlength="40" autocomplete="off" aria-describedby="w-pos-help">
+        <p class="hint" id="w-pos-help" data-i18n="home.pos_example">Enter one tag: noun n, verb v, adjective adj, adverb adv, pronoun pron, or fixed expression exp. Use adj-na for na-adjectives. Leave blank if unsure.</p>
       </div>
       <div class="field span-2">
         <label class="label" for="w-jlpt-level" data-i18n="word.jlpt_level">JLPT level</label>
@@ -159,5 +167,5 @@
 
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/related_words.js') }}"></script>
-<script src="{{ url_for('static', filename='js/home.js', v=4) }}"></script>
+<script src="{{ url_for('static', filename='js/home.js', v=5) }}"></script>
 {% endblock %}

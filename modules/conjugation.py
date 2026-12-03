@@ -18,6 +18,12 @@ _GODAN = {
     "ぬ": ("に", "な", "ん", "ん", "ね", "の", "ね", "ね"),
 }
 _VOICED_TA = {"ぐ", "む", "ぶ", "ぬ"}
+CLASSICAL_VERB_BASES = {"負く": "負ける"}
+
+# Janome prefers verb/adverb analyses for these na-adjective headwords.
+_NA_ADJECTIVE_HEADWORDS = {
+    "嫌い", "きらい", "色々", "いろいろ", "当然", "とうぜん", "僅か", "わずか",
+}
 
 _tokenizer: Tokenizer | None = None
 
@@ -74,6 +80,11 @@ def _godan(base: str) -> dict[str, str]:
 def verb_group(text: str) -> int | None:
     """Return the standard Japanese verb class: godan=1, ichidan=2, irregular=3."""
     text = text.strip()
+    text = CLASSICAL_VERB_BASES.get(text, text)
+    if text.startswith("失く"):
+        text = "無" + text[1:]
+    if text.endswith("出来る"):
+        return 2
     if text == "す" or text.endswith("する") or text == "くる" or text.endswith("来る"):
         return 3
     for token in tokenize(text):
@@ -95,8 +106,17 @@ def conjugate(text: str) -> tuple[str, dict[str, str]] | None:
     text = text.strip()
     if not text:
         return None
+    text = CLASSICAL_VERB_BASES.get(text, text)
+    if text.startswith("失く"):
+        result = conjugate("無" + text[1:])
+        if result and result[0].startswith("無く"):
+            base, forms = result
+            return "失" + base[1:], {name: "失" + value[1:] for name, value in forms.items()}
+        return None
     if text.endswith("する") or text == "す":
         return text, _suru(text[:-2])
+    if text.endswith("出来る"):
+        return text, _ichidan(text)
     if text.endswith("来る") or text == "くる":
         return text, _kuru(text[:-2] if text.endswith("来る") else "")
 
@@ -125,11 +145,27 @@ ADJECTIVE_FORMS = (
 )
 
 
+def conjugate_na_adjective(base: str) -> tuple[str, str, dict[str, str]]:
+    forms = dict(zip(ADJECTIVE_FORMS, (
+        base + "です", base + "じゃない", base + "だった", base + "じゃなかった",
+        base + "で", base + "に", base + "なら", base + "だったら",
+        base + "さ", base + "だろう",
+    )))
+    return base, "な-adjective / noun", forms
+
+
 def conjugate_adjective(text: str) -> tuple[str, str, dict[str, str]] | None:
     """Return (dictionary form, kind, forms) for an い-adjective, な-adjective or noun."""
     text = text.strip()
     if not text:
         return None
+    headword = text
+    for ending in ("です", "な", "だ", "に", "で"):
+        if headword.endswith(ending):
+            headword = headword[:-len(ending)]
+            break
+    if headword in _NA_ADJECTIVE_HEADWORDS:
+        return conjugate_na_adjective(headword)
     tokens = tokenize(text)
     if not tokens:
         return None
@@ -140,8 +176,8 @@ def conjugate_adjective(text: str) -> tuple[str, str, dict[str, str]] | None:
         if not base.endswith("い"):
             return None
         stem = base[:-1]
-        if base in ("いい", "良い"):
-            stem = base[:-2] + "よ" if base == "いい" else "良"
+        if base in ("いい", "良い", "かっこいい", "格好いい", "カッコいい"):
+            stem = "良" if base == "良い" else base[:-2] + "よ"
             base_for_forms = base
         else:
             base_for_forms = base
@@ -151,16 +187,16 @@ def conjugate_adjective(text: str) -> tuple[str, str, dict[str, str]] | None:
             (stem + "さ") if base_for_forms not in ("いい",) else "よさ", base_for_forms + "だろう",
         )))
         return base, "い-adjective", forms
-    if pos[0] == "名詞" and len(tokens) <= 2:
-        base = first.surface
-        if len(tokens) == 2 and tokens[1].surface not in ("な", "だ", "に", "です", "で"):
-            return None
-        kind = "な-adjective / noun" if "形容動詞語幹" in pos else "Noun (+ copula)"
-        forms = dict(zip(ADJECTIVE_FORMS, (
-            base + "です", base + "じゃない", base + "だった", base + "じゃなかった",
-            base + "で", base + "に", base + "なら", base + "だったら",
-            base + "さ" if "形容動詞語幹" in pos else "—", base + "だろう",
-        )))
+    nominal_tokens = tokens
+    if tokens[-1].surface in ("な", "だ", "に", "です", "で") and tokens[-1].part_of_speech.startswith(("助詞", "助動詞")):
+        nominal_tokens = tokens[:-1]
+    if nominal_tokens and all(token.part_of_speech.startswith("名詞") for token in nominal_tokens):
+        base = "".join(token.surface for token in nominal_tokens)
+        na_adjective = "形容動詞語幹" in nominal_tokens[-1].part_of_speech
+        kind = "な-adjective / noun" if na_adjective else "Noun (+ copula)"
+        _, _, forms = conjugate_na_adjective(base)
+        if not na_adjective:
+            forms["名詞化"] = "—"
         return base, kind, forms
     return None
 

@@ -13,6 +13,7 @@ GRAMMAR_FILE = DATA_DIR / "grammar.csv"
 NOTES_DIR = DATA_DIR / "Notes"
 ARTICLES_DIR = DATA_DIR / "Articles"
 USER_DATA_DIR = DATA_DIR / "user_data"
+PROMPTS_DIR = DATA_DIR / "Prompt"
 
 
 def _read_json(path: Path) -> dict:

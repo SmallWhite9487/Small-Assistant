@@ -1,0 +1,13 @@
+<div class="conjugation-navigation">
+<nav class="segmented conjugation-pages" data-i18n-aria-label="nav.conjugation" aria-label="Conjugation">
+  <a class="seg-btn {{ 'active' if page == 'conjugation' }}" href="/conjugation"{% if page == 'conjugation' %} aria-current="page"{% endif %} data-i18n="conjugation.lookup">Look up a word</a>
+  <a class="seg-btn {{ 'active' if page == 'conjugation_overview' }}" href="/conjugation-overview"{% if page == 'conjugation_overview' %} aria-current="page"{% endif %} data-i18n="overview.title">Conjugation overview</a>
+</nav>
+{% if page == 'conjugation_overview' %}
+<div class="compact-pagination" id="overview-pagination-top" role="group" aria-label="Pagination" data-i18n-aria-label="common.pagination">
+  <button class="btn sm" id="overview-prev-top" type="button" disabled aria-label="Previous" data-i18n-aria-label="review.previous">&lt;</button>
+  <span id="overview-position-top" aria-live="polite">—</span>
+  <button class="btn sm" id="overview-next-top" type="button" disabled aria-label="Next" data-i18n-aria-label="review.next">&gt;</button>
+</div>
+{% endif %}
+</div>

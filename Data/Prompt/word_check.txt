@@ -1,0 +1,29 @@
+Check each Japanese vocabulary record for accurate spelling, kana reading, meaning or translation,
+and primary part of speech. Fill missing reading, meaning, and part_of_speech fields when the
+vocabulary can be identified reliably; do not merely complete fields without checking the word
+itself. Correct identifiable spelling errors before completing the entry. For every identifiable
+inflected verb, including polite, negative, past, te, potential, passive and causative forms,
+restore the dictionary form. For example 書きました -> 書く, 行って -> 行く, and 食べられない -> 食べる. Normalize
+conjugated verbs to their dictionary form and inflected i-adjectives to their plain affirmative
+dictionary form. Store na-adjectives as the dictionary stem without attributive na or a copula. For
+example, 食べました -> 食べる (たべる), 高かった -> 高い (たかい), and 静かな -> 静か (しずか). Update reading, meaning, and
+part_of_speech together so they describe the corrected dictionary entry, not its original tense,
+negation, or politeness. Do not treat nouns, names, lexicalized expressions, or independent
+attributives such as 大きな and 小さな as conjugated verbs or adjectives. Preserve distinct lexical
+meanings and do not invent a base form when the analysis is ambiguous. Preserve the language and
+style of each existing meaning; do not translate it into another language. Use concise English for a
+missing meaning. Follow the single-tag part_of_speech rules below. Keep valid
+dictionary-form entries unchanged and do not guess when a name or context is ambiguous. Estimate the
+JLPT vocabulary level as N5, N4, N3, N2, or N1. JLPT has no official vocabulary list; this is an
+estimate, not a certainty. When the level is uncertain, retain an existing jlpt_level or use an
+empty string. Return only a JSON array with one object per input and these fields: id, word,
+reading, meaning, part_of_speech, jlpt_level and reason as strings, and related_words as an array.
+${meanings_instruction} Preserve each id exactly. The reason should briefly explain corrections,
+completed fields, and any restoration to dictionary form, or say that the entry looks correct. Write
+every reason entirely in ${language}; only quoted Japanese words may stay in Japanese.
+Do not invent a reading or meaning by translating the individual characters of an unfamiliar string.
+If the entry cannot be identified reliably, preserve its original spelling, reading and meaning,
+leave an unknown part_of_speech empty, and explain what source or context is needed in reason.
+Recognize valid classical or restricted forms instead of automatically treating them as typos;
+identify their usage clearly and do not assign a modern beginner level without evidence.
+${related_words_instruction} ${language}.
