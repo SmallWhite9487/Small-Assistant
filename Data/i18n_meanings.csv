@@ -609,7 +609,6 @@ caa1c807-0765-43e9-ab7d-cae569b8266b,列車,列车,train,열차,線路上を走�
 687ff8b3-ad23-4db1-a9db-d4bc9f2d076c,天使,天使,angel,천사,神の使いとされる、清らかな存在
 20a4a3cf-00cb-4a74-be73-3f69d6b90cae,相信；信任,相信；信任,to believe,믿다,本当だと思い、疑わない
 5b5b7b09-4276-4dfc-8fe5-ddb280d82030,飛；飛翔,飞；飞翔,to fly,날다,翼などを使って空中を進む
-283a04e0-74f0-41bd-8adc-15e90a05801f,萬歲；歡呼,万岁；欢呼,banzai; hurrah; long life,만세; 만세를 외침,喜びや祝福を表して叫ぶ言葉
 bc148fbc-0e6b-47e0-b172-13fa31c8f663,發射；射擊,发射；射击,firing; shooting; launch,발사; 발포,弾丸や火箭などを勢いよく打ち出すこと
 db1e5980-ad81-49b5-8074-fb1b410672b5,天堂；天國,天堂；天国,heaven; paradise,천국,死後に行くとされる幸福な世界
 9246916c-7216-40aa-87ab-142850d70cf2,地獄,地狱,hell,지옥,死後に罪人が苦しむとされる世界
@@ -933,7 +932,6 @@ dc01ed7b-9da4-478a-8643-58a5239956d9,出差,出差,business trip,출장,仕事�
 b983c6ee-a84e-435a-a30d-a1dded46f509,重要；珍貴,重要；珍贵,important,소중하다; 중요하다,大事にしなければならない
 8d3c9a2d-522c-4e78-b2a4-9947ab235773,危險,危险,dangerous,위험하다,危害を受けるおそれがある
 87f3f1c0-3a87-42aa-bd51-81bc9d3cd5e8,禁止吸菸,禁止吸烟,no smoking,금연,たばこを吸ってはいけないこと
-ea24bc8a-2eda-4519-bfec-9fc41fbf2f89,內衣；內褲,内衣；内裤,underwear,속옷,服の下に着る衣類
 87db0c7b-c482-437f-95bb-6db1d092aa2c,感冒,感冒,cold (illness),감기,鼻水やせき、熱などが出る病気
 de294211-f459-4518-82d3-f79d87067f5e,疼痛；痛,疼痛；痛,painful,아프다; 통증이 있다,体に痛みを感じる
 df4d39f8-f02b-41e9-a9c0-995e925abf9e,請保重；多保重,请保重；多保重,take care of yourself,몸조리 잘하세요,病人の健康を気遣う丁寧な言葉
@@ -968,7 +966,6 @@ a6b6da17-ec93-44c5-8680-cb6d658f3739,脫落；鬆脫；不中,脱落；松脱；
 95928905-8784-4aea-a8d7-8a1629923a23,問候；寒暄,问候；寒暄,greeting,인사,人に会ったときなどに交わす言葉や礼儀
 e049b132-c31f-4505-a0f2-6a44c9d598fe,氣溫,气温,air temperature,기온,空気の温度
 d438e1af-b22d-4461-9b57-b4dd066cf4d0,變化；改變,变化；改变,change,변화,物事の状態や様子が変わること
-a601e604-fadd-4b0e-8c25-dda590238128,彼此；互相,彼此；互相,each other,서로,二人以上が同じ関係や行為を持つさま
 5dde172a-a3e5-40f3-9773-77a50b7894a7,睏；想睡,困；想睡,sleepy,졸리다,眠りたい気持ちがする
 47a1984d-e6a7-429c-9e3c-7f61b1f3b1b4,強；堅強,强；坚强,strong,강하다,力や程度が大きい
 de3e80a6-eeaf-4b2a-8d98-09b64925871c,弱；脆弱,弱；脆弱,weak,약하다,力や程度が小さい
@@ -1002,7 +999,6 @@ b8b50b34-54b3-422c-9643-da0879e560fe,綠色；綠意,绿色；绿意,green,초�
 29c85b6d-a417-4665-aecd-11146aa120b5,居住；住,居住；住,"to live, to reside",살다; 거주하다,ある場所を生活の場とする
 06d5ec0c-0046-4d87-9c62-a2687a3dbc66,姊妹,姐妹,sisters,자매,同じ親を持つ女のきょうだい
 22bae1be-3881-488a-ac20-ffd74d04c0c4,上升；起來；進屋,上升；起来；进屋,"to go up, to rise, to enter (a house)",올라가다; 들어가다,低い所から高い所へ移る。また、建物に入る
-70f77dca-6838-480a-bf7c-056f09433930,外套；上衣,外套；上衣,"jacket, coat, outer garment",겉옷; 재킷,上半身に着る外側の衣服
 337a7b7a-e66e-4233-a211-e390d24b442f,下降；降低；垂下,下降；降低；垂下,"to go down, to hang, to drop",내려가다; 떨어지다,高い所から低い所へ移る。また、値が低くなる
 44327ef7-3246-4e65-90e1-19e61b42713d,不擅長；笨拙,不擅长；笨拙,"unskillful, poor at",서투르다; 잘 못하다,技術や能力が十分でない
 8b001993-2762-4f75-a842-688119a0c1cd,成年；成人,成年；成人,adult,성인; 성년,法律上、一人前と認められる年齢に達すること
@@ -1194,15 +1190,12 @@ c8e77ccd-aaa4-4449-a45a-01398ef1b678,提案、建議,提案、建议,"proposal, 
 feceb10b-01d6-470f-86d7-88c98218ffc6,穿（鞋、襪、褲子）,穿（鞋、袜、裤子）,to wear (on feet or legs),신다,靴やズボンなどを身につける
 9781da6a-5daf-40e1-aa29-cb95d0a993ff,戴（帽子等）,戴（帽子等）,to wear (on head),쓰다,頭にのせる
 1640b977-b4e6-4dba-8b62-fdd8589806c7,掛上；懸掛（文語；現代通常說「掛ける」）,挂上；悬挂（文语；现代通常说「掛ける」）,to hang; to suspend (classical; modern form: 掛ける),걸다; 매달다 (문어형; 현대어는 보통 掛ける),物をつり下げることを表す文語。現代語では通常「掛ける（かける）」
-ff38d5b9-cf8a-4aa7-9d72-372cec673b89,外套,外套,coat,코트,上着
 c5c51218-b1ea-43a6-9ef1-d20b86431097,毛衣,毛衣,sweater,스웨터,毛糸の編み物
 baae0f1e-a98c-4ff1-ac79-ba1b521fdd6c,西裝,西装,suit,정장,背広
 e043b343-4c83-432c-aa5e-a0ba0de0d7ff,機器人,机器人,robot,로봇,自動人形
-c8dff5fc-7b5d-4701-92bf-ab1391e08c26,情況、方便,情况、方便,"circumstances, convenience","형편, 사정",事情
 c2d7582c-da80-42af-a4d7-fabc6371d1f9,壁櫥,壁橱,closet,벽장,和室の収納スペース
 68e9bc76-a9d9-44f5-a5b6-8dc4b7a92bd4,棉被,棉被,futon,이불,寝具
 085ebd0a-9ca3-4413-a7d1-64e4700be6bc,褲子,裤子,trousers,바지,ズボン
-01caaa33-fd9e-41ac-81a9-0be35f22e116,襪子,袜子,socks,양말,靴下
 6fe7b90e-6f6e-444e-86f5-8a8461465526,帽子,帽子,hat,모자,帽子
 2ccb06b3-c443-4774-82b3-0a3f14a0bed8,安全帽,头盔,helmet,헬멧,ヘルメット
 db4359a2-c6e2-47ff-aa4e-302cf604a3e1,牆壁,墙壁,wall,벽,壁
@@ -1324,3 +1317,104 @@ a4aa2c87-9410-4480-9b06-c1624cdc216a,手續,手续,procedure,절차,物事を行
 8aa07d66-624f-4ef0-bd01-6ed1f06a9ae8,驗票口,检票口,ticket gate,개찰구,駅などで切符を改める場所
 41b6e6ab-9aaf-4911-8375-0bd4678b2dfe,緊急出口,紧急出口,emergency exit,비상구,非常口
 f42f9917-20b6-43ce-ac77-1c83589b5c4b,自動驗票閘門,自动检票机,automatic ticket gate,자동 개찰기,自動改札機
+c141164c-6806-4380-9239-068a5b94f14b,萬歲,万岁,hurrah; banzai,만세,万歳
+50e9fb6d-69f9-46fe-8b45-fe252bf0c60b,互相,互相,each other,서로,お互い
+eefb1074-0618-4c9a-9483-d4a50d443aeb,情況；方便,情况；方便,circumstances; convenience,형편; 사정,都合
+bd78b473-527d-43a3-9be8-e90b1e44280f,日程調整,日程调整,schedule adjustment,일정 조정,日程調整
+6b2c0ec4-e8dc-4f70-bdfb-be6f85d685c8,日程,日程,schedule,일정,日程
+8863c40e-d30c-457d-bdad-2f9a2d2517b2,調整,调整,adjustment,조정,調整
+b542b50c-d4de-4053-8cd5-fc0dffd80f97,慶祝,庆祝,to celebrate,축하하다,祝う
+3d7dcedf-03b2-4130-9c6f-f4e9e21a6a52,歡呼聲,欢呼声,cheer,환성,歓声
+8eb2b712-77fa-4f0c-834e-e00e12ccfcef,拍手,拍手,clapping,박수,拍手
+4198311d-8679-4d4f-82fd-566b88b84263,互相,互相,mutually,서로,互いに
+86e221d3-2d0f-418b-9e41-f70f0494ab33,互相幫助,互相帮助,to help each other,서로 돕다,助け合う
+eaa2a3d1-43c2-4a16-886a-d1f8b794a148,方便,方便,convenient,형편이 좋다,都合がいい
+d997d6bf-9deb-481d-a76d-10f0ce67bc16,調整,调整,to adjust,조정하다,調整する
+f9ed4ec5-6ece-4b4a-b7c0-ea8b2fd2639e,會議；商量,会议；商量,meeting; consultation,회의; 상담,打ち合わせ
+87b94c23-b995-4a0a-80c7-7886fc66a9f8,變更,变更,change,변경,変更
+33479911-fdb5-46a7-ba4e-7035b39c6350,期間,期间,period,기간,期間
+9afaefd3-0477-4d8c-b2bb-4f6fe785aa4e,計畫,计划,plan,계획,ある事を行うための手順や予定。
+7d84f461-4741-44cc-aff3-cf13e3cda0b5,配合、調整,配合、调整,to match; to adjust,맞추다,二つ以上のものを一つにする。また、基準に適合させる。
+c0d6d3a8-9207-4a39-b4bd-ac9cfa0beb29,整理,整理,arrangement,정리,乱れた状態を整えて、秩序ある状態にすること。
+6c11b378-9b96-4da7-a9d8-06382dcb0209,改善,改善,improvement,개선,悪い状態を改めて、より良くすること。
+37db590c-8766-4e6e-91aa-c0d67b088515,慶祝,庆祝,celebration,축하,祝い事
+9ae3991e-840f-48c1-a01d-6858e7cd4bc3,祝福,祝福,blessing,축복,幸福を祈ること
+ec3862b2-b751-4e01-83bf-842e7fab2bfb,紀念,纪念,commemoration,기념,記念すること
+39d9b038-8b60-4f9c-9c82-09ce0244dbd3,呼喊,呼喊,to shout,외치다,大声を出す
+2135ae90-b397-49ec-8608-4f0fe01c2e6a,聲援,声援,cheering,성원,応援すること
+499b4e9d-ee33-4135-aebb-64344d3d9f7a,鼓掌,鼓掌,to clap,박수치다,手を叩く
+426fab51-6590-47be-ace3-4c07f8b483d2,喝采,喝采,applause,갈채,拍手して褒めること
+e9140364-b7ae-44ed-860d-cc1414ec921f,互相支持,互相支持,to support each other,서로 돕다,互いに助け合う
+7e65248b-93fd-46d1-b34e-1fd83945698b,不方便,不方便,inconvenient,형편이 나쁘다,都合が良くない
+209dbb71-a63d-4b76-8de4-99988f263b84,商量,商量,to consult,협의하다,事前に相談する
+6d64c0ec-1438-4354-8a8e-c3c0cdfcf040,會議,会议,meeting,회의,会議
+88fc2202-d9a4-4666-87e6-696bf4ebc60e,變更,变更,to change,변경하다,変更する
+ee1ae71c-046d-4214-82a1-2469bca8f648,修正,修正,correction,수정,修正
+977653de-b891-4e5a-8a09-66516ac16add,期限,期限,deadline,기한,期限
+6c2a05e7-bfa7-407a-84f9-8899ac843c91,執行,执行,execution,실행,実行
+cead2701-ce6f-433e-87e7-07c7b76c4bc9,立案,立案,drafting a plan,입안,立案
+9c6d238e-bcd9-4ef7-84b4-486a85e04543,一致,一致,agreement,일치,一致
+a58ba442-26cd-410f-92e6-593483ee1d2f,統合,统合,integration,통합,統合
+d252a81c-8dd8-4afc-9454-4f0269408974,整頓,整顿,orderliness,정돈,整頓
+d745a54e-aec9-4267-b489-1246c992fc33,收拾,收拾,to tidy up,정리하다,片付ける
+a84c7035-372f-4c16-958f-c78a6bb5d291,分類,分类,classification,분류,物事を種類ごとに分けること。
+a097e37f-c12c-4fc4-a958-9e5aee7e3b59,改良,改良,improvement,개량,悪い点を改めて良くすること。
+8f81b441-c964-4b62-99de-4a61c5257276,改革,改革,reform,개혁,制度や組織などを改めて良くすること。
+76ae7a1d-b98b-4d6e-befe-86d602a1f68d,向上,向上,advancement,향상,より高い状態へ進むこと。
+bbf1c41a-e4dc-4604-89be-e597a47577e8,祈禱,祈祷,to pray,기도하다,祈る
+9a9aa156-6bac-470d-9b68-764d9096f518,幸運,幸运,good luck,행운,幸運
+9c2d5e47-65b2-4476-96a5-b7692e80c255,願望、請求,愿望、请求,to wish,바라다,願う
+c4f8817a-1663-4e8c-80c6-01e51f2151f7,紀念日,纪念日,anniversary,기념일,記念日
+99f4de0c-9922-44b0-82e2-618bd5d8ddad,紀錄,记录,record,기록,記録
+65cd87fd-f9f3-4b92-bb82-510d1a5e4886,大聲,大声,loud voice,큰 소리,大声
+b926ea11-f8b2-4330-b156-8ec67e7cb7bb,吵鬧,吵闹,to make noise,떠들다,騒ぐ
+a8a38da9-78db-4519-b8ec-94dc5648fc30,鼓勵,鼓励,to encourage,격려하다,励ます
+30a582b5-4a33-4367-a0c1-95fcd41dc675,拍打、敲擊,拍打、敲击,to hit,치다,叩く
+acc0e2be-287b-4c9d-9a0a-3581623c78af,支撐、支持,支撑、支持,to support,지탱하다,支える
+838a79cc-ad01-4dc1-a71e-ebd3ecda8603,參加,参加,participation,참가,参加
+00e530f3-7929-437d-96d4-96da8b3a3ade,議題,议题,agenda,의제,議題
+ac5d4163-4175-4c7c-bf52-18e0559cf9ff,取消,取消,to cancel,취소하다,取り消す
+c9f751a4-4fbc-4415-ade4-2fc41d2810df,訂正,订正,correction,정정,訂正
+b9377f25-681d-4419-bb60-76b6842328fb,截止日期,截止日期,deadline,마감,締め切り
+427709ad-40c0-40a7-8787-f3710c3d04ec,延長,延长,extension,연장,延長
+b3748489-a44b-4a6a-86bd-9e8db5157b3f,遵守,遵守,to keep,지키다,守る
+6fa34525-4b87-4eee-a9ae-38f0846670ae,實施,实施,implementation,실시,実施
+72cf5075-4a07-4f39-ba07-1d23d1429c8e,遂行,遂行,accomplishment,수행,遂行
+4d52c785-6f88-49e3-b518-d113c6850db2,企劃,企划,planning,기획,企画
+2fc9ab78-6c4d-4428-a08f-f6d98f541997,製作、作成,制作、作成,"creation, production",작성,書類やデータなどを作ること
+51acf5ef-af19-4177-a0ec-95219f1eb9db,計畫、方案,计划、方案,"plan, proposal",안,考えた計画や案
+d4dcaa84-8de3-40dc-9e3f-e5e818a923dc,差異、不同,差异、不同,"difference, discrepancy",상위,食い違っていること
+8a341240-5769-4181-8bfa-c4e1cdcf7158,一致、符合,一致、符合,"agreement, correspondence",합치,ぴったり合うこと
+0cfd1935-a201-47fe-83a1-d27c5649c3f1,合併,合并,"merger, union",합병,二つ以上のものを一つに合わせること
+fe7dd898-eb09-49e6-8329-c10e5f06d986,統一,统一,"unification, uniformity",통일,バラバラのものを一つにまとめること
+d897edd2-74c5-4248-b159-d71a3da9488f,分離,分离,"separation, detachment",분리,分かれて離れること
+6d4dcdea-2433-4e0b-9291-5d071f172d83,清潔、乾淨,清洁、干净,"cleanliness, clean",청결,汚れがなくきれいなこと
+68473f3d-3ba3-449b-a6a5-51aefeddec5c,丟棄、捨棄,丢弃、舍弃,"to throw away, to abandon",버리다,いらなくなったものを外へ出す
+d6165125-bbde-4c6c-8a7b-bd2abcac29a2,區別,区别,"distinction, differentiation",구별,二つ以上のものを違ったものとして扱うこと
+292fe766-f17b-4eff-b9cf-1b812d250870,革新、刷新,革新、刷新,"renovation, reform",쇄신,古いものを改めて新しくすること
+ccc1d12c-218f-468a-8534-d95fd15426cc,變革,变革,"transformation, reform",변혁,社会や組織の仕組みを根本から変えること
+265a14d2-43ef-4f83-a7e7-3d787fbf4595,下降、降低,下降、降低,"decline, fall",저하,程度や水準が低くなること
+033e51a3-3cf2-42ef-b17a-ff673ca69e65,進步,进步,"progress, advancement",진보,物事が前へ進むこと
+8b8ce1bd-7c9c-4498-a6b1-e93ae4a90eba,西裝,西装,suit,정장,スーツ
+aa8ba482-8a9e-4599-8b61-70d4dd1bc650,連身裙,连衣裙,one-piece dress,원피스,ワンピース
+c6643c48-be84-4321-b848-402e7050d0b4,外套,外套,jacket,겉옷,上着
+d5a5f22b-f963-4350-84f8-5522c46ea98c,褲子,裤子,trousers,바지,ズボン
+544f9959-852d-4c93-aa8d-30a9ae1b8924,內褲 / 褲子,内裤 / 裤子,pants / underwear,팬티 / 바지,パンツ
+5766d6c4-6ba9-4563-bfcd-7bdd5a118569,牛仔褲,牛仔裤,jeans,청바지,ジーンズ
+77eb9eb8-8335-446c-99bc-24176bd2f538,裙子,裙子,skirt,스커트,スカート
+c4a5d995-4e9c-4b51-91e3-13205b7300fc,女襯衫,女衬衫,blouse,블라우스,ブラウス
+1f60d570-7c47-437b-8a6c-0733b8c1dddb,襯衫,衬衫,dress shirt,와이셔츠,ワイシャツ
+562ea56a-dbe1-4282-ae13-561577cc5394,毛衣,毛衣,sweater,스웨터,セーター
+4c916b94-6145-4fc5-8942-f26cc4e8bb1d,圍巾,围巾,scarf,목도리,首に巻く防寒具
+80f3102c-003f-4433-a701-8f228459510e,內衣褲,内衣裤,underwear,속옷,肌に直接つける衣服
+1ba3b7d7-36fe-4f2b-9031-6d2b467eb62c,襪子,袜子,socks,양말,足に履くもの
+c59f84cb-bbbd-4f59-8722-3d432711df4d,絲襪,丝袜,stockings,스타킹,脚に履く薄手の靴下
+3c4bb367-e267-4e29-8baa-7789fb42b775,腰帶（和服）,腰带（和服）,obi (sash for kimono),오비 (기모노 허리띠),着物を着る時に腰に巻く布
+7c013d6b-daf6-4ffa-8ebb-9f7f1a8a1b4a,外套,外套,coat,코트,防寒や雨よけのために着る上着
+9e2cd905-6bd3-4822-874a-68dad9b305f4,雨衣,雨衣,raincoat,레인코트,雨を防ぐためのコート
+ced76140-d479-4f53-a3e7-7ffe7ac84c5a,皮帶,皮带,belt,벨트,腰に巻いてズボンなどを留めるもの
+37088883-bca1-4b34-a986-158e651b9bc1,高跟鞋,高跟鞋,high heels,하이힐,かかとが高い靴
+4d7fc9ec-9bdb-4ca8-b45c-d10e1a77f988,靴子,靴子,boots,부츠,足首やふくらはぎまで覆う靴
+f603ea58-aeaf-4b1d-ac73-ddea5abcdac0,運動鞋,运动鞋,"sneakers, sports shoes",운동화,運動用の靴
+4e3d8f70-1272-4651-a3a9-8ff4d6f162d6,草履，日本傳統草編涼鞋,草履，日本传统草编凉鞋,"zori, Japanese traditional sandals",조리,日本古来の履物
+135518d6-e44c-4f72-b7f1-114f37775ee6,足袋，分趾襪,足袋，分趾袜,"tabi, traditional Japanese socks with a split toe",타비,親指と他の指の間が分かれた靴下

@@ -8,7 +8,7 @@
     try {
       const saved = localStorage.getItem("sa-language");
       if (saved === "zh-2jian") return "zh-CN";
-      if (saved && ["en", "zh-TW", "zh-CN", "ko", "ja", "dev"].includes(saved)) return saved;
+      if (saved && ["en", "zh-TW", "zh-CN", "ko", "ja", "ja-Hani", "dev"].includes(saved)) return saved;
     } catch (error) { /* storage may be blocked */ }
     const browser = navigator.language || "en";
     const lang = browser.toLowerCase();

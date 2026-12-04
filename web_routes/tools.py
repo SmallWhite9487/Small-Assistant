@@ -37,7 +37,7 @@ def _locale_translations(data: object, dev: bool, prefix: str = "") -> dict[str,
 
 @bp.get("/api/locales/<language>")
 def api_locale(language: str):
-    if language not in {"en", "zh-TW", "zh-CN", "ko", "ja", "dev"}:
+    if language not in {"en", "zh-TW", "zh-CN", "ko", "ja", "ja-Hani", "dev"}:
         raise ApiError("Unsupported language.", 404)
     resource = "en" if language == "dev" else language
     try:

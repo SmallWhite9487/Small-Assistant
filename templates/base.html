@@ -123,6 +123,7 @@
             <option value="zh-CN">简体中文</option>
             <option value="ko">한국어</option>
             <option value="ja">日本語</option>
+            <option value="ja-Hani">偽中国語</option>
             <option value="dev">Dev (lang keys)</option>
           </select>
         </label>
@@ -181,9 +182,9 @@
     </div>
   </dialog>
 
-  <script src="{{ url_for('static', filename='js/app.js', v=4) }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js', v=5) }}"></script>
   <script src="{{ url_for('static', filename='js/morse_input.js', v=4) }}"></script>
-  <script src="{{ url_for('static', filename='js/study_helpers.js', v=2) }}"></script>
+  <script src="{{ url_for('static', filename='js/study_helpers.js', v=3) }}"></script>
   <script src="{{ url_for('static', filename='js/tag_filter.js', v=2) }}"></script>
   {% block scripts %}{% endblock %}
 </body>

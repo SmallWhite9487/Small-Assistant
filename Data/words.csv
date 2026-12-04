@@ -609,7 +609,6 @@ caa1c807-0765-43e9-ab7d-cae569b8266b,列車,れっしゃ,train,n,N4,,False,2026-
 687ff8b3-ad23-4db1-a9db-d4bc9f2d076c,天使,てんし,angel,n,N3,,False,2026-10-28
 20a4a3cf-00cb-4a74-be73-3f69d6b90cae,信じる,しんじる,to believe,v,N4,,False,2026-10-28
 5b5b7b09-4276-4dfc-8fe5-ddb280d82030,飛ぶ,とぶ,to fly,v,N5,,False,2026-10-28
-283a04e0-74f0-41bd-8adc-15e90a05801f,万歳,ばんざい,banzai; hurrah; long life,n,N3,,False,2026-10-28
 bc148fbc-0e6b-47e0-b172-13fa31c8f663,発射,はっしゃ,firing; shooting; launch,n,N2,,False,2026-10-28
 db1e5980-ad81-49b5-8074-fb1b410672b5,天国,てんごく,heaven; paradise,n,N4,,False,2026-10-28
 9246916c-7216-40aa-87ab-142850d70cf2,地獄,じごく,hell,n,N4,,False,2026-10-28
@@ -933,7 +932,6 @@ dc01ed7b-9da4-478a-8643-58a5239956d9,出張,しゅっちょう,business trip,n,N
 b983c6ee-a84e-435a-a30d-a1dded46f509,大切,たいせつ,important,adj,N5,,False,2026-11-16
 8d3c9a2d-522c-4e78-b2a4-9947ab235773,危ない,あぶない,dangerous,adj,N5,,False,2026-11-16
 87f3f1c0-3a87-42aa-bd51-81bc9d3cd5e8,禁煙,きんえん,no smoking,n,N4,,False,2026-11-16
-ea24bc8a-2eda-4519-bfec-9fc41fbf2f89,下着,したぎ,underwear,n,N3,,False,2026-11-16
 87db0c7b-c482-437f-95bb-6db1d092aa2c,風邪,かぜ,cold (illness),n,N5,,False,2026-11-16
 de294211-f459-4518-82d3-f79d87067f5e,痛い,いたい,painful,adj,N5,,False,2026-11-16
 df4d39f8-f02b-41e9-a9c0-995e925abf9e,お大事に,おだいじに,take care of yourself,exp,N4,固定寒暄语，表示「请保重、祝早日康复」，常对生病的人说；不是名词或代词。,False,2026-11-16
@@ -968,7 +966,6 @@ a6b6da17-ec93-44c5-8680-cb6d658f3739,外れる,はずれる,"to be disconnected,
 95928905-8784-4aea-a8d7-8a1629923a23,挨拶,あいさつ,greeting,n,N4,,False,2026-11-26
 e049b132-c31f-4505-a0f2-6a44c9d598fe,気温,きおん,air temperature,n,N4,,False,2026-11-26
 d438e1af-b22d-4461-9b57-b4dd066cf4d0,変化,へんか,change,n,N4,,False,2026-11-26
-a601e604-fadd-4b0e-8c25-dda590238128,お互い,おたがい,each other,n,N4,,False,2026-11-26
 5dde172a-a3e5-40f3-9773-77a50b7894a7,眠い,ねむい,sleepy,adj,N5,,False,2026-11-26
 47a1984d-e6a7-429c-9e3c-7f61b1f3b1b4,強い,つよい,strong,adj,N5,,False,2026-11-26
 de3e80a6-eeaf-4b2a-8d98-09b64925871c,弱い,よわい,weak,adj,N5,,False,2026-11-26
@@ -1002,7 +999,6 @@ b8b50b34-54b3-422c-9643-da0879e560fe,緑,みどり,green,n,N3,,False,2026-11-30
 29c85b6d-a417-4665-aecd-11146aa120b5,住む,すむ,"to live, to reside",v,N5,,False,2026-11-30
 06d5ec0c-0046-4d87-9c62-a2687a3dbc66,姉妹,しまい,sisters,n,N4,,False,2026-11-30
 22bae1be-3881-488a-ac20-ffd74d04c0c4,上がる,あがる,"to go up, to rise, to enter (a house)",v,N4,,False,2026-11-30
-70f77dca-6838-480a-bf7c-056f09433930,上着,うわぎ,"jacket, coat, outer garment",n,N3,,False,2026-11-30
 337a7b7a-e66e-4233-a211-e390d24b442f,下がる,さがる,"to go down, to hang, to drop",v,N4,,False,2026-11-30
 44327ef7-3246-4e65-90e1-19e61b42713d,下手,へた,"unskillful, poor at",adj,N5,,False,2026-11-30
 8b001993-2762-4f75-a842-688119a0c1cd,成人,せいじん,adult,n,N2,,False,2026-11-30
@@ -1174,15 +1170,12 @@ c8e77ccd-aaa4-4449-a45a-01398ef1b678,提案,ていあん,proposal,n,N3,这里记
 feceb10b-01d6-470f-86d7-88c98218ffc6,履く,はく,to wear (on feet or legs),v,N4,,False,2026-12-02
 9781da6a-5daf-40e1-aa29-cb95d0a993ff,被る,かぶる,to wear (on head),v,N4,,False,2026-12-02
 1640b977-b4e6-4dba-8b62-fdd8589806c7,掛く,かく,to hang; to suspend (classical; modern form: 掛ける),v,,表示「挂上、悬挂」时是文语，现代通常用「掛ける（かける）」。也见于「あぐらをかく」等固定搭配。,False,2026-12-02
-ff38d5b9-cf8a-4aa7-9d72-372cec673b89,コート,こーと,coat,n,N5,,False,2026-12-02
 c5c51218-b1ea-43a6-9ef1-d20b86431097,セーター,せーたー,sweater,n,N4,,False,2026-12-02
 baae0f1e-a98c-4ff1-ac79-ba1b521fdd6c,スーツ,すーつ,suit,n,N4,,False,2026-12-02
 e043b343-4c83-432c-aa5e-a0ba0de0d7ff,ロボット,ろぼっと,robot,n,N3,,False,2026-12-02
-c8dff5fc-7b5d-4701-92bf-ab1391e08c26,都合,つごう,"circumstances, convenience",n,N3,,False,2026-12-02
 c2d7582c-da80-42af-a4d7-fabc6371d1f9,押し入れ,おしいれ,closet,n,N3,,False,2026-12-02
 68e9bc76-a9d9-44f5-a5b6-8dc4b7a92bd4,布団,ふとん,futon,n,N5,,False,2026-12-02
 085ebd0a-9ca3-4413-a7d1-64e4700be6bc,ズボン,ずぼん,trousers,n,N4,,False,2026-12-02
-01caaa33-fd9e-41ac-81a9-0be35f22e116,靴下,くつした,socks,n,N5,,False,2026-12-02
 6fe7b90e-6f6e-444e-86f5-8a8461465526,帽子,ぼうし,hat,n,N5,,False,2026-12-02
 2ccb06b3-c443-4774-82b3-0a3f14a0bed8,ヘルメット,へるめっと,helmet,n,N4,,False,2026-12-02
 db4359a2-c6e2-47ff-aa4e-302cf604a3e1,壁,かべ,wall,n,N4,,False,2026-12-02
@@ -1304,3 +1297,104 @@ a4aa2c87-9410-4480-9b06-c1624cdc216a,手続き,てつづき,procedure,n,N3,,Fals
 8aa07d66-624f-4ef0-bd01-6ed1f06a9ae8,改札口,かいさつぐち,ticket gate,n,N4,,False,2026-12-03
 41b6e6ab-9aaf-4911-8375-0bd4678b2dfe,非常口,ひじょうぐち,emergency exit,n,N3,,False,2026-12-03
 f42f9917-20b6-43ce-ac77-1c83589b5c4b,自動改札機,じどうかいさつき,automatic ticket gate,n,N3,,False,2026-12-03
+c141164c-6806-4380-9239-068a5b94f14b,万歳,ばんざい,hurrah; banzai; long life,n,N3,,False,2026-12-04
+50e9fb6d-69f9-46fe-8b45-fe252bf0c60b,お互い,おたがい,each other; mutual,n,N3,,False,2026-12-04
+eefb1074-0618-4c9a-9483-d4a50d443aeb,都合,つごう,circumstances; convenience,n,N3,,False,2026-12-04
+bd78b473-527d-43a3-9be8-e90b1e44280f,日程調整,にっていちょうせい,schedule adjustment,n,N2,,False,2026-12-04
+6b2c0ec4-e8dc-4f70-bdfb-be6f85d685c8,日程,にってい,schedule; program,n,N3,,False,2026-12-04
+8863c40e-d30c-457d-bdad-2f9a2d2517b2,調整,ちょうせい,adjustment; regulation,n,N3,,False,2026-12-04
+b542b50c-d4de-4053-8cd5-fc0dffd80f97,祝う,いわう,to celebrate,v,N3,,False,2026-12-04
+3d7dcedf-03b2-4130-9c6f-f4e9e21a6a52,歓声,かんせい,cheer,n,N2,,False,2026-12-04
+8eb2b712-77fa-4f0c-834e-e00e12ccfcef,拍手,はくしゅ,clapping,n,N4,,False,2026-12-04
+4198311d-8679-4d4f-82fd-566b88b84263,互いに,たがいに,mutually,adv,N3,,False,2026-12-04
+86e221d3-2d0f-418b-9e41-f70f0494ab33,助け合う,たすけあう,to help each other,v,N3,,False,2026-12-04
+eaa2a3d1-43c2-4a16-886a-d1f8b794a148,都合がいい,つごうがいい,convenient,exp,N3,,False,2026-12-04
+d997d6bf-9deb-481d-a76d-10f0ce67bc16,調整する,ちょうせいする,to adjust,v,N3,,False,2026-12-04
+f9ed4ec5-6ece-4b4a-b7c0-ea8b2fd2639e,打ち合わせ,うちあわせ,meeting; consultation,n,N3,,False,2026-12-04
+87b94c23-b995-4a0a-80c7-7886fc66a9f8,変更,へんこう,change,n,N3,,False,2026-12-04
+33479911-fdb5-46a7-ba4e-7035b39c6350,期間,きかん,period,n,N3,,False,2026-12-04
+9afaefd3-0477-4d8c-b2bb-4f6fe785aa4e,計画,けいかく,plan,n,N3,,False,2026-12-04
+7d84f461-4741-44cc-aff3-cf13e3cda0b5,合わせる,あわせる,to match; to adjust,v,N4,,False,2026-12-04
+c0d6d3a8-9207-4a39-b4bd-ac9cfa0beb29,整理,せいり,arrangement,n,N3,,False,2026-12-04
+6c11b378-9b96-4da7-a9d8-06382dcb0209,改善,かいぜん,improvement,n,N3,,False,2026-12-04
+37db590c-8766-4e6e-91aa-c0d67b088515,お祝い,おいわい,celebration,n,N4,,False,2026-12-04
+9ae3991e-840f-48c1-a01d-6858e7cd4bc3,祝福,しゅくふく,blessing,n,N2,,False,2026-12-04
+ec3862b2-b751-4e01-83bf-842e7fab2bfb,記念,きねん,commemoration,n,N3,,False,2026-12-04
+39d9b038-8b60-4f9c-9c82-09ce0244dbd3,叫ぶ,さけぶ,to shout,v,N3,,False,2026-12-04
+2135ae90-b397-49ec-8608-4f0fe01c2e6a,声援,せいえん,cheering,n,N2,,False,2026-12-04
+499b4e9d-ee33-4135-aebb-64344d3d9f7a,拍手する,はくしゅする,to clap,v,N4,,False,2026-12-04
+426fab51-6590-47be-ace3-4c07f8b483d2,喝采,かっさい,applause,n,N1,,False,2026-12-04
+e9140364-b7ae-44ed-860d-cc1414ec921f,支え合う,ささえあう,to support each other,v,N2,,False,2026-12-04
+7e65248b-93fd-46d1-b34e-1fd83945698b,都合が悪い,つごうがわるい,inconvenient,exp,N3,,False,2026-12-04
+209dbb71-a63d-4b76-8de4-99988f263b84,打ち合わせる,うちあわせる,to consult,v,N3,,False,2026-12-04
+6d64c0ec-1438-4354-8a8e-c3c0cdfcf040,会議,かいぎ,meeting,n,N4,,False,2026-12-04
+88fc2202-d9a4-4666-87e6-696bf4ebc60e,変更する,へんこうする,to change,v,N3,,False,2026-12-04
+ee1ae71c-046d-4214-82a1-2469bca8f648,修正,しゅうせい,correction,n,N3,,False,2026-12-04
+977653de-b891-4e5a-8a09-66516ac16add,期限,きげん,deadline,n,N3,,False,2026-12-04
+6c2a05e7-bfa7-407a-84f9-8899ac843c91,実行,じっこう,execution,n,N3,,False,2026-12-04
+cead2701-ce6f-433e-87e7-07c7b76c4bc9,立案,りつあん,drafting a plan,n,N1,,False,2026-12-04
+9c6d238e-bcd9-4ef7-84b4-486a85e04543,一致,いっち,agreement,n,N3,,False,2026-12-04
+a58ba442-26cd-410f-92e6-593483ee1d2f,統合,とうごう,integration,n,N2,,False,2026-12-04
+d252a81c-8dd8-4afc-9454-4f0269408974,整頓,せいとん,orderliness,n,N3,,False,2026-12-04
+d745a54e-aec9-4267-b489-1246c992fc33,片付ける,かたづける,to tidy up,v,N4,,False,2026-12-04
+a84c7035-372f-4c16-958f-c78a6bb5d291,分類,ぶんるい,classification,n,N3,,False,2026-12-04
+a097e37f-c12c-4fc4-a958-9e5aee7e3b59,改良,かいりょう,improvement,n,N2,,False,2026-12-04
+8f81b441-c964-4b62-99de-4a61c5257276,改革,かいかく,reform,n,N2,,False,2026-12-04
+76ae7a1d-b98b-4d6e-befe-86d602a1f68d,向上,こうじょう,advancement,n,N3,,False,2026-12-04
+bbf1c41a-e4dc-4604-89be-e597a47577e8,祈る,いのる,to pray,v,N3,,False,2026-12-04
+9a9aa156-6bac-470d-9b68-764d9096f518,幸運,こううん,good luck,n,N3,,False,2026-12-04
+9c2d5e47-65b2-4476-96a5-b7692e80c255,願う,ねがう,to wish,v,N3,,False,2026-12-04
+c4f8817a-1663-4e8c-80c6-01e51f2151f7,記念日,きねんび,anniversary,n,N3,,False,2026-12-04
+99f4de0c-9922-44b0-82e2-618bd5d8ddad,記録,きろく,record,n,N3,,False,2026-12-04
+65cd87fd-f9f3-4b92-bb82-510d1a5e4886,大声,おおごえ,loud voice,n,N3,,False,2026-12-04
+b926ea11-f8b2-4330-b156-8ec67e7cb7bb,騒ぐ,さわぐ,to make noise,v,N3,,False,2026-12-04
+a8a38da9-78db-4519-b8ec-94dc5648fc30,励ます,はげます,to encourage,v,N2,,False,2026-12-04
+30a582b5-4a33-4367-a0c1-95fcd41dc675,叩く,たたく,to hit,v,N3,,False,2026-12-04
+acc0e2be-287b-4c9d-9a0a-3581623c78af,支える,ささえる,to support,v,N3,,False,2026-12-04
+838a79cc-ad01-4dc1-a71e-ebd3ecda8603,参加,さんか,participation,n,N3,,False,2026-12-04
+00e530f3-7929-437d-96d4-96da8b3a3ade,議題,ぎだい,agenda,n,N2,,False,2026-12-04
+ac5d4163-4175-4c7c-bf52-18e0559cf9ff,取り消す,とりけす,to cancel,v,N3,,False,2026-12-04
+c9f751a4-4fbc-4415-ade4-2fc41d2810df,訂正,ていせい,correction,n,N2,,False,2026-12-04
+b9377f25-681d-4419-bb60-76b6842328fb,締め切り,しめきり,deadline,n,N3,,False,2026-12-04
+427709ad-40c0-40a7-8787-f3710c3d04ec,延長,えんちょう,extension,n,N3,,False,2026-12-04
+b3748489-a44b-4a6a-86bd-9e8db5157b3f,守る,まもる,to keep,v,N5,,False,2026-12-04
+6fa34525-4b87-4eee-a9ae-38f0846670ae,実施,じっし,implementation,n,N3,,False,2026-12-04
+72cf5075-4a07-4f39-ba07-1d23d1429c8e,遂行,すいこう,accomplishment,n,N1,,False,2026-12-04
+4d52c785-6f88-49e3-b518-d113c6850db2,企画,きかく,planning,n,N3,,False,2026-12-04
+2fc9ab78-6c4d-4428-a08f-f6d98f541997,作成,さくせい,creation,n,N3,,False,2026-12-04
+51acf5ef-af19-4177-a0ec-95219f1eb9db,案,あん,plan,n,N3,,False,2026-12-04
+d4dcaa84-8de3-40dc-9e3f-e5e818a923dc,相違,そうい,difference,n,N1,,False,2026-12-04
+8a341240-5769-4181-8bfa-c4e1cdcf7158,合致,がっち,correspondence,n,N1,,False,2026-12-04
+0cfd1935-a201-47fe-83a1-d27c5649c3f1,合併,がっぺい,merger,n,N2,,False,2026-12-04
+fe7dd898-eb09-49e6-8329-c10e5f06d986,統一,とういつ,unification,n,N3,,False,2026-12-04
+d897edd2-74c5-4248-b159-d71a3da9488f,分離,ぶんり,separation,n,N3,,False,2026-12-04
+6d4dcdea-2433-4e0b-9291-5d071f172d83,清潔,せいけつ,cleanliness,adj-na,N3,,False,2026-12-04
+68473f3d-3ba3-449b-a6a5-51aefeddec5c,捨てる,すてる,to throw away,v,N4,,False,2026-12-04
+d6165125-bbde-4c6c-8a7b-bd2abcac29a2,区別,くべつ,distinction,n,N3,,False,2026-12-04
+292fe766-f17b-4eff-b9cf-1b812d250870,刷新,さっしん,renovation,n,N1,,False,2026-12-04
+ccc1d12c-218f-468a-8534-d95fd15426cc,変革,へんかく,transformation,n,N1,,False,2026-12-04
+265a14d2-43ef-4f83-a7e7-3d787fbf4595,低下,ていか,decline,n,N3,,False,2026-12-04
+033e51a3-3cf2-42ef-b17a-ff673ca69e65,進歩,しんぽ,progress,n,N3,,False,2026-12-04
+8b8ce1bd-7c9c-4498-a6b1-e93ae4a90eba,スーツ,スーツ,suit,n,N4,,False,2026-12-04
+aa8ba482-8a9e-4599-8b61-70d4dd1bc650,ワンピース,ワンピース,one-piece dress,n,N4,,False,2026-12-04
+c6643c48-be84-4321-b848-402e7050d0b4,上着,うわぎ,"jacket, coat, outer garment",n,N3,,False,2026-12-04
+d5a5f22b-f963-4350-84f8-5522c46ea98c,ズボン,ズボン,"trousers, pants",n,N4,,False,2026-12-04
+544f9959-852d-4c93-aa8d-30a9ae1b8924,パンツ,パンツ,"pants, underwear",n,N4,,False,2026-12-04
+5766d6c4-6ba9-4563-bfcd-7bdd5a118569,ジーンズ,ジーンズ,jeans,n,N4,,False,2026-12-04
+77eb9eb8-8335-446c-99bc-24176bd2f538,スカート,スカート,skirt,n,N4,,False,2026-12-04
+c4a5d995-4e9c-4b51-91e3-13205b7300fc,ブラウス,ブラウス,blouse,n,N4,,False,2026-12-04
+1f60d570-7c47-437b-8a6c-0733b8c1dddb,ワイシャツ,ワイシャツ,dress shirt,n,N4,,False,2026-12-04
+562ea56a-dbe1-4282-ae13-561577cc5394,セーター,セーター,sweater,n,N4,,False,2026-12-04
+4c916b94-6145-4fc5-8942-f26cc4e8bb1d,マフラー,まふらー,scarf,n,N4,,False,2026-12-04
+80f3102c-003f-4433-a701-8f228459510e,下着,したぎ,underwear,n,N3,,False,2026-12-04
+1ba3b7d7-36fe-4f2b-9031-6d2b467eb62c,靴下,くつした,socks,n,N5,,False,2026-12-04
+c59f84cb-bbbd-4f59-8722-3d432711df4d,ストッキング,すとっきんぐ,stockings,n,N4,,False,2026-12-04
+3c4bb367-e267-4e29-8baa-7789fb42b775,帯,おび,obi (sash for kimono),n,N3,,False,2026-12-04
+7c013d6b-daf6-4ffa-8ebb-9f7f1a8a1b4a,コート,こーと,coat,n,N5,,False,2026-12-04
+9e2cd905-6bd3-4822-874a-68dad9b305f4,レインコート,れいんこーと,raincoat,n,N4,,False,2026-12-04
+ced76140-d479-4f53-a3e7-7ffe7ac84c5a,ベルト,べると,belt,n,N4,,False,2026-12-04
+37088883-bca1-4b34-a986-158e651b9bc1,ハイヒール,はいひーる,high heels,n,N4,,False,2026-12-04
+4d7fc9ec-9bdb-4ca8-b45c-d10e1a77f988,ブーツ,ぶーつ,boots,n,N4,,False,2026-12-04
+f603ea58-aeaf-4b1d-ac73-ddea5abcdac0,運動靴,うんどうぐつ,"sneakers, sports shoes",n,N3,,False,2026-12-04
+4e3d8f70-1272-4651-a3a9-8ff4d6f162d6,草履,ぞうり,"zori, Japanese traditional sandals",n,N1,,False,2026-12-04
+135518d6-e44c-4f72-b7f1-114f37775ee6,足袋,たび,"tabi, traditional Japanese socks with a split toe",n,N1,,False,2026-12-04

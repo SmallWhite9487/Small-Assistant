@@ -13,6 +13,7 @@ class AIChecker:
         "zh-CN": "Simplified Chinese (简体中文)",
         "ko": "Korean (한국어)",
         "ja": "Japanese (日本語)",
+        "ja-Hani": "Pseudo-Chinese (偽中国語)",
         "dev": "English",
     }
 
