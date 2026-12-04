@@ -242,3 +242,5 @@ tests/*
 !tests/test_prompts.py
 !tests/test_pagination.js
 !tests/test_morse_input.js
+!tests/test_visitors.py
+!tests/test_visitors.js

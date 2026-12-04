@@ -12,6 +12,7 @@ words = service("words")
 grammar = service("grammar")
 notes = service("notes")
 user_data = service("user_data")
+visitors = service("visitors")
 
 
 def body():

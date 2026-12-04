@@ -1,4 +1,8 @@
 {
+  "visitors": {
+    "online": "現在接続中",
+    "unavailable": "訪問統計取得不可"
+  },
   "morse": {
     "title": "仮名電信入力",
     "result": "入力仮名",

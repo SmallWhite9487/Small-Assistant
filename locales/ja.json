@@ -1,4 +1,8 @@
 {
+  "visitors": {
+    "online": "現在オンライン",
+    "unavailable": "アクセス統計を取得できません"
+  },
   "morse": {
     "title": "かなモールス入力",
     "result": "入力したひらがな",

@@ -1,4 +1,8 @@
 {
+  "visitors": {
+    "online": "현재 접속 중",
+    "unavailable": "방문 통계를 불러올 수 없습니다"
+  },
   "morse": {
     "title": "가나 모스 입력",
     "result": "입력한 히라가나",

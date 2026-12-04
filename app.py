@@ -33,12 +33,14 @@ from web_routes.common import body
 from web_routes.study import bp as study_bp
 from web_routes.tools import bp as tools_bp
 from web_routes.reading import bp as reading_bp
+from web_routes.visitors import bp as visitors_bp
 from web_services.common import ApiError
 from web_services.grammar import GrammarService
 from web_services.notes import NoteService
 from web_services.reading import ReadingService
 from web_services.study import UserDataService
 from web_services.vocabulary import WordService
+from web_services.visitors import VisitorService
 
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
@@ -168,7 +170,7 @@ def require_access():
             "and restart the server.",
             503,
         )
-    if request.endpoint in {"login", "static"} or session.get("authenticated"):
+    if request.endpoint in {"login", "static", "visitors.api_presence"} or session.get("authenticated"):
         return None
     if request.path.startswith("/api/"):
         return jsonify(error="Please sign in first."), 401
@@ -265,9 +267,21 @@ def access_log(response):
 
 
 def identify_device():
+    if request.endpoint == "static":
+        return
     code = request.cookies.get("sa_device", "")
     g.new_device = not UserDataService.valid_code(code)
     g.device_code = current_app.extensions["small_assistant"]["user_data"].new_code() if g.new_device else code
+
+
+def track_visit():
+    if request.endpoint == "static":
+        return
+    try:
+        current_app.extensions["small_assistant"]["visitors"].record(g.device_code, request.remote_addr)
+    except ApiError as error:
+        g.visitor_error = error
+        current_app.logger.error("Visitor tracking failed: %s", error.message, exc_info=True)
 
 
 def security_headers(response):
@@ -362,6 +376,7 @@ def create_app(config: dict | None = None, service_overrides: dict | None = None
     services = {
         "words": WordService(), "grammar": GrammarService(),
         "notes": NoteService(), "user_data": UserDataService(),
+        "visitors": VisitorService(),
     }
     if service_overrides:
         services.update(service_overrides)
@@ -370,8 +385,9 @@ def create_app(config: dict | None = None, service_overrides: dict | None = None
     application.extensions["small_assistant"] = services
     application.extensions["request_log"] = RequestLogCoalescer(application.logger)
     application.jinja_env.globals["csrf_token"] = csrf_token
-    application.before_request(require_access)
     application.before_request(identify_device)
+    application.before_request(track_visit)
+    application.before_request(require_access)
     application.after_request(access_log)
     application.after_request(security_headers)
     for exception, handler in (
@@ -386,7 +402,7 @@ def create_app(config: dict | None = None, service_overrides: dict | None = None
     application.add_url_rule("/ping", view_func=ping, methods=["GET"])
     for route, (name, _title) in PAGES.items():
         application.add_url_rule(route, endpoint=f"page_{name}", view_func=page(route, name))
-    for blueprint in (catalog_bp, study_bp, tools_bp, reading_bp):
+    for blueprint in (catalog_bp, study_bp, tools_bp, reading_bp, visitors_bp):
         application.register_blueprint(blueprint)
     return application
 

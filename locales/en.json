@@ -1,4 +1,8 @@
 {
+  "visitors": {
+    "online": "Online now",
+    "unavailable": "Visitor tracking unavailable"
+  },
   "morse": {
     "title": "Kana Morse input",
     "result": "Your hiragana",

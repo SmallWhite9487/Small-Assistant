@@ -1,4 +1,8 @@
 {
+  "visitors": {
+    "online": "当前在线",
+    "unavailable": "访问统计暂时无法使用"
+  },
   "morse": {
     "title": "假名摩斯输入",
     "result": "输入的平假名",

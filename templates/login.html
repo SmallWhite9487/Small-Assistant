@@ -14,7 +14,7 @@
   <meta name="robots" content="noindex">
   <title>Sign in · Sumou Josyu</title>
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css', v=18) }}">
   <script>
     (function () {
       var saved = null;
@@ -61,5 +61,6 @@
     <button type="submit">Sign in</button>
   </form>
   {% include "_footer.html" %}
+  <script src="{{ url_for('static', filename='js/visitors.js', v=2) }}"></script>
 </body>
 </html>
