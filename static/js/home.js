@@ -8,10 +8,14 @@
     posFilter: null,
     aiSuggestions: [],
     aiSelected: new Set(),
+    aiWords: new Map(),
     aiPending: false,
     page: 0,
+    stats: { total: 0, added_today: 0, flagged: 0 },
+    filteredTotal: 0,
+    pages: 1,
+    duplicateTotal: 0,
   };
-  const PAGE_SIZE = 50;
   const AI_FIELDS = [
     ["word", "check.kanji_kana"],
     ["reading", "home.reading"],
@@ -25,58 +29,41 @@
   const $ = (id) => document.getElementById(id);
   const relatedWords = SA.createRelatedWords(
     $("word-related-results"), $("word-related-add"),
-    (added) => { state.words.push(...added); state.posFilter.setOptions(state.words); render(); },
+    () => { load(); },
   );
 
+  let loadSequence = 0;
   async function load() {
+    const sequence = ++loadSequence;
+    const params = new URLSearchParams({
+      view: "page", page: String(state.page + 1), query: state.query,
+      filter: state.filter, language: SA.language(), today: SA.todayISO(),
+    });
+    for (const tag of state.posFilter.tags) params.append("pos", tag);
     try {
-      const data = await SA.api("/api/words");
+      const data = await SA.api("/api/words?" + params);
+      if (sequence !== loadSequence) return;
       state.words = data.words;
-      state.posFilter.setOptions(state.words);
+      state.stats = data.stats;
+      state.filteredTotal = data.filtered_total;
+      state.duplicateTotal = data.duplicate_total;
+      state.page = data.page - 1;
+      state.pages = data.pages;
+      state.posFilter.setOptions(data.pos_options.map((tag) => ({ part_of_speech: tag })));
       render();
     } catch (error) {
-      SA.toast(error.message, "error");
+      if (sequence === loadSequence) SA.toast(error.message, "error");
     }
   }
 
   function refreshStats() {
-    const today = SA.todayISO();
-    $("stat-total").textContent = state.words.length;
-    $("stat-today").textContent = state.words.filter((item) => item.added_on === today).length;
-    const flaggedCount = state.words.filter((item) => item.check_ai === "True").length;
+    $("stat-total").textContent = state.stats.total;
+    $("stat-today").textContent = state.stats.added_today;
+    const flaggedCount = state.stats.flagged;
     $("stat-flagged").textContent = flaggedCount;
     $("home-flag-count").textContent = flaggedCount;
     $("check-flagged").disabled = flaggedCount === 0 || state.aiPending;
-    $("recheck-all").disabled = state.words.length === 0 || state.aiPending;
-  }
-
-  function duplicateKey(word, reading) {
-    const normalize = (value) => (value || "").normalize("NFKC").trim().toLowerCase();
-    return JSON.stringify([normalize(word), normalize(reading)]);
-  }
-
-  function duplicateWordCounts() {
-    const counts = new Map();
-    for (const word of state.words) {
-      const key = duplicateKey(word.word, word.reading);
-      if (key) counts.set(key, (counts.get(key) || 0) + 1);
-    }
-    return counts;
-  }
-
-  function visibleWords(duplicates) {
-    const query = state.query.trim().toLowerCase();
-    return state.words.filter((word) => {
-      if (state.filter === "flagged" && word.check_ai !== "True") return false;
-      if (state.filter === "duplicates" &&
-          (duplicates.get(duplicateKey(word.word, word.reading)) || 0) < 2) return false;
-      if (state.posFilter && !state.posFilter.matches(word)) return false;
-      if (!query) return true;
-      return [word.word, word.reading, word.meaning, SA.meaning(word, ""), word.part_of_speech, word.jlpt_level, word.added_on]
-        .join(" ")
-        .toLowerCase()
-        .includes(query);
-    });
+    $("recheck-all").disabled = state.stats.total === 0 || state.aiPending;
   }
 
   function icon(name) {
@@ -98,7 +85,7 @@
   }
 
   function aiChanged(suggestion) {
-    const word = state.words.find((item) => item.id === suggestion.id);
+    const word = state.aiWords.get(suggestion.id);
     return word && AI_FIELDS.some(([field]) => (word[field] || "") !== (suggestion[field] || ""));
   }
 
@@ -113,7 +100,7 @@
     const wrap = $("word-ai-results");
     wrap.replaceChildren();
     for (const suggestion of state.aiSuggestions) {
-      const word = state.words.find((item) => item.id === suggestion.id);
+      const word = state.aiWords.get(suggestion.id);
       if (!word) continue;
       const changed = aiChanged(suggestion);
       const card = document.createElement("article");
@@ -191,25 +178,24 @@
 
   async function checkWords(all) {
     if (state.aiPending) return;
-    const queue = all ? state.words.slice() : state.words.filter((word) => word.check_ai === "True");
-    if (queue.length === 0) {
-      SA.toast(SA.t("check.nothing_queued"));
-      return;
-    }
-
     state.aiPending = true;
     state.aiSuggestions = [];
     state.aiSelected.clear();
+    state.aiWords.clear();
     $("check-flagged-label").textContent = SA.t("check.checking");
-    $("word-ai-status").textContent = SA.t("check.checking_progress", {
-      completed: 0,
-      total: queue.length,
-    });
     $("word-ai-dialog").showModal();
     renderAiResults();
     refreshStats();
 
     try {
+      const queue = (await SA.api("/api/words?view=ids&filter=" + (all ? "all" : "flagged"))).words;
+      if (!queue.length) {
+        $("word-ai-status").textContent = SA.t("check.nothing_queued");
+        return;
+      }
+      $("word-ai-status").textContent = SA.t("check.checking_progress", {
+        completed: 0, total: queue.length,
+      });
       await relatedWords.reset();
       await SA.checkBatches(queue, {
         path: "/api/ai/check",
@@ -225,15 +211,16 @@
         },
         after(data) {
           const updated = new Map(data.words.map((word) => [word.id, word]));
-          for (const word of state.words) {
+          for (const word of data.originals) {
             if (updated.has(word.id)) Object.assign(word, updated.get(word.id));
+            state.aiWords.set(word.id, word);
           }
           state.aiSuggestions.push(...data.suggestions);
           for (const suggestion of data.suggestions) {
             if (aiChanged(suggestion)) state.aiSelected.add(suggestion.id);
           }
           relatedWords.collect(data.suggestions.map((suggestion) => {
-            const original = state.words.find((word) => word.id === suggestion.id);
+            const original = state.aiWords.get(suggestion.id);
             return { words: suggestion.related_words, source: original ? original.word : suggestion.word };
           }));
           refreshStats();
@@ -250,7 +237,7 @@
       state.aiPending = false;
       $("check-flagged-label").textContent = SA.t("home.check_flagged");
       refreshStats();
-      render();
+      await load();
       renderAiResults();
     }
   }
@@ -277,11 +264,11 @@
         body: { changes },
       });
       for (const updated of data.words) {
-        const word = state.words.find((item) => item.id === updated.id);
+        const word = state.aiWords.get(updated.id);
         if (word) Object.assign(word, updated);
       }
       state.aiSelected.clear();
-      render();
+      await load();
       renderAiResults();
       SA.toast(SA.t("check.applied_count", { count: data.words.length }));
     } catch (error) {
@@ -294,28 +281,24 @@
   function render() {
     const rows = $("word-rows");
     rows.replaceChildren();
-    const duplicates = duplicateWordCounts();
-    const duplicateRecords = Array.from(duplicates.values())
-      .filter((count) => count > 1)
-      .reduce((total, count) => total + count, 0);
+    const duplicateRecords = state.duplicateTotal;
     $("duplicate-count").textContent = duplicateRecords;
     const duplicateFilter = $("filter-group").querySelector('[data-filter="duplicates"]');
     duplicateFilter.setAttribute(
       "aria-label",
       SA.t("home.duplicate_filter_aria", { count: duplicateRecords }),
     );
-    const words = visibleWords(duplicates);
-    const pages = Math.max(1, Math.ceil(words.length / PAGE_SIZE));
-    state.page = Math.min(state.page, Math.max(0, pages - 1));
+    const words = state.words;
+    const pages = state.pages;
 
-    for (const word of words.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE)) {
+    for (const word of words) {
       const tr = document.createElement("tr");
       tr.dataset.id = word.id;
 
       const wordCell = document.createElement("td");
       wordCell.className = "w-word";
       wordCell.textContent = word.word;
-      const duplicateCount = duplicates.get(duplicateKey(word.word, word.reading)) || 0;
+      const duplicateCount = word.duplicate_count;
       if (duplicateCount > 1) {
         const badge = document.createElement("span");
         badge.className = "badge warn";
@@ -396,9 +379,9 @@
     }
 
     refreshStats();
-    $("table-count").textContent = words.length === state.words.length
-      ? SA.t("home.word_count", { count: state.words.length })
-      : SA.t("home.showing_count", { shown: words.length, total: state.words.length });
+    $("table-count").textContent = state.filteredTotal === state.stats.total
+      ? SA.t("home.word_count", { count: state.stats.total })
+      : SA.t("home.showing_count", { shown: state.filteredTotal, total: state.stats.total });
     $("word-pagination").hidden = pages <= 1;
     for (const suffix of ["", "-top"]) {
       $("word-page-prev" + suffix).disabled = state.page === 0;
@@ -411,7 +394,7 @@
     if (words.length === 0) {
       empty.hidden = false;
       scroll.hidden = true;
-      const total = state.words.length;
+      const total = state.stats.total;
       $("empty-title").textContent = total === 0 ? SA.t("home.no_words") : SA.t("home.no_matching");
       $("empty-copy").textContent = total === 0
         ? SA.t("home.no_words_help")
@@ -438,7 +421,7 @@
         body: { check_ai: next },
       });
       Object.assign(word, data.word);
-      refreshStats();
+      await load();
     } catch (error) {
       button.classList.toggle("on", !next);
       button.setAttribute("aria-checked", String(!next));
@@ -455,8 +438,7 @@
     if (!ok) return;
     try {
       await SA.api("/api/words/" + encodeURIComponent(word.id), { method: "DELETE" });
-      state.words = state.words.filter((item) => item.id !== word.id);
-      render();
+      await load();
       SA.toast(SA.t("home.deleted", { word: word.word }));
     } catch (error) {
       SA.toast(error.message, "error");
@@ -529,10 +511,12 @@
 
   /* ---- wiring ----------------------------------------------------------- */
 
+  const search = SA.debounce(load, 250);
   $("search").addEventListener("input", (event) => {
     state.query = event.target.value;
     state.page = 0;
-    render();
+    loadSequence += 1;
+    search();
   });
   for (const suffix of ["", "-top"]) {
     for (const [direction, offset] of [["prev", -1], ["next", 1]]) {
@@ -540,12 +524,12 @@
       button.addEventListener("click", () => {
         if (button.disabled) return;
         state.page += offset;
-        render();
+        load();
       });
     }
   }
 
-  state.posFilter = SATagFilter($("home-pos-filter"), () => { state.page = 0; render(); });
+  state.posFilter = SATagFilter($("home-pos-filter"), () => { state.page = 0; load(); });
 
   $("filter-group").addEventListener("click", (event) => {
     const button = event.target.closest("[data-filter]");
@@ -555,7 +539,7 @@
     for (const item of $("filter-group").querySelectorAll(".seg-btn")) {
       item.classList.toggle("active", item === button);
     }
-    render();
+    load();
   });
 
   $("check-flagged").addEventListener("click", () => checkWords(false));

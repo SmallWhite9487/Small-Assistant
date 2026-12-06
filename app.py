@@ -6,6 +6,7 @@ Run with ``python app.py`` or ``flask --app app run --debug``.
 from __future__ import annotations
 
 import hashlib
+import gzip
 import hmac
 import ipaddress
 import logging
@@ -32,6 +33,7 @@ from web_routes.catalog import bp as catalog_bp
 from web_routes.common import body
 from web_routes.study import bp as study_bp
 from web_routes.tools import bp as tools_bp
+from web_routes.tools import locale_revision
 from web_routes.reading import bp as reading_bp
 from web_routes.visitors import bp as visitors_bp
 from web_services.common import ApiError
@@ -170,7 +172,10 @@ def require_access():
             "and restart the server.",
             503,
         )
-    if request.endpoint in {"login", "static", "visitors.api_presence"} or session.get("authenticated"):
+    public_login_locale = (request.endpoint == "tools.api_locale"
+                           and request.method in {"GET", "HEAD"}
+                           and request.args.get("page") == "login")
+    if request.endpoint in {"login", "static", "visitors.api_presence"} or public_login_locale or session.get("authenticated"):
         return None
     if request.path.startswith("/api/"):
         return jsonify(error="Please sign in first."), 401
@@ -179,6 +184,8 @@ def require_access():
 
 def login():
     error = ""
+    error_key = ""
+    wait_minutes = 0
     next_url = request.values.get("next", "/")
     if not next_url.startswith("/") or next_url.startswith("//") or "\\" in next_url:
         next_url = "/"
@@ -187,20 +194,26 @@ def login():
         wait = locked_out(client)
         token_ok = hmac.compare_digest(request.form.get("csrf", ""), session.get("csrf", ""))
         if wait:
-            error = f"Too many attempts. Try again in {wait // 60 + 1} minute(s)."
+            wait_minutes = wait // 60 + 1
+            error = f"Too many attempts. Try again in {wait_minutes} minute(s)."
+            error_key = "locked"
         elif not token_ok:
             error = "The page expired. Please try again."
+            error_key = "expired"
         elif hmac.compare_digest(hash_key(request.form.get("key", "")), access_hash()):
             failed_logins.pop(client, None)
             session.clear()
             session.permanent = True
             session["authenticated"] = True
+            session["show_info_after_login"] = True
             return redirect(next_url)
         else:
             failed_logins.setdefault(client, []).append(time.time())
             current_app.logger.warning("Failed sign-in from %s", client)
             error = "Incorrect access key."
-    return render_template("login.html", error=error, next_url=next_url), (401 if error else 200)
+            error_key = "incorrect"
+    return render_template("login.html", error=error, error_key=error_key,
+                           wait_minutes=wait_minutes, next_url=next_url), (401 if error else 200)
 
 
 def logout():
@@ -302,6 +315,32 @@ def security_headers(response):
     return response
 
 
+def optimize_resources(response):
+    if request.endpoint == "static" and response.status_code in {200, 304}:
+        response.cache_control.public = True
+        response.cache_control.max_age = 300
+        response.cache_control.no_cache = None
+    elif (
+        request.endpoint in {"catalog.api_words", "catalog.api_grammar", "tools.api_locale"}
+        and request.method in {"GET", "HEAD"}
+        and response.status_code == 200
+    ):
+        body = response.get_data()
+        response.set_etag(hashlib.sha256(body).hexdigest(), weak=True)
+        response.cache_control.private = True
+        response.cache_control.no_cache = True
+        response.cache_control.must_revalidate = True
+        response.vary.add("Cookie")
+        response.vary.add("Accept-Encoding")
+        if len(body) >= 1024 and request.accept_encodings.best_match(["gzip", "identity"]) == "gzip":
+            compressed = gzip.compress(body, compresslevel=6, mtime=0)
+            if len(compressed) < len(body):
+                response.set_data(compressed)
+                response.headers["Content-Encoding"] = "gzip"
+        response.make_conditional(request)
+    return response
+
+
 def set_access_key() -> None:
     """Prompt for an access key and store only its SHA-256 hash in .env."""
     import getpass
@@ -385,11 +424,13 @@ def create_app(config: dict | None = None, service_overrides: dict | None = None
     application.extensions["small_assistant"] = services
     application.extensions["request_log"] = RequestLogCoalescer(application.logger)
     application.jinja_env.globals["csrf_token"] = csrf_token
+    application.jinja_env.globals["locale_revision"] = locale_revision
     application.before_request(identify_device)
     application.before_request(track_visit)
     application.before_request(require_access)
     application.after_request(access_log)
     application.after_request(security_headers)
+    application.after_request(optimize_resources)
     for exception, handler in (
         (ApiError, handle_api_error), (VocabularyDataError, handle_vocabulary_data_error),
         (AIServiceError, handle_ai_error),

@@ -101,7 +101,7 @@
         existing = new Map();
         suggested = new Map();
         render();
-        const data = await SA.api("/api/words");
+        const data = await SA.api("/api/words?view=spellings");
         for (const word of data.words) remember(existing, word);
       },
       collect(suggestions) {

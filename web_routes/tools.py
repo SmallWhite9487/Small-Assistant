@@ -1,7 +1,10 @@
+import hashlib
 from pathlib import Path
 
 from flask import Blueprint, current_app as app, jsonify, render_template, request
+from markdown_it import MarkdownIt
 
+from modules.data_paths import DATA_DIR
 from web_services.ai import AIChecker
 from web_services.common import ApiError
 from web_services.composition import used_words
@@ -10,7 +13,42 @@ from .common import body, notes, words
 
 
 LOCALES_DIR = Path(__file__).resolve().parent.parent / "locales"
+UPDATE_LOG = DATA_DIR / "Update_Log.md"
+UPDATE_MARKDOWN = MarkdownIt("commonmark", {"html": False})
 bp = Blueprint("tools", __name__)
+
+SHARED_LOCALE_GROUPS = {
+    "visitors", "morse", "site_info", "meta", "app", "aria", "nav", "language", "theme",
+    "common", "dialog", "profile", "error", "word", "filter",
+}
+PAGE_LOCALE_GROUPS = {
+    "login": {"login", "visitors", "error"},
+    "shared": set(),
+    "home": {"home", "check", "related", "review"},
+    "grammar": {"home", "grammar", "check", "related"},
+    "grammar_review": {"home", "grammar", "review", "rating"},
+    "review": {"home", "review", "rating"},
+    "revision": {"revision", "review", "rating", "reading", "stats"},
+    "counter_quiz": {"counter_quiz", "mini_tests", "verb_quiz", "revision"},
+    "composition": {"home", "ai", "composition", "grammar", "reading"},
+    "reading": {"reading", "grammar"},
+    "notes": {"notes", "note_ai", "drawing", "reading"},
+    "conjugation": {"conjugation", "overview", "review"},
+    "conjugation_overview": {"home", "conjugation", "overview", "review", "reading"},
+    "stats": {"stats", "rating"},
+    "easter_egg_kuchinashi": set(),
+}
+
+
+def locale_revision() -> str:
+    digest = hashlib.sha256()
+    digest.update(repr((sorted(SHARED_LOCALE_GROUPS), [
+        (page, sorted(groups)) for page, groups in sorted(PAGE_LOCALE_GROUPS.items())
+    ], "home.translation_missing")).encode("utf-8"))
+    for path in sorted(LOCALES_DIR.glob("*.json")):
+        digest.update(path.name.encode("utf-8"))
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:20]
 
 
 @bp.get("/easter-eggs/kuchinashi")
@@ -20,6 +58,15 @@ def kuchinashi():
         page="easter_egg_kuchinashi",
         page_title="クチナシの木が朽ちる前に",
     )
+
+
+@bp.get("/api/update-log")
+def api_update_log():
+    try:
+        markdown = UPDATE_LOG.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as error:
+        raise ApiError("Could not load the update log.", 500) from error
+    return jsonify(html=UPDATE_MARKDOWN.render(markdown))
 
 
 def _locale_translations(data: object, dev: bool, prefix: str = "") -> dict[str, object]:
@@ -45,7 +92,24 @@ def api_locale(language: str):
             data = app.json.loads(file.read())
     except (OSError, ValueError) as error:
         raise ApiError(f"Could not load language resources: {error}", 500) from error
-    return jsonify(translations=_locale_translations(data, language == "dev"))
+    translations = _locale_translations(data, language == "dev")
+    page = request.args.get("page")
+    if page is not None:
+        if page not in PAGE_LOCALE_GROUPS:
+            raise ApiError("Unknown language resource page.", 400)
+        if page == "login":
+            translations = {key: value for key, value in translations.items()
+                            if key in PAGE_LOCALE_GROUPS[page]}
+        else:
+            groups = SHARED_LOCALE_GROUPS | PAGE_LOCALE_GROUPS[page]
+            home = translations.get("home")
+            if not isinstance(home, dict) or not isinstance(home.get("translation_missing"), str):
+                raise ApiError("Language resources are invalid.", 500)
+            shared_home = home["translation_missing"]
+            translations = {key: value for key, value in translations.items() if key in groups}
+            if "home" not in translations:
+                translations["home"] = {"translation_missing": shared_home}
+    return jsonify(translations=translations)
 
 
 @bp.post("/api/ai/composition")

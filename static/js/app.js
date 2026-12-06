@@ -4,6 +4,8 @@
 
   const SA = {};
   let translations = {};
+  const localeRevision = document.querySelector('meta[name="locale-revision"]').content;
+  const localePage = document.querySelector('meta[name="locale-page"]')?.content;
   function initialLanguage() {
     try {
       const saved = localStorage.getItem("sa-language");
@@ -79,12 +81,41 @@
     return data;
   };
   SA.loadTranslations = async function () {
-    const data = await SA.api("/api/locales/" + encodeURIComponent(language));
+    const cacheKey = "sa-locale-" + language + (localePage ? "-" + localePage : "");
+    try {
+      const saved = JSON.parse(localStorage.getItem(cacheKey));
+      if (saved && saved.revision === localeRevision && saved.translations &&
+          typeof saved.translations === "object" && !Array.isArray(saved.translations)) {
+        translations = saved.translations;
+        SA.applyLanguage();
+        return;
+      }
+    } catch (error) {
+      console.warn("Unable to read cached interface translations.", error);
+    }
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
+    let data;
+    try {
+      const path = "/api/locales/" + encodeURIComponent(language)
+        + (localePage ? "?page=" + encodeURIComponent(localePage) : "");
+      data = await SA.api(path, { signal: controller.signal });
+    } finally {
+      window.clearTimeout(timeout);
+    }
     translations = data.translations;
+    try {
+      localStorage.setItem(cacheKey, JSON.stringify({ revision: localeRevision, translations }));
+    } catch (error) {
+      console.warn("Unable to cache interface translations.", error);
+    }
     SA.applyLanguage();
   };
   SA.ready = SA.loadTranslations().catch((error) => {
     console.warn("Unable to load interface translations.", error);
+    SA.toast("Unable to load interface translations. Please reload.", "error");
+  }).finally(() => {
+    document.documentElement.classList.remove("i18n-loading");
   });
 
   SA.toast = function (message, type) {
@@ -204,7 +235,7 @@
       applyTheme(next);
       try { localStorage.setItem("sa-theme", next); } catch (error) { /* ignore */ }
     });
-    applyTheme(currentTheme());
+    SA.ready.then(() => applyTheme(currentTheme()));
   }
 
   const languageSelect = document.getElementById("language-select");
@@ -213,11 +244,9 @@
     languageSelect.addEventListener("change", () => {
       language = languageSelect.value;
       try { localStorage.setItem("sa-language", language); } catch (error) { /* ignore */ }
-      SA.loadTranslations().catch((error) => SA.toast(SA.t("error.language_load", { message: error.message }), "error"));
       window.location.reload();
     });
   }
-  SA.applyLanguage();
 
   /* ---- mobile navigation ------------------------------------------------ */
 
@@ -284,6 +313,12 @@
             button.addEventListener("click", () => chooseProfile("/api/profiles/select", name));
             list.append(button);
           });
+        }
+        await SA.ready;
+        await new Promise((resolve) => window.setTimeout(resolve, 0));
+        const infoDialog = document.getElementById("info-panel");
+        while (infoDialog && infoDialog.open) {
+          await new Promise((resolve) => infoDialog.addEventListener("close", resolve, { once: true }));
         }
         profileDialog.showModal();
         nameInput.focus();

@@ -141,8 +141,27 @@ a { color: inherit; text-decoration: none; }
   cursor: pointer;
   touch-action: manipulation;
 }
-.morse-toggle svg { width: 24px; height: 24px; }
+.morse-toggle span { font: 600 26px/1 Georgia, serif; }
 .morse-toggle:hover { border-color: var(--accent); }
+.info-dialog[open] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
+.info-dialog .info-panel { display: flex; flex-direction: column; width: min(680px, calc(100vw - 32px), calc((100dvh - 120px) * 1.333333)); aspect-ratio: 4 / 3; overflow: hidden; }
+.info-modal-toggle { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+.info-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.info-header h2 { font-size: 19px; }
+.info-content { flex: 1; min-height: 0; margin-top: 16px; padding-right: 8px; overflow-y: scroll; overflow-wrap: anywhere; overscroll-behavior: contain; }
+.info-content img { max-width: 100%; height: auto; }
 .morse-panel {
   position: absolute;
   right: 0;

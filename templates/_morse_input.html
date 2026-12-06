@@ -1,4 +1,14 @@
 <div class="morse-widget" id="morse-widget">
+  <dialog class="dialog info-dialog" id="info-panel" aria-labelledby="info-title" data-auto-open="{{ 'true' if session.pop('show_info_after_login', false) else 'false' }}">
+    <div class="dialog-card info-panel">
+      <div class="info-header">
+        <h2 id="info-title" data-i18n="site_info.updates">Updates</h2>
+        <button class="icon-btn" id="info-close" type="button" aria-label="Close" data-i18n-aria-label="common.close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="info-content md" id="info-content" role="region" aria-labelledby="info-title" tabindex="0"></div>
+    </div>
+    <button class="morse-toggle info-modal-toggle" id="info-toggle" type="button" aria-controls="info-panel" aria-expanded="true" aria-label="Information" data-i18n-aria-label="site_info.title"><span aria-hidden="true">i</span></button>
+  </dialog>
   <section class="morse-panel" id="morse-panel" aria-labelledby="morse-title" hidden>
     <h2 class="sr-only" id="morse-title" data-i18n="morse.title">Kana Morse</h2>
     <div class="morse-display">
@@ -26,13 +36,7 @@
       <button class="btn ghost small" id="morse-copy" type="button" data-i18n-aria-label="morse.copy" aria-label="Copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
     </div>
   </section>
-  <button class="morse-toggle" id="morse-toggle" type="button" aria-controls="morse-panel" aria-expanded="false" aria-label="Kana Morse input" data-i18n-aria-label="morse.title">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <g fill="currentColor">
-        <circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/>
-        <circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>
-        <circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/>
-      </g>
-    </svg>
+  <button class="morse-toggle" id="morse-toggle" type="button" aria-controls="info-panel morse-panel" aria-expanded="false" aria-label="Information" data-i18n-aria-label="site_info.title">
+    <span aria-hidden="true">i</span>
   </button>
 </div>

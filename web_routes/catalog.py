@@ -1,6 +1,8 @@
 from datetime import date
+from collections import Counter
+import unicodedata
 
-from flask import Blueprint, jsonify
+from flask import Blueprint, jsonify, request
 
 from modules.ai_service import AIService
 from web_services.ai import AIChecker
@@ -10,18 +12,81 @@ from .common import body, grammar, words
 
 bp = Blueprint("catalog", __name__)
 
+MEANING_KEYS = {
+    "en": "en-us", "dev": "en-us", "zh-TW": "zh-tw", "zh-CN": "zh-cn",
+    "ko": "ko", "ja": "jp", "ja-Hani": "jp",
+}
+
+
+def _duplicate_key(item):
+    return tuple(unicodedata.normalize("NFKC", item.get(field, "")).strip().lower()
+                 for field in ("word", "reading"))
+
 
 @bp.get("/api/words")
 def api_words():
     items = words.all()
-    today = date.today().isoformat()
+    today = request.args.get("today", date.today().isoformat())
+    try:
+        date.fromisoformat(today)
+    except ValueError as error:
+        raise ApiError("Invalid date.") from error
+    stats = {
+        "total": len(items),
+        "added_today": sum(1 for item in items if item["added_on"] == today),
+        "flagged": sum(1 for item in items if item["check_ai"] == "True"),
+    }
+    view = request.args.get("view")
+    if view not in {None, "ids", "spellings", "page"}:
+        raise ApiError("Invalid word view.")
+    if view == "ids":
+        selected = request.args.get("filter", "all")
+        if selected not in {"all", "flagged"}:
+            raise ApiError("Invalid word filter.")
+        return jsonify(words=[{"id": item["id"]} for item in items
+                              if selected == "all" or item["check_ai"] == "True"])
+    if view == "spellings":
+        return jsonify(words=[{"word": item["word"], "reading": item["reading"]} for item in items])
+    if view == "page":
+        page = request.args.get("page", "1")
+        language = request.args.get("language", "en")
+        selected = request.args.get("filter", "all")
+        query = request.args.get("query", "").strip().lower()
+        tags = request.args.getlist("pos")
+        if (not page.isascii() or not page.isdigit() or len(page) > 6 or int(page) < 1
+                or language not in MEANING_KEYS or selected not in {"all", "flagged", "duplicates"}
+                or len(query) > 500 or len(tags) > 100):
+            raise ApiError("Invalid word page request.")
+        tags = {tag.strip().lower() for tag in tags}
+        duplicates = Counter(_duplicate_key(item) for item in items)
+        options = sorted({item.get("part_of_speech", "").strip().lower() for item in items} - {""})
+
+        def matches(item):
+            if selected == "flagged" and item["check_ai"] != "True":
+                return False
+            if selected == "duplicates" and duplicates[_duplicate_key(item)] < 2:
+                return False
+            if tags and item.get("part_of_speech", "").strip().lower() not in tags:
+                return False
+            translated = item.get("meanings", {}).get(MEANING_KEYS[language], "")
+            if not translated and language in {"en", "dev"}:
+                translated = item.get("meaning", "")
+            searchable = " ".join(item.get(field, "") for field in ("word", "reading", "meaning"))
+            searchable += " " + translated + " " + " ".join(
+                item.get(field, "") for field in ("part_of_speech", "jlpt_level", "added_on"))
+            return not query or query in searchable.lower()
+
+        filtered = [item for item in items if matches(item)]
+        pages = max(1, (len(filtered) + 49) // 50)
+        current = min(int(page), pages)
+        result = [{**item, "duplicate_count": duplicates[_duplicate_key(item)]}
+                  for item in filtered[(current - 1) * 50:current * 50]]
+        return jsonify(words=result, stats=stats, filtered_total=len(filtered), page=current,
+                       pages=pages, pos_options=options,
+                       duplicate_total=sum(count for count in duplicates.values() if count > 1))
     return jsonify(
         words=items,
-        stats={
-            "total": len(items),
-            "added_today": sum(1 for item in items if item["added_on"] == today),
-            "flagged": sum(1 for item in items if item["check_ai"] == "True"),
-        },
+        stats=stats,
     )
 
 
@@ -182,4 +247,5 @@ def api_ai_check():
     known = {item["id"] for item in words.all()}
     suggestions = [item for item in suggestions if item["id"] in known]
     updated = words.finish_ai_check(suggestions, snapshot)
-    return jsonify(suggestions=suggestions, checked=len(suggestions), words=updated)
+    return jsonify(suggestions=suggestions, checked=len(suggestions), words=updated,
+                   originals=queued)

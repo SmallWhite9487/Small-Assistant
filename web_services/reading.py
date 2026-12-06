@@ -98,7 +98,7 @@ def _settings(data: dict) -> dict:
     topic = data.get("topic", "")
     if not isinstance(topic, str) or len(topic) > 200:
         raise ApiError("The topic must be at most 200 characters.")
-    adjust = data.get("adjust", False)
+    adjust = data.get("adjust", True)
     if type(adjust) is not bool:
         raise ApiError("Invalid shortage adjustment.")
     language = data.get("language", "en")

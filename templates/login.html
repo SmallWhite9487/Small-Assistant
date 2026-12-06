@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="locale-revision" content="{{ locale_revision() }}">
+  <meta name="locale-page" content="login">
+  <script>
+    document.documentElement.classList.add("i18n-loading");
+    window.setTimeout(function () {
+      if (!window.SA) document.documentElement.classList.remove("i18n-loading");
+    }, 8000);
+  </script>
+  <style>html.i18n-loading body { visibility: hidden; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f3f6f1">
   <meta name="mobile-web-app-capable" content="yes">
@@ -12,9 +21,9 @@
   <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-180.png') }}">
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex">
-  <title>Sign in · Sumou Josyu</title>
+  <title data-i18n="login.title">Sign in · Sumou Josyu</title>
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css', v=18) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css', v=21) }}">
   <script>
     (function () {
       var saved = null;
@@ -53,14 +62,22 @@
   <form class="login-card" method="post" action="{{ url_for('login') }}" autocomplete="off">
     <span class="brand-mark">助</span>
     <h1>Sumou Josyu</h1>
-    <p>Enter the website password to open your learning space.</p>
+    <p data-i18n="login.description">Enter the website password to open your learning space.</p>
     <input type="hidden" name="csrf" value="{{ csrf_token() }}">
     <input type="hidden" name="next" value="{{ next_url }}">
-    <input type="password" name="key" placeholder="Website password" autofocus required aria-label="Website password">
-    {% if error %}<div class="login-error" role="alert">{{ error }}</div>{% endif %}
-    <button type="submit">Sign in</button>
+    <input type="password" name="key" placeholder="Website password" autofocus required aria-label="Website password" data-i18n-placeholder="login.password" data-i18n-aria-label="login.password">
+    {% if error %}<div class="login-error" id="login-error" role="alert" data-error-key="login.{{ error_key }}" data-minutes="{{ wait_minutes }}">{{ error }}</div>{% endif %}
+    <button type="submit" data-i18n="login.submit">Sign in</button>
   </form>
   {% include "_footer.html" %}
+  <script src="{{ url_for('static', filename='js/app.js', v=9) }}"></script>
+  <script>
+    var loginError = document.getElementById("login-error");
+    if (loginError) window.SA.ready.then(function () {
+      var translated = window.SA.t(loginError.dataset.errorKey, { minutes: loginError.dataset.minutes });
+      if (translated !== loginError.dataset.errorKey || window.SA.language() === "dev") loginError.textContent = translated;
+    });
+  </script>
   <script src="{{ url_for('static', filename='js/visitors.js', v=2) }}"></script>
 </body>
 </html>

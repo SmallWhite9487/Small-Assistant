@@ -244,3 +244,7 @@ tests/*
 !tests/test_morse_input.js
 !tests/test_visitors.py
 !tests/test_visitors.js
+!tests/test_network.py
+!tests/test_locales_cache.js
+!tests/test_reading.js
+!tests/test_info.js

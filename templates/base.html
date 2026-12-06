@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="locale-revision" content="{{ locale_revision() }}">
+  <meta name="locale-page" content="{{ page or 'shared' }}">
+  <script>
+    document.documentElement.classList.add("i18n-loading");
+    window.setTimeout(function () {
+      if (!window.SA) document.documentElement.classList.remove("i18n-loading");
+    }, 8000);
+  </script>
+  <style>html.i18n-loading body { visibility: hidden; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f3f6f1">
   <meta name="mobile-web-app-capable" content="yes">
@@ -15,7 +24,7 @@
   <title>{% if page_title %}{{ page_title }} · {% endif %}Sumou Josyu</title>
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css', v=18) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css', v=21) }}">
   <script>
     (function () {
       var saved = null;
@@ -182,8 +191,8 @@
     </div>
   </dialog>
 
-  <script src="{{ url_for('static', filename='js/app.js', v=5) }}"></script>
-  <script src="{{ url_for('static', filename='js/morse_input.js', v=4) }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js', v=9) }}"></script>
+  <script src="{{ url_for('static', filename='js/morse_input.js', v=9) }}"></script>
   <script src="{{ url_for('static', filename='js/study_helpers.js', v=3) }}"></script>
   <script src="{{ url_for('static', filename='js/visitors.js', v=2) }}"></script>
   <script src="{{ url_for('static', filename='js/tag_filter.js', v=2) }}"></script>

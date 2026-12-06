@@ -27,6 +27,10 @@
   ]);
   const panel = document.getElementById("morse-panel");
   const toggle = document.getElementById("morse-toggle");
+  const infoPanel = document.getElementById("info-panel");
+  const infoToggle = document.getElementById("info-toggle");
+  const infoContent = document.getElementById("info-content");
+  let infoRequest = 0;
   const field = document.getElementById("morse-text");
   const codeOutput = document.getElementById("morse-code");
   const status = document.getElementById("morse-status");
@@ -39,6 +43,8 @@
   let statusKey = "";
   let composing = false;
   let navigating = false;
+  let infoClicks = 0;
+  let infoClickTimer = 0;
 
   const grid = document.getElementById("morse-chart-grid");
   [...rows, [["゛", ".."]]].forEach((row) => {
@@ -157,13 +163,75 @@
   function showPanel(open, returnFocus = false) {
     if (!open) settle();
     panel.hidden = !open;
-    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-expanded", String(open || infoPanel.open));
     if (!open) showChart(false);
     if (open) document.getElementById("morse-dot").focus();
     else if (returnFocus) toggle.focus();
   }
 
-  toggle.addEventListener("click", () => showPanel(panel.hidden));
+  function showInfo(open, returnFocus = false) {
+    if (open && !infoPanel.open) {
+      infoPanel.showModal();
+      loadUpdates();
+    }
+    else if (!open && infoPanel.open) infoPanel.close();
+    toggle.setAttribute("aria-expanded", String(open || !panel.hidden));
+    if (!open) {
+      try {
+        window.sessionStorage.removeItem("sa-show-info-after-login");
+      } catch (error) {
+        console.warn("Could not clear the pending information panel.", error);
+      }
+    }
+    if (!open && returnFocus) toggle.focus();
+  }
+
+  async function loadUpdates() {
+    const request = ++infoRequest;
+    infoContent.textContent = SA.t("site_info.loading");
+    try {
+      const data = await SA.api("/api/update-log");
+      if (request !== infoRequest) return;
+      if (typeof data.html !== "string") throw new Error(SA.t("error.unexpected_response"));
+      if (data.html.trim()) infoContent.innerHTML = data.html;
+      else infoContent.textContent = SA.t("site_info.empty");
+    } catch (error) {
+      if (request !== infoRequest) return;
+      infoContent.textContent = SA.t("site_info.load_error");
+      SA.toast(error.message, "error");
+    }
+  }
+
+  function resetInfoClicks() {
+    infoClicks = 0;
+    window.clearTimeout(infoClickTimer);
+  }
+
+  function activateInfo() {
+    infoClicks += 1;
+    window.clearTimeout(infoClickTimer);
+    if (infoClicks === 5) {
+      resetInfoClicks();
+      showInfo(false);
+      showPanel(true);
+    } else {
+      if (!panel.hidden) showPanel(false);
+      showInfo(true);
+      infoToggle.focus();
+      infoClickTimer = window.setTimeout(resetInfoClicks, 5000);
+    }
+  }
+  toggle.addEventListener("click", activateInfo);
+  infoToggle.addEventListener("click", activateInfo);
+  document.getElementById("info-close").addEventListener("click", () => {
+    resetInfoClicks();
+    showInfo(false, true);
+  });
+  infoPanel.addEventListener("close", () => {
+    if (infoPanel.open) return;
+    resetInfoClicks();
+    showInfo(false);
+  });
   field.addEventListener("input", readInput);
   field.addEventListener("compositionstart", () => {
     composing = true;
@@ -203,9 +271,20 @@
     if (!reference.contains(event.relatedTarget)) showChart(false);
   });
   document.addEventListener("click", (event) => {
-    if (!panel.hidden && !root.contains(event.target)) showPanel(false);
+    if (!toggle.contains(event.target) && !infoToggle.contains(event.target)) resetInfoClicks();
+    if (event.target === infoPanel) showInfo(false, true);
+    if (!root.contains(event.target)) {
+      if (!panel.hidden) showPanel(false);
+      if (infoPanel.open) showInfo(false);
+    }
   });
   root.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && infoPanel.open) {
+      event.preventDefault();
+      resetInfoClicks();
+      showInfo(false, true);
+      return;
+    }
     if (panel.hidden || event.ctrlKey || event.metaKey || event.altKey ||
         composing || event.isComposing || event.keyCode === 229) return;
     if (event.key === "Escape") {
@@ -225,6 +304,16 @@
       backspace();
     }
   });
-  SA.ready.then(() => render(statusKey));
+  SA.ready.then(() => {
+    render(statusKey);
+    let autoOpen = infoPanel.dataset.autoOpen === "true";
+    try {
+      if (autoOpen) window.sessionStorage.setItem("sa-show-info-after-login", "1");
+      else autoOpen = window.sessionStorage.getItem("sa-show-info-after-login") === "1";
+    } catch (error) {
+      console.warn("Could not restore the pending information panel.", error);
+    }
+    if (autoOpen) showInfo(true);
+  });
   render();
 })();

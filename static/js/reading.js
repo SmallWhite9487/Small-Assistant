@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
   const COUNTS = { N5: 5, N4: 10, N3: 15, N2: 20, N1: 25 };
   const $ = (id) => document.getElementById(id);
   const state = {
@@ -21,62 +20,40 @@
       level: $("reading-level").value,
       word_count: Number(inputs[0].value), grammar_count: Number(inputs[1].value),
       question_count: Number(inputs[2].value), topic: $("reading-topic").value.trim(),
-      adjust: $("reading-adjust").checked, provider: "online", language: SA.language(),
+      adjust: true, provider: "online", language: SA.language(),
     };
   }
 
   function setBusy(busy) {
     state.busy = busy;
     for (const id of ["reading-level", "reading-word-count", "reading-grammar-count",
-      "reading-question-count", "reading-topic", "reading-adjust"]) $(id).disabled = busy;
+      "reading-question-count", "reading-topic"]) $(id).disabled = busy;
     $("reading-draw").disabled = busy || !state.preview || !state.preview.words.possible || !state.preview.grammar.possible;
     for (const id of ["reading-generate", "reading-submit", "reading-retake", "reading-filter"]) $(id).disabled = busy;
     for (const button of $("reading-history").querySelectorAll("button")) button.disabled = busy;
     for (const input of $("reading-questions").querySelectorAll("input")) input.disabled = busy || Boolean(state.current && state.current.finished);
   }
 
-  function renderPreview(data) {
-    const wrap = $("reading-preview");
-    wrap.replaceChildren();
-    for (const [key, label] of [["words", "reading.words"], ["grammar", "reading.grammar"]]) {
-      const plan = data[key];
-      const row = document.createElement("div");
-      row.className = "reading-preview-row" + (Object.values(plan.shortage).some(Boolean) ? " short" : "");
-      const heading = document.createElement("strong");
-      heading.textContent = SA.t(label) + (plan.adjusted ? " · " + SA.t("reading.adjusted") : "");
-      const details = LEVELS.filter((level) => plan.requested[level] || plan.actual[level])
-        .map((level) => SA.t("reading.quota", {
-          level, requested: plan.requested[level], actual: plan.actual[level], available: plan.available[level],
-        }));
-      const text = document.createElement("span");
-      text.textContent = details.length ? details.join(" · ") : SA.t("reading.none");
-      row.append(heading, text);
-      wrap.append(row);
-    }
-    if (!data.words.possible || !data.grammar.possible) {
-      const warning = document.createElement("p");
-      warning.className = "comp-status error";
-      warning.textContent = SA.t("reading.shortage");
-      wrap.append(warning);
-    }
+  function previewError(message) {
+    $("reading-preview").textContent = message;
+    $("reading-preview").hidden = !message;
   }
 
   async function loadPreview(revision) {
     const data = settings();
     if (!data) {
-      $("reading-preview").textContent = SA.t("reading.invalid_settings");
+      previewError(SA.t("reading.invalid_settings"));
       return;
     }
     try {
       const result = await SA.api("/api/reading/preview", { method: "POST", body: data });
       if (revision !== state.previewRevision) return;
       state.preview = result;
-      renderPreview(result);
+      previewError(result.words.possible && result.grammar.possible ? "" : SA.t("reading.shortage"));
       setBusy(state.busy);
     } catch (error) {
       if (revision !== state.previewRevision) return;
-      $("reading-preview").textContent = error.message;
-      status(error.message, true);
+      previewError(error.message);
     }
   }
 
@@ -85,7 +62,7 @@
     const revision = ++state.previewRevision;
     state.preview = null;
     $("reading-draw").disabled = true;
-    $("reading-preview").textContent = SA.t("reading.calculating");
+    previewError("");
     previewLater(revision);
   }
 
@@ -360,7 +337,6 @@
   for (const id of ["reading-word-count", "reading-grammar-count", "reading-question-count", "reading-topic"]) {
     $(id).addEventListener("input", refreshPreview);
   }
-  $("reading-adjust").addEventListener("change", refreshPreview);
   $("reading-filter").addEventListener("change", renderHistory);
   $("reading-draw").addEventListener("click", draw);
   $("reading-generate").addEventListener("click", generate);

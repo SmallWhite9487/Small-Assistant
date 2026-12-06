@@ -34,11 +34,7 @@
           <input class="input" id="reading-topic" type="text" maxlength="200" data-i18n-placeholder="reading.topic_placeholder" placeholder="Leave blank for AI to choose">
         </label>
       </div>
-      <label class="reading-adjust"><input id="reading-adjust" type="checkbox">
-        <span data-i18n="reading.adjust">Allow changing the distribution when an eligible level is short.</span>
-      </label>
-      <p class="hint" data-i18n="reading.privacy">The references and article are sent to the online AI service. Results may contain errors.</p>
-      <div class="reading-preview" id="reading-preview" aria-live="polite"></div>
+      <p class="comp-status error" id="reading-preview" role="status" hidden></p>
       <button class="btn primary" id="reading-draw" type="button" disabled data-i18n="reading.draw">Draw references</button>
     </section>
     <p class="comp-status" id="reading-status" role="status"></p>
@@ -79,5 +75,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/reading.js', v=2) }}"></script>
+<script src="{{ url_for('static', filename='js/reading.js', v=3) }}"></script>
 {% endblock %}
