@@ -291,7 +291,9 @@ def track_visit():
     if request.endpoint == "static":
         return
     try:
-        current_app.extensions["small_assistant"]["visitors"].record(g.device_code, request.remote_addr)
+        visitors = current_app.extensions["small_assistant"]["visitors"]
+        visitors.record(g.device_code, request.remote_addr)
+        g.visitor_online = visitors.summary()["online"]
     except ApiError as error:
         g.visitor_error = error
         current_app.logger.error("Visitor tracking failed: %s", error.message, exc_info=True)
@@ -312,6 +314,10 @@ def security_headers(response):
     response.headers.setdefault("X-Frame-Options", "DENY")
     if request.endpoint != "static":
         response.headers.setdefault("Cache-Control", "no-store")
+        if not hasattr(g, "visitor_error") and hasattr(g, "visitor_online"):
+            response.headers["X-SA-Online"] = str(
+                current_app.extensions["small_assistant"]["visitors"].summary()["online"]
+            )
     return response
 
 

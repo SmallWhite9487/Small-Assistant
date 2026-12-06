@@ -70,7 +70,8 @@
     <button type="submit" data-i18n="login.submit">Sign in</button>
   </form>
   {% include "_footer.html" %}
-  <script src="{{ url_for('static', filename='js/app.js', v=9) }}"></script>
+  <script src="{{ url_for('static', filename='js/visitors.js', v=3) }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js', v=10) }}"></script>
   <script>
     var loginError = document.getElementById("login-error");
     if (loginError) window.SA.ready.then(function () {
@@ -78,6 +79,5 @@
       if (translated !== loginError.dataset.errorKey || window.SA.language() === "dev") loginError.textContent = translated;
     });
   </script>
-  <script src="{{ url_for('static', filename='js/visitors.js', v=2) }}"></script>
 </body>
 </html>

@@ -65,6 +65,10 @@
     } catch (error) {
       throw new Error(SA.t("error.server_unreachable"));
     }
+    const online = response.headers.get("X-SA-Online");
+    if (online !== null && /^\d+$/.test(online)) {
+      window.dispatchEvent(new CustomEvent("sa:visitor-response", { detail: Number(online) }));
+    }
     const type = response.headers.get("content-type") || "";
     let data = null;
     if (type.includes("application/json")) {

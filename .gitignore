@@ -234,6 +234,8 @@ Data/Articles/*
 !Data/Articles/.gitkeep
 weights.csv
 tests/*
+!tests/test_presence.py
+!tests/test_presence.js
 !tests/test_revision.js
 !tests/test_verb_quiz.js
 !tests/test_word_meanings.py
@@ -248,3 +250,4 @@ tests/*
 !tests/test_locales_cache.js
 !tests/test_reading.js
 !tests/test_info.js
+!tests/test_info.py

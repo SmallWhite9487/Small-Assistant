@@ -190,7 +190,7 @@
     const request = ++infoRequest;
     infoContent.textContent = SA.t("site_info.loading");
     try {
-      const data = await SA.api("/api/update-log");
+      const data = await SA.api("/api/update-log?language=" + encodeURIComponent(SA.language()));
       if (request !== infoRequest) return;
       if (typeof data.html !== "string") throw new Error(SA.t("error.unexpected_response"));
       if (data.html.trim()) infoContent.innerHTML = data.html;

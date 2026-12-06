@@ -1,4 +1,5 @@
 import hashlib
+import re
 from pathlib import Path
 
 from flask import Blueprint, current_app as app, jsonify, render_template, request
@@ -15,6 +16,11 @@ from .common import body, notes, words
 LOCALES_DIR = Path(__file__).resolve().parent.parent / "locales"
 UPDATE_LOG = DATA_DIR / "Update_Log.md"
 UPDATE_MARKDOWN = MarkdownIt("commonmark", {"html": False})
+LANGUAGES = {"en", "zh-TW", "zh-CN", "ko", "ja", "ja-Hani", "dev"}
+UPDATE_LANGUAGE_LINE = re.compile(
+    r"^(?P<prefix> {0,3}(?:>[ \t]? {0,3})*)"
+    r"\[(?P<language>zh-TW|zh-CN|ja-Hani|en|ja|ko)\](?=[ \t]|\r?$)[ \t]?"
+)
 bp = Blueprint("tools", __name__)
 
 SHARED_LOCALE_GROUPS = {
@@ -62,11 +68,31 @@ def kuchinashi():
 
 @bp.get("/api/update-log")
 def api_update_log():
+    language = request.args.get("language")
+    if language is not None and language not in LANGUAGES:
+        raise ApiError("Unsupported language.", 400)
     try:
         markdown = UPDATE_LOG.read_text(encoding="utf-8")
     except (OSError, UnicodeError) as error:
         raise ApiError("Could not load the update log.", 500) from error
+    if language is not None:
+        markdown = _filter_update_languages(markdown, "en" if language == "dev" else language)
     return jsonify(html=UPDATE_MARKDOWN.render(markdown))
+
+
+def _filter_update_languages(markdown: str, language: str) -> str:
+    protected = set()
+    for token in UPDATE_MARKDOWN.parse(markdown):
+        if token.type in {"fence", "code_block"} and token.map is not None:
+            protected.update(range(*token.map))
+    lines = []
+    for index, line in enumerate(markdown.splitlines(keepends=True)):
+        match = UPDATE_LANGUAGE_LINE.match(line) if index not in protected else None
+        if match is None:
+            lines.append(line)
+        elif match.group("language") == language:
+            lines.append(match.group("prefix") + line[match.end():])
+    return "".join(lines)
 
 
 def _locale_translations(data: object, dev: bool, prefix: str = "") -> dict[str, object]:
@@ -84,7 +110,7 @@ def _locale_translations(data: object, dev: bool, prefix: str = "") -> dict[str,
 
 @bp.get("/api/locales/<language>")
 def api_locale(language: str):
-    if language not in {"en", "zh-TW", "zh-CN", "ko", "ja", "ja-Hani", "dev"}:
+    if language not in LANGUAGES:
         raise ApiError("Unsupported language.", 404)
     resource = "en" if language == "dev" else language
     try:

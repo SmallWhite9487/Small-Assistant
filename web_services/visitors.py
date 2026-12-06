@@ -11,7 +11,7 @@ from .common import ApiError, DEVICE_CODE, USER_DATA
 
 
 class VisitorService:
-    ACTIVE_SECONDS = 45
+    ACTIVE_SECONDS = 300
 
     def __init__(self, path: Path | None = None) -> None:
         self.path = path if path is not None else USER_DATA / "HWID-IP.json"
