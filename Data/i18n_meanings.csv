@@ -128,7 +128,6 @@ f819b925-d2a4-4733-bdab-1aa8b917c779,忙碌的,忙碌的,busy,바쁘다,する�
 31f5366f-d63b-4f4c-b8a3-1d5b9fbd60ea,很多,很多,many / a lot,많이; 많음,数や量が多いこと
 d7218393-6c0e-489e-ae22-3ce31e5973d3,許多；多半,许多；多半,many,많이; 다수,数や量がたくさんあること
 e8f45f16-79e1-4396-9ced-cec56f5e1f94,勞工；勞動者,工人；劳动者,worker,노동자,賃金を得て働く人
-634fd1b6-65fc-4a0f-9478-7a34c0252604,渡過；穿越,渡过；穿越,to cross,건너다,道や川などの向こう側へ移る
 59007fcb-0d17-436a-931e-969721e8058f,自己,自己,myself,자기; 자신,その人自身
 bbd53f69-4d13-46d4-8c91-a115c83579ec,命運,命运,fate,운명,人の力では変え難い巡り合わせ
 ed0d6ca9-ee21-462c-ad23-6deaeff0790b,餃子,饺子,dumpling,만두; 교자,薄い皮で肉や野菜の具を包んだ料理
@@ -516,10 +515,8 @@ d4de86a4-2b14-4718-9532-d5b7d2df98d5,貓,猫,cat,고양이,しなやかな体と
 a92b3e4d-d945-4f95-8086-072ec0353655,男人,男人,man,남자,成人の男性
 d954f568-bd2d-46f1-b020-32ff8fd7bedc,女人,女人,woman,여자,成人の女性
 523fd160-a15f-49e6-b173-568e9561388f,公園,公园,park,공원,人々が休んだり遊んだりする公共の緑地
-c169217e-0488-465f-852b-612e65ae71fc,乘車處；月台,乘车处；站台,boarding area; stop,승강장; 정류장,乗り物に乗るための場所
 626e8129-deb8-4ccc-a6ea-aebbb471e221,縣（日本行政區）,县（日本行政区）,prefecture,현(일본의 행정 구역),日本の都道府県を構成する行政区画
 2bb70808-72bb-44eb-bcd1-b35c9e5e9d85,魔法,魔法,magic,마법,不思議な力で通常では起こらないことをする術
-575ff381-6b99-4d2e-9427-ba4e789098bf,少女；年輕女孩,少女；年轻女孩,young girl,소녀,年若い女性
 b44c9c1e-486f-47c9-bb4c-9ad9cbc68a26,後面；後方,后面；后方,back; behind,뒤; 뒤쪽,物や人の背面に当たる方向
 b9f5838e-6a58-4a2e-8a65-50c64a8aa5ce,下面；下方,下面；下方,under; below,아래; 밑,位置が低いところ
 fad8e874-5797-4b0b-ac32-d1812bcf58c8,外面；外部,外面；外部,outside,밖; 외부,建物や範囲の外側
@@ -829,7 +826,6 @@ ece2a1b4-6a16-4a99-902e-74ac3b1b6ebe,立刻；馬上,马上；立即,immediately
 70d4f7a6-170c-47ad-adcf-b06c56022214,交通號誌；信號燈,交通信号灯,traffic light,신호등,道路の交通を指示する灯火
 d2d3ba85-7b76-4f7c-aaec-ebbe08692109,找零；零錢,找零；零钱,change,거스름돈,代金より多く払ったときに返される金
 9f4153b4-1bd5-4807-9147-8df8af8e51cf,指示；指令,指示；指令,"instruction, direction",지시; 방향,こうするようにと示すこと
-642a2dd1-f511-414c-b85d-af4bf5d53f8c,理解；領會,理解；领会,"understanding, comprehension",이해; 파악,意味や内容を正しく知ること
 82ad5b88-7d40-4754-bbcf-23ebfa188f63,放置；擺放,放置；摆放,"to put, to place",놓다; 두다,ある場所に物を置く
 3b8fdd82-a16b-4c93-81a3-e8d2a51ef916,筆直；直接,笔直；直接,"straight, direct",똑바로; 곧장,曲がらずまっすぐなさま
 55294345-3544-434f-9ae0-1bb57971579c,重要；珍貴,重要；珍贵,"important, valuable",중요하다; 소중하다,大切に扱うべきで価値がある
@@ -1041,7 +1037,6 @@ b476cf79-080c-40ca-8a5b-d751e66addc8,天才,天才,genius,천재,生まれつき
 f4d077e9-9c13-4349-9520-ce6f885f0f53,比賽；賽事,比赛；赛事,match; game,경기; 시합,勝ち負けを決めるために競い合うこと
 98cc25ed-3434-4385-813f-d285c0f2c085,久違；好久不見,久违；好久不见,after a long time,오랜만,長い間会わなかったり、行わなかったりした後
 070296ac-863b-43d0-9d24-bf62d552fc88,當然；自然,当然；自然,of course,물론,言うまでもなく、そうであるさま
-50990cc5-44ad-48a8-8127-ba094d7a6fc1,故障；失靈,故障；失灵,"breakdown, failure",고장; 고장 남,機械などが正常に動かなくなること
 e76ebe77-8d65-43ed-a5f4-046fba7fa4c5,檢查；檢修,检查；检修,inspection,점검; 검사,異常や問題がないか詳しく調べること
 01538e41-a544-44c9-91e7-10bb88525bfc,主張；論點,主张；论点,"claim, assertion",주장,自分の考えを強く述べること
 d835b574-ffc0-41d3-ac15-94adc5f70ef5,想起；回想起,想起；回想起,to recall,생각해 내다; 떠올리다,忘れていたことを心に思い浮かべる
@@ -1201,7 +1196,6 @@ c2d7582c-da80-42af-a4d7-fabc6371d1f9,壁櫥,壁橱,closet,벽장,和室の収納
 db4359a2-c6e2-47ff-aa4e-302cf604a3e1,牆壁,墙壁,wall,벽,壁
 11f28359-e91c-46e9-8bbd-80ac99c87370,技術,技术,technology,기술,技術
 7b31f5fd-26dd-453d-a5c7-3a614dc54587,科學,科学,science,과학,科学
-ae6df3f3-df71-4168-9731-fa71797495d7,機械,机械,machine,기계,機械
 b1fdc998-2cbd-48ea-94e2-a42731dc248e,預定,预定,schedule,예정,予定
 a6756cc1-1495-4910-9f36-303a72363ee4,收納,收纳,storage,수납,収納
 41dc8cf3-d7bb-4ca3-92c4-5ebc9b871ffa,死刑,死刑,death penalty,사형,死刑
@@ -1461,3 +1455,85 @@ e4a529cd-10f2-4bc5-90fe-71a324c3a1ae,人權,人权,human rights,인권,人権
 d4c35d68-745d-4e56-8299-09eb2e5f4b60,正義,正义,justice,정의,正義
 2f322014-ba68-4a9e-bc4f-ed97c23893a6,偏頗,偏颇,bias,치우침,偏り
 4cc3fd8c-7b17-48ba-948f-4e426f9e41cd,誤差,误差,error,오차,誤差
+4e8255c8-4326-4d59-849d-79cd4324c65a,更,更,more,더,さらに
+4c845943-fede-408b-9d60-55d52abc965b,已經；再,已经；再,already; anymore,이미; 더,すでに；これ以上
+53c93065-c02c-4e01-9165-60bc396fa8f5,關於,关于,about; concerning,대하여,～に関して
+ee8d8fea-ff86-4c90-8763-687e27084cb8,站務員,站务员,station attendant,역무원,駅で働く人
+141ff8c5-b445-446b-9ad8-66915a6cdcfa,乘車處,乘车处,boarding area,타는 곳,乗り物に乗る場所
+7bbfaa44-3ee4-4e3d-89fa-9c4d1155f9e6,乘客,乘客,passenger,승객,乗り物に乗っている人
+846f62c6-6ea9-4697-9bf5-c1d7687e7f87,降水量,降水量,amount of precipitation,강수량,降った雨や雪の量
+2b6ce75f-5c54-4f22-8a81-8a34b10adced,乘車,乘车,boarding a vehicle,승차,乗り物に乗ること
+703eb769-8867-40e7-a3b4-635b10de93f9,下車,下车,getting off a vehicle,하차,乗り物から降りること
+2568e2a0-46bc-41f7-ba05-8483dd33b8fd,車資,运费,fare,운임,乗り物に乗るための料金
+bb52db31-841e-45ce-b62c-02f951fc375e,天氣預報,天气预报,weather forecast,일기 예보,天気の変化を予測すること
+f3ec4d4d-1a11-429b-a643-cdea523fab19,氣象廳,气象厅,Japan Meteorological Agency,기상청,日本の気象業務を行う行政機関
+24a97f5a-f94f-486b-ad34-b0ee3fd52494,乘車券,乘车券,passenger ticket,승차권,乗車券
+cf6bf199-9954-4e0c-84cd-14e82875114e,乘車口,乘车口,boarding entrance,승차구,乗車口
+861ac446-c062-4080-a46e-ad5a7d036d21,下車站,下车站,station where one gets off,하차역,下車駅
+4f9fe0be-a60d-4da2-8eb2-a98ed8fb1bef,上下車,上下车,getting on and off,승강,乗降
+e85911e3-301e-4743-83da-62e76f7be5b0,費用,费用,fee,요금,料金
+49b4883b-eafa-47c3-bc3c-a72322cc7d8f,票價表,票价表,fare table,운임표,運賃表
+53c78744-272f-42c0-ad37-1ee3adf49178,預報,预报,forecast,예보,予報
+85b8a796-4885-4b09-a7f8-87916f45cef7,晴天,晴天,sunny,맑음,晴れ
+f9119771-58a8-4716-bb02-1ab370751562,氣象,气象,weather,기상,気象
+b09fc1b5-db5f-460f-97c2-bbd6e4371e57,警報,警报,warning,경보,警報
+007337a2-31ca-4b44-a0b2-4454293b4b9a,觀測,观测,observation,관측,自然現象や物体の状態を観察・測定すること。
+79cf1d68-f31f-4fc1-8713-00d9ef19f0d8,帶路、指引,带路、指引,guiding the way,길 안내,道順を教えること
+919194e2-0f1a-4b5c-baf5-a808b7d25e97,理解,理解,understanding,이해,物事の筋道や意味を正しく判断すること
+d0f3e1e5-b14d-4083-8af4-f5febb0140a0,去的方法、路徑,去的方法、路径,way to go,가는 법,目的地へ行くための道順や手段
+d809261f-8833-4c5e-9023-9eea7edcc7eb,十字路口,十字路口,intersection,교차점,道路が交わる場所
+2a62f456-33a0-491d-a4c4-60b31d9eac56,轉動,转动,to turn,돌리다,回転させる
+add6999c-7041-4d91-bc62-3e36a8dfe82b,改變,改变,to change,바꾸다,変えること
+b7f3cae9-2b34-473a-ab53-9118758fd2d4,觸摸,触摸,to touch,만지다,手で触れる
+eb03e6fa-64c0-44ef-9a0c-2f8f494d9a7b,渡過,渡过,to cross,건너다,向こう側へ行く
+5584c098-7dc0-4d1b-94c7-b249e1179331,寂寞,寂寞,lonely,외롭다,孤独を感じる
+8aa826e8-3f54-4360-ad83-91ecb73ba05d,熱水,热水,hot water,뜨거운 물,熱い水
+c8b6dcfb-75df-4926-b0dd-f01837026f3c,聲音,声音,sound,소리,耳に聞こえるもの
+58571bf5-1120-4369-9b25-3b4b18ed0d86,尺寸,尺寸,size,사이즈,大きさ
+6e5cfcaf-13ac-48c2-9f13-b80b476d229b,故障,故障,breakdown,고장,機械などが動かなくなること
+36d66905-c86c-461b-99ec-0f24ce4d484d,角落、街角,角落、街角,corner,모퉁이,角、街角
+f4089812-944e-47f1-b0b3-1b50755cc5e3,橋,桥,bridge,다리,橋
+a394da90-78fd-40c3-9cb1-dc6015fe0277,道路,道路,"road, street",도로,道、車道
+e05c1596-1a47-4951-a0be-e6116df8bc60,高速,高速,high speed,고속,速いこと、スピードが速いこと
+fab9ad71-cf12-4a86-b079-7aac6eb3e15d,高速公路,高速公路,"expressway, highway",고속도로,自動車専用の高速道路
+f4ef964a-1051-44d0-8f4c-39ab6387bf43,低速,低速,low speed,저속,速度が低いこと
+8fb47dec-944a-4de3-8e20-24f402a338c6,速度,速度,speed,속도,物体が移動する速さ
+1e4e7311-4ef6-4e41-8042-2e97381be261,加速,加速,acceleration,가속,速度を増すこと
+6e069e27-8223-4730-9098-fd3bab069763,收費站,收费站,toll gate,요금소,料金を支払う場所
+8afdf0b0-063c-4d17-9063-f0dfb231ccd2,塞車,堵车,traffic jam,정체,車が混雑して進まないこと
+0a5178e6-32b3-4194-b442-bd7a9f9a2be1,減速,减速,deceleration,감속,速度を落とすこと
+d6972b9b-ebd1-4a06-8639-7c320ba82acc,定速,定速,constant speed,정속,一定の速度
+af458037-baae-4641-9c6e-727b91fe4163,速度,速度,speed,빠르기,速いことの程度
+cea7a886-ad0d-412f-967c-fd9906cf626d,時速,时速,speed per hour,시속,1時間あたりの速度
+2735d368-dae5-4fbb-9b83-8d771ee4dbdb,加速,加速,to accelerate,가속하다,速度を増すこと
+fd1309f1-60c6-48f5-9a1f-32ebbd15cb37,急加速,急加速,sudden acceleration,급가속,急に速度を上げること
+2b862fc9-3b15-48ee-923d-09494dd3dfad,通行費,通行费,toll,통행료,道路などを通るための料金
+589d95cf-0dba-404e-9b10-016eefb11a9d,擁擠,拥挤,congestion,혼잡,混み合うこと
+799ca6e4-df99-4835-9fb1-5a9aff469465,塞車,堵车,to be congested,정체되다,車などが滞ること
+21106bf9-1169-4a01-aaa6-5185c86f5162,停車場,停车场,parking lot,주차장,車を止める場所
+88658091-40b0-4e40-86e5-7a53e2556a37,客滿,客满,full (of people),만원,定員がいっぱいであること
+baeb5395-9537-469b-b05e-237580c10b88,停車,停车,parking,주차,車を止めること
+08855ed8-15fb-47ec-b18a-a271f5b902a6,客滿,客满,full (seats),만석,席がすべて埋まっていること。
+c5fe57a2-6b6c-47f6-90a9-e6d0f802cf34,定員,定员,capacity,정원,決められた人数。
+38a18338-9955-4e80-92d2-c74e07426d1e,禁止停車,禁止停车,no parking,주차 금지,車を止めてはいけないこと。
+9960407f-3402-4784-9526-7f0137efdad3,空位,空位,vacant seat,빈자리,空いている席
+81f042da-06f4-499d-8bad-1dbd81430245,人數,人数,number of people,인원수,人の数
+b70fe728-1181-4d1c-9601-a9a65e48e839,超過,超过,excess,초과,基準を超えること
+5422c470-c052-4690-ae02-b9ad6bf0529f,招募,招募,recruitment,모집,広く人を募ること
+1a2e75db-2cad-4b79-a4a5-ae27c1d95362,違反,违反,violation,위반,決まりに背くこと
+c9c93269-2167-4f45-94a3-189e98d006f2,標誌,标志,sign,표지,目印となるもの
+99895418-7ec1-4c84-8f20-938558f3e505,影印機,复印机,photocopier,복사기,書類を複写する機械
+6f6b88f8-1845-43e5-9681-a6b2d1154b56,影印,复印,copy,복사,複写すること
+f42a44d8-4b66-46de-b6cd-6ebc5c7e3fad,機械,机械,machine,기계,動力で動く装置
+3b937b92-1887-4867-bea5-d391dd4123e7,歸化,归化,naturalization,귀화,外国人がその国の国籍を取得すること
+fcee96d2-2d0b-47fa-8775-5cb2cdf2b46f,口碑、評論,口碑、评论,"word of mouth, reviews","입소문, 리뷰",評判、レビュー
+515b4621-8616-4827-9341-929171c767f7,西出口,西出口,west exit,서쪽 출구,西側の出口
+1ff04ade-cafd-4809-bb22-8a57063d8f3a,東出口,东出口,east exit,동쪽 출구,東側の出口
+e23bed81-394d-45fb-92cd-d218856df010,南出口,南出口,south exit,남쪽 출구,南側の出口
+dc5b82c6-c9eb-4dd3-a4de-e3d1bd6d0d76,北出口,北出口,north exit,북쪽 출구,北側の出口
+26172cc1-88c1-47ef-8681-d3f15d4077cc,舌頭,舌头,tongue,혀,口の中にある器官
+cf6172a6-8dfa-47eb-ab3f-74898b45a7d2,嘴唇,嘴唇,lips,입술,口のまわりの肉
+30e7fffa-886a-4266-a82b-3549f2b6baca,宣傳,宣传,advertisement,선전,広く知らせること
+742dc96c-6ff8-42cf-8694-fc73a4e0ad70,情報,信息,information,정보,ある事柄の内容
+fd7f72f7-d7b8-47e9-a85d-cd157e7c651a,少女,少女,young girl,소녀,若い女性
+cae594c7-bf24-4295-a5ae-c6948fe67641,少年,少年,young boy,소년,若い男性
