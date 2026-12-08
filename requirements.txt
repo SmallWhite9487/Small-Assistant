@@ -1,5 +1,7 @@
 Flask>=3.0
+edge-tts>=7.3.1,<8
 markdown-it-py>=3.0,<5
+mutagen>=1.47,<2
 python-dotenv
 janome
 google-genai

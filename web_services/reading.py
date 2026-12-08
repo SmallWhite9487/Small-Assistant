@@ -194,6 +194,10 @@ class ReadingService:
         self.inflight: set[str] = set()
         self.pending: dict[tuple[str, str], object] = {}
 
+    @staticmethod
+    def _settings(data: dict) -> dict:
+        return _settings(data)
+
     def _profile(self, code: str) -> str:
         profile = self.user_data.profile_for_device(code)
         if not isinstance(profile, str) or not PROFILE_NAME.fullmatch(profile):
@@ -287,13 +291,13 @@ class ReadingService:
         return {key: {name: value for name, value in plan.items() if name != "_pools"} for key, plan in plans.items()}
 
     def preview(self, code: str, data: dict) -> dict:
-        settings = _settings(data)
+        settings = self._settings(data)
         profile = self._profile(code)
         with self.lock:
             return self._public_plans(self._plans(profile, settings))
 
     def draw(self, code: str, data: dict) -> dict:
-        settings = _settings(data)
+        settings = self._settings(data)
         profile = self._profile(code)
         with self.lock:
             plans = self._plans(profile, settings)

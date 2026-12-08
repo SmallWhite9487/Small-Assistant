@@ -35,11 +35,13 @@ from web_routes.study import bp as study_bp
 from web_routes.tools import bp as tools_bp
 from web_routes.tools import locale_revision
 from web_routes.reading import bp as reading_bp
+from web_routes.listening import bp as listening_bp
 from web_routes.visitors import bp as visitors_bp
 from web_services.common import ApiError
 from web_services.grammar import GrammarService
 from web_services.notes import NoteService
 from web_services.reading import ReadingService
+from web_services.listening import ListeningService
 from web_services.study import UserDataService
 from web_services.vocabulary import WordService
 from web_services.visitors import VisitorService
@@ -61,6 +63,7 @@ PAGES = {
     "/notes": ("notes", "Notes"),
     "/composition": ("composition", "Composition"),
     "/reading": ("reading", "Reading"),
+    "/listening": ("listening", "Listening"),
     "/conjugation": ("conjugation", "Conjugation"),
     "/conjugation-overview": ("conjugation_overview", "Conjugation overview"),
     "/grammar": ("grammar", "Grammar"),
@@ -427,6 +430,8 @@ def create_app(config: dict | None = None, service_overrides: dict | None = None
         services.update(service_overrides)
     if "reading" not in services:
         services["reading"] = ReadingService(services["user_data"], services["words"], services["grammar"])
+    if "listening" not in services:
+        services["listening"] = ListeningService(services["user_data"], services["words"], services["grammar"])
     application.extensions["small_assistant"] = services
     application.extensions["request_log"] = RequestLogCoalescer(application.logger)
     application.jinja_env.globals["csrf_token"] = csrf_token
@@ -449,7 +454,7 @@ def create_app(config: dict | None = None, service_overrides: dict | None = None
     application.add_url_rule("/ping", view_func=ping, methods=["GET"])
     for route, (name, _title) in PAGES.items():
         application.add_url_rule(route, endpoint=f"page_{name}", view_func=page(route, name))
-    for blueprint in (catalog_bp, study_bp, tools_bp, reading_bp, visitors_bp):
+    for blueprint in (catalog_bp, study_bp, tools_bp, reading_bp, listening_bp, visitors_bp):
         application.register_blueprint(blueprint)
     return application
 

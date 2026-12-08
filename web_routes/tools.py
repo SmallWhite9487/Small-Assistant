@@ -25,7 +25,7 @@ bp = Blueprint("tools", __name__)
 
 SHARED_LOCALE_GROUPS = {
     "visitors", "morse", "site_info", "meta", "app", "aria", "nav", "language", "theme",
-    "common", "dialog", "profile", "error", "word", "filter",
+    "common", "dialog", "profile", "error", "word", "filter", "listening",
 }
 PAGE_LOCALE_GROUPS = {
     "login": {"login", "visitors", "error"},
@@ -38,6 +38,7 @@ PAGE_LOCALE_GROUPS = {
     "counter_quiz": {"counter_quiz", "mini_tests", "verb_quiz", "revision"},
     "composition": {"home", "ai", "composition", "grammar", "reading"},
     "reading": {"reading", "grammar"},
+    "listening": {"listening", "reading", "grammar"},
     "notes": {"notes", "note_ai", "drawing", "reading"},
     "conjugation": {"conjugation", "overview", "review"},
     "conjugation_overview": {"home", "conjugation", "overview", "review", "reading"},

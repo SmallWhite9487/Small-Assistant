@@ -24,7 +24,7 @@
   <title>{% if page_title %}{{ page_title }} · {% endif %}Sumou Josyu</title>
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css', v=21) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css', v=22) }}">
   <script>
     (function () {
       var saved = null;
@@ -104,6 +104,9 @@
         </a>
         <a class="nav-link {{ 'active' if page == 'reading' }}" href="/reading">
           <svg class="icon"><use href="#i-note"/></svg><span data-i18n="nav.reading">Reading</span>
+        </a>
+        <a class="nav-link {{ 'active' if page == 'listening' }}" href="/listening">
+          <svg class="icon"><use href="#i-cards"/></svg><span data-i18n="listening.title">Listening</span>
         </a>
         <a class="nav-link {{ 'active' if page == 'composition' }}" href="/composition">
           <svg class="icon"><use href="#i-pen"/></svg><span data-i18n="nav.composition">Composition</span>
