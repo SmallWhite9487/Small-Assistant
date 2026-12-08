@@ -1537,3 +1537,107 @@ cf6172a6-8dfa-47eb-ab3f-74898b45a7d2,嘴唇,嘴唇,lips,입술,口のまわり�
 742dc96c-6ff8-42cf-8694-fc73a4e0ad70,情報,信息,information,정보,ある事柄の内容
 fd7f72f7-d7b8-47e9-a85d-cd157e7c651a,少女,少女,young girl,소녀,若い女性
 cae594c7-bf24-4295-a5ae-c6948fe67641,少年,少年,young boy,소년,若い男性
+769f9ebf-7ced-4e44-af38-f8d760494bf4,女表姊妹、女堂姊妹,女表姐妹、女堂姐妹,female cousin,사촌(여자),いとこ（女性）
+985f7d01-caa2-4b9d-98ac-e9d3d2118959,堂兄弟、表兄弟（男性）,堂兄弟、表兄弟（男性）,male cousin,사촌(남성),いとこ（男）
+2ddf3341-7c4f-422e-8832-d321f3720433,伯父、叔父,伯父、叔父,uncle,"삼촌, 백부, 숙부",おじ
+c012f377-4812-4f6e-9a58-f6dcc8a1fc11,姑母、姨母、嬸嬸、舅媽,姑母、姨母、婶婶、舅妈,aunt,"아주머니, 숙모, 고모, 이모",おば
+c96dbf35-c60c-4f82-ae53-a2c189f53a7a,親戚、親屬,亲戚、亲属,relatives,친척,しんせき
+9c1237ca-50dd-48d6-b2b6-a69d82e45a2e,叔叔、伯父,叔叔、伯父,uncle,"삼촌, 백부, 숙부",父母の兄弟またはその妻の兄弟（自分より年下、あるいは年上の叔父）
+2bd2495d-7a8f-4df3-8bc7-966025809a76,姪子、外甥,侄子、外甥,nephew,조카,きょうだいの息子、または配偶者のきょうだいの息子
+2345fdf9-1160-4016-9e5f-796a0dfa26b9,姪女、外甥女,侄女、外甥女,niece,조카딸,きょうだいの娘、または配偶者のきょうだいの娘
+d084d2c0-6a0b-4612-92b4-8f876fac4232,親戚、親屬,亲戚、亲属,"relatives, relation",친척,血縁や婚姻によって結びつきのある人々
+31dc25e1-6d48-48d2-9610-ab52835ec7fa,時刻表、鑽石,时刻表、钻石,"schedule, diagram, or diamond","다이어, 다이아몬드",鉄道などの運行計画（ダイヤグラム）、またはダイヤモンドの略
+08afe1ec-d80f-4367-9b25-148a2eafa4e1,為了、由於、好處,为了、由于、好处,"sake, purpose, reason","위해, 덕분, 까닭",目的、利益、原因を表す形式名詞
+71e40e25-ed15-4784-b913-98fc3d3ba5ac,紊亂、混亂,紊乱、混乱,"disorder, disturbance","흐트러짐, 문란, 혼란",秩序や規則正しい状態が崩れること
+47cb8b91-517d-4eec-9b98-bd757714eb35,御苑、皇家庭園,御苑、皇家庭园,imperial garden,"어원, 황실 정원",天皇の庭園、またはそれを一般に開放した公園
+782c7019-2a99-4484-96bb-d9e9565e62c8,叔、排行老三或排行較小,叔、排行老三或排行较小,"uncle, younger",숙,若い、ちいさい、おじ
+9ed0b622-ab98-4e0f-b7de-cd19641aa708,血緣,血缘,blood relationship,혈연,血縁
+ebdd7d5b-d944-4f31-a957-dd19b8a98c26,運行,运行,operation,운행,運行
+c95fbe01-eb3a-475f-ba37-bc3d2c9159f2,延誤,延迟,delay,지연,遅延
+8efc28b9-c20f-4b9b-a7d0-9070af17aa32,為了、因為,为了、因为,"in order to, because of","~를 위해, ~ 때문에",ために
+dac1ca0b-513a-4c67-8f3b-cccf7c9b1575,多虧、托福,多亏、托福,thanks to,덕분,お陰
+fab254ec-be36-40da-ae8a-c796a56203ed,都怪、由於（負面）,都怪、由于（负面）,because of (negative),탓,せい
+d39a0a32-694c-4de3-9338-d9114dddfaea,混亂、凌亂,混乱、凌乱,"to get disordered, to fall into confusion","흐트러지다, 어지러워지다",乱れる
+b22eef5d-a36b-4dae-8987-ba12e4d09f1b,崩塌、毀壞,崩溃、倒塌,"to collapse, to crumble","무너지다, 허물어지다",崩れる
+c5f6beb9-a501-4a59-ba8f-88a0c2facabb,庭園,庭园,garden,정원,庭園
+c5bf1481-87c8-4b83-a90f-8fb6200d0a42,皇居,皇居,Imperial Palace,고거 (일왕의 거처),皇居
+cb1b9218-d7e7-401c-bb94-3e3f586611f6,混亂,混乱,confusion,혼란,混乱
+9d7fd384-75d1-4fcd-9249-179b042e3799,血親、至親,血亲、至亲,blood relative,혈육,血のつながった親族
+3867ec19-4e2c-46ac-a607-c59f3989fbc7,血統、血脈,血统、血脉,"lineage, bloodline",혈통,血統や家系
+77df625b-f1f5-4e95-801f-7dfc74df13f5,發車、開車,发车、开车,"departure (of a train, car, etc.)",발차,乗り物が出発すること
+f082c2cc-e814-413f-bf7c-c6195905e939,遲到、落後,迟到、落后,"to be late, to fall behind","늦다, 지연되다",時間に遅れる、進行が後れる
+4c556018-91f6-4503-b8e1-0a088785a10e,延期,延期,"postponement, adjournment",연기,期日や時間を延ばすこと
+766c66b3-009e-45ca-820d-9bbadbd2ec54,障礙、妨礙、不便,障碍、妨碍、不便,"obstacle, hindrance, impediment",지장,物事の進行を妨げるさしさわり
+961b0524-752c-4ba5-b08d-f0de8a009a80,多虧、承蒙,多亏、托…的福,"thanks to, owing to",~ 덕분에,他人の働きかけや事情によって、良い結果になったことを表す
+83048009-246a-49d3-ba91-e1f5de35b53e,都怪、因為……（導致不好的結果）,都怪、由于……（导致不好的结果）,because of (used for negative results),~ 탓에,ある事情がもとで、悪い結果になったことを表す
+5cde4e3f-799e-4d57-b089-8f0a1374818b,關於、對於,关于、对于,"about, regarding, concerning",~ 에 대하여,ある事柄を話題の中心とすることを表す
+53a88086-5024-432c-ba07-c36977ebec33,恩惠、恩澤,恩惠、恩泽,"grace, favor, blessing, benefit","은혜, 혜택",受ける恵みや利益
+81225069-a5e8-48cc-abf2-f41bff53e593,責任,责任,responsibility,책임,責任
+b97796d5-3016-4efc-9747-4a83ed5beed4,發狂、錯亂、出故障,发狂、错乱、出故障,"to go mad, to get out of order","미치다, 고장 나다",狂う
+2937fa13-e69f-4302-b71b-1be303a9ac3e,倒塌、倒下,倒塌、倒下,"to fall, to collapse",쓰러지다,倒れる
+f69af3ac-44f1-4a22-bb18-fdc782857afd,崩潰、瓦解,崩溃、瓦解,collapse,붕괴,崩壊
+a2ed63e7-69b3-42c4-b0b7-a2d17163b3ff,植物園,植物园,botanical garden,식물원,植物園
+687247d7-9f3f-476b-b156-9ad31cfb038d,造園、庭園設計,造园、庭园设计,landscaping,조경,造園
+c587167d-d2e2-4f11-9459-4e95d0ae08e3,宮殿,宫殿,palace,궁전,宮殿
+ecf07e41-a549-4d8b-8adf-6d21bdb8c078,天皇,天皇,Emperor of Japan,"일왕, 천황",天皇
+f10361e6-c6b5-46f6-abf8-b639e3a9dafd,城、城堡,城、城堡,castle,성,城
+a8a0e18b-28e0-4e80-b6a7-cb7792f3e030,恐慌,恐慌,panic,"패닉, 공황",パニック
+30e2dc7e-a10b-4758-9bb3-3f074fcd4178,動搖、不安,动摇、不安,"disturbance, unrest, shaking","동요, 흔들림",動揺、揺らぎ
+19f02ea6-8086-4eca-b60b-a7227f9a1a62,錯覺,错觉,"optical illusion, hallucination, misconception",착각,錯覚
+c7b88f43-8ac5-45a5-8843-89af76d63b9f,但是，可是,但是，可是,"however, but","하지만, 그렇지만",しかし、だが
+6a651c7b-f7d5-4ee6-b55f-ad7df05fc784,然後，接著,然后，接着,"and then, after that","그리고, 그 다음에",それから、次に
+f7772c7f-b78c-4092-b107-0d358a45729f,從現在開始，今後,从现在开始，今后,from now on,"지금부터, 앞으로",これから、今後
+700868ee-3158-468d-96ce-5da38171f841,從那以後，自那時起,从那以后，自那时起,since then,"그 후로, 그때부터",あれから、それ以来
+1c4b761d-eb93-48b6-8b9b-64a79cf18e08,但是，即使，也,但是，即使，也,"but, even","하지만, ~라도",でも、しかし
+b64cd530-1766-4a0c-b058-2d596c81bb76,已經,已经,already,"이미, 벌써",すでに、既に
+7b195f53-93c0-4668-840d-194eaee6d8d5,但是,但是,however,하지만,しかし、だが
+b00f139a-4ac6-4cca-964e-236e650c9f1e,雖然，不過,虽然，不过,however,"하지만, 그렇지만",けれども
+25d7f9f6-1c28-4d50-9bf0-9e7cd53cb918,話雖如此，即使如此,话虽如此，即使如此,"even so, all the same","그렇德 해도, 그렇지만",それにしても
+4d190823-9a43-4c98-be2f-fe8a979948a4,然後，而且,然后，而且,"and, and then",그리고,そして
+b2a7b5f4-53f1-426d-8480-5b4c4a92a0d7,而且，再加上,而且，再加上,"moreover, besides",게다가,それに
+d2d82b72-5cc7-4c13-ae16-f54dd6608842,從現在開始,从现在开始,"from now on, right now",지금부터,今から
+2bb93a95-fbfb-4180-95b7-0d68eaa063d1,自那以後,自那以后,since then,"그 이래로, 그 후로",それ以来
+458bbbc1-afa3-42df-9d4b-99876e9c53c9,因為，甚至,因为，即使,"because, even","왜냐하면, ~라도",だって
+7554284b-9fc0-49e5-8f77-923b4d063f6f,即使，縱使,即使，纵使,"even if, supposing","비록, 설령",たとえ
+3a8f0c3f-4e68-4ac1-82d7-23784c6611d6,曾經，以往,曾经，以往,"once, formerly","일찍이, 예전에",かつて
+1333d221-5532-48df-8be0-5fd55ab2b1bf,早就、很久以前,早就、很久以前,"long ago, already","벌써, 오래 전에",とっくに、すでに
+c28f9c80-bb72-48c1-96cc-7cb9841f873f,聯盟、聯賽,联盟、联合会,"league, federation",연맹,連盟
+1de4804d-e9d2-402d-8088-6667d4e0d26e,秘書,秘书,secretary,비서,秘書
+85adf8ee-24e9-4fb3-8269-b4ca917fd445,史料、歷史資料,史料、历史资料,historical materials,사료,史料
+96ded0d4-f4b9-498e-a201-fc9ed61aa656,生前,生前,in one's lifetime,생전,生前
+0d259273-152d-4eff-8272-871120182cf7,本人,本人,the person himself/herself,본인,本人
+651c001a-5a2b-459e-a8a3-7204ac116e12,捐贈、贈送,捐赠、呈献,"donation, presentation",기증,寄贈
+6f9c06d5-b24f-4ecc-ae9e-dc4aa3e11dc1,突然、陡然,突然、蓦地,"suddenly, abruptly",돌연,突如
+a2f0f2c9-b9cc-4bde-9af5-8aab723f8aa3,返還、歸還,返还、归还,"restoration, return",반환,返還
+b117060d-8126-472b-b031-86150a348684,喚醒、振興、起業,唤醒、振兴、起业,"awakening, raising, starting","일으킴, 부흥, 기상",おこし
+257dc7c0-d1e3-4c17-9af6-ecd73c99b989,意向、打算,意向、打算,"intention, idea, direction",의향,いこう
+3daee483-6dc1-4732-9657-c6eceaf21292,保持、維持,保持、维持,"retention, maintenance, preservation","보지, 유지",ほじ
+acf9b621-f4b5-4d1e-ad74-d44fd2e36330,年輕的,年轻的,young,젊은,わかき
+c83a284c-8269-4ac8-9dc3-c86d32468e0f,數千萬,数千万,tens of millions,수천만,すうせんまん
+ca4c5335-02ef-43c4-b8ad-62633b6b0f8c,成長、發育,成长、发育,"growth, development",성장,せいちょう
+b5baca53-2aca-4a17-aaf2-6f6d99b873b0,太好了、萬歲、可喜可賀,太好了、万岁、可喜可贺,"magnificent, wonderful, highly successful","만만세, 경사스러움",ばんばんざい
+2eb7f64d-548c-42cb-9dab-06ec1d45d81d,自己、親自,自己、亲自,"oneself, personally","스스로, 저절로",みずから
+eb7a711f-71a1-448f-8614-010c310d7969,訴訟,诉讼,lawsuit,소송,訴訟
+e102d403-238c-4a69-8052-c5f56f5242be,檢察官,检察官,prosecutor,검찰관,検察官
+04ab5f6f-0ded-4bfd-9792-ea0bc011a311,組織,组织,organization,조직,組織
+7ba9bfb3-f4cf-4f45-ac0f-b7a8e3e83ed2,協會,协会,association,협회,協会
+8db29f87-2761-4114-a454-90506dd07d23,加盟,加盟,joining an association,가맹,加盟
+1a5f8bee-4c05-49b7-852f-85e148ccc5ca,上司,上司,"boss, superior",상사,上司
+edd4ec59-5e7b-49db-acbc-02419df0c90d,文件,文件,documents,서류,書類
+fa9fc6fc-c6ff-4f74-8f9c-690315e47774,文獻,文献,"literature, books",문헌,文献
+b5c53c2f-ff0a-4415-968f-3bcbcb4e82c6,死後,死后,after death,사후,死後
+d1b6f422-0cde-49d4-b74c-ae3502ea924e,遺言,遗言,"will, testament",유언,遺言
+9bf1ffc9-c13a-4f73-943e-9621cba4d02a,已故之人、故人,已故之人、故人,the deceased,고인,死んだ人。故人。
+2d159d74-82e8-4ba7-9cc1-f23b07bd6b0c,相關人員、有關人士,相关人员、有关人士,"related person, person concerned",관계자,ある事柄に関係のある人。
+dce6454e-f410-474a-9a73-91c3f23f221e,捐贈、捐獻,捐赠、捐献,"contribution, donation",기부,金品を公共の団体や寺社などに贈ること。
+bde9bb27-f12d-4df4-9083-df33369f3720,提供、供給,提供、供给,"offering, providing",제공,物や情報を差し出すこと。
+f7ac35f6-3abe-4cea-be7a-ee5a119f6bf3,贈送、給予,赠送、给予,"to give, to present","선물하다, 보내다",人に物を与える。プレゼントする。
+4b6c5856-5097-4eab-af09-a2922a7bf9aa,不由得、禁不住,不由得、情不自禁,"unintentionally, involuntarily","부도지게, 무심코",深く考えないで、あるいは自然にその状態になってしまうさま。
+a4319335-5f94-4087-98ed-71f261f14875,歸還、還給,归还、还给,to return something,"돌려주다, 갚다",借りたものやもらったものを元の持ち主に返す。
+dc5ced97-67f6-4add-bea0-0d75a1913530,回收、收回,回收、收回,"collection, recovery",회수,配ったものや散らばったものを集めること。
+8358043d-fd4a-409e-ac4b-61a321dcacea,歸還、交還,归还、交还,returning something,반납,借りたものを持ち主に返すこと。
+7b21dcaf-fb66-4b7c-9f00-6dca0d92d4a8,全世界、世界各地,全世界、世界各地,all over the world,전세계,世界の至る所。全世界。
+257c891a-ae00-424f-999f-50cbeb30b92c,全國性的,全国性的,nationwide,전국적인,全国的
+9fbf4464-05ff-4e31-8e7c-479e7108fd11,世界的、世界性的,世界的、世界性的,worldwide,세계적인,世界的
+0000b9a8-5f0b-415b-9adb-2f0559e4610d,搬家,搬家,moving (house),이사,住居を移すこと
+b2d79404-979d-4fcc-94ee-1e3f10bf26d4,思鄉病,思乡病,homesickness,향수병,故郷を恋しく思うこと

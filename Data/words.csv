@@ -1517,3 +1517,101 @@ cf6172a6-8dfa-47eb-ab3f-74898b45a7d2,唇,くちびる,lips,n,N3,,False,2026-12-0
 742dc96c-6ff8-42cf-8694-fc73a4e0ad70,情報,じょうほう,information,n,N4,,False,2026-12-07
 fd7f72f7-d7b8-47e9-a85d-cd157e7c651a,少女,しょうじょ,young girl,n,N2,,False,2026-12-07
 cae594c7-bf24-4295-a5ae-c6948fe67641,少年,しょうねん,young boy,n,N2,,False,2026-12-07
+769f9ebf-7ced-4e44-af38-f8d760494bf4,従姉妹,いとこ,female cousin,n,N3,,False,2026-12-08
+985f7d01-caa2-4b9d-98ac-e9d3d2118959,従兄弟,いとこ,male cousin,n,N3,,False,2026-12-08
+2ddf3341-7c4f-422e-8832-d321f3720433,伯父,おじ,uncle,n,N3,,False,2026-12-08
+c012f377-4812-4f6e-9a58-f6dcc8a1fc11,叔母,おば,aunt,n,N3,,False,2026-12-08
+c96dbf35-c60c-4f82-ae53-a2c189f53a7a,親戚,しんせき,relatives,n,N4,,False,2026-12-08
+9c1237ca-50dd-48d6-b2b6-a69d82e45a2e,叔父,おじ,uncle,n,N3,,False,2026-12-08
+2bd2495d-7a8f-4df3-8bc7-966025809a76,甥,おい,nephew,n,N3,,False,2026-12-08
+2345fdf9-1160-4016-9e5f-796a0dfa26b9,姪,めい,niece,n,N3,,False,2026-12-08
+d084d2c0-6a0b-4612-92b4-8f876fac4232,親類,しんるい,relatives,n,N3,,False,2026-12-08
+31dc25e1-6d48-48d2-9610-ab52835ec7fa,ダイヤ,だいや,schedule or diamond,n,N3,,False,2026-12-08
+08afe1ec-d80f-4367-9b25-148a2eafa4e1,ため,ため,"sake, purpose, or consequence",n,N3,,False,2026-12-08
+71e40e25-ed15-4784-b913-98fc3d3ba5ac,乱れ,みだれ,"disorder, disturbance, or confusion",n,N3,,False,2026-12-08
+47cb8b91-517d-4eec-9b98-bd757714eb35,御苑,ぎょえん,imperial garden,n,N1,,False,2026-12-08
+782c7019-2a99-4484-96bb-d9e9565e62c8,叔,しゅく,"uncle, younger brother of one's father, or a prefix for younger among brothers",n,,,False,2026-12-08
+9ed0b622-ab98-4e0f-b7de-cd19641aa708,血縁,けつえん,blood relationship,n,N1,,False,2026-12-08
+ebdd7d5b-d944-4f31-a957-dd19b8a98c26,運行,うんこう,operation,n,N2,,False,2026-12-08
+c95fbe01-eb3a-475f-ba37-bc3d2c9159f2,遅延,ちえん,delay,n,N1,,False,2026-12-08
+8efc28b9-c20f-4b9b-a7d0-9070af17aa32,ために,ために,"in order to, because of",exp,N4,,False,2026-12-08
+dac1ca0b-513a-4c67-8f3b-cccf7c9b1575,おかげ,おかげ,thanks to,n,N3,,False,2026-12-08
+fab254ec-be36-40da-ae8a-c796a56203ed,せい,せい,because of (negative),n,N3,,False,2026-12-08
+d39a0a32-694c-4de3-9338-d9114dddfaea,乱れる,みだれる,to get disordered,v,N3,,False,2026-12-08
+b22eef5d-a36b-4dae-8987-ba12e4d09f1b,崩れる,くずれる,to collapse,v,N3,,False,2026-12-08
+c5f6beb9-a501-4a59-ba8f-88a0c2facabb,庭園,ていえん,garden,n,N1,,False,2026-12-08
+c5bf1481-87c8-4b83-a90f-8fb6200d0a42,皇居,こうきょ,Imperial Palace,n,N2,,False,2026-12-08
+cb1b9218-d7e7-401c-bb94-3e3f586611f6,混乱,こんらん,confusion,n,N3,,False,2026-12-08
+9d7fd384-75d1-4fcd-9249-179b042e3799,肉親,にくしん,blood relative,n,N1,,False,2026-12-08
+3867ec19-4e2c-46ac-a607-c59f3989fbc7,血筋,ちすじ,lineage,n,N1,,False,2026-12-08
+77df625b-f1f5-4e95-801f-7dfc74df13f5,発車,はっしゃ,departure,n,N3,,False,2026-12-08
+f082c2cc-e814-413f-bf7c-c6195905e939,遅れる,おくれる,to be late,v,N4,,False,2026-12-08
+4c556018-91f6-4503-b8e1-0a088785a10e,延期,えんき,postponement,n,N3,,False,2026-12-08
+766c66b3-009e-45ca-820d-9bbadbd2ec54,支障,ししょう,obstacle,n,N1,,False,2026-12-08
+961b0524-752c-4ba5-b08d-f0de8a009a80,おかげで,おかげで,thanks to,exp,N3,,False,2026-12-08
+83048009-246a-49d3-ba91-e1f5de35b53e,せいで,せいで,because of (negative),exp,N3,,False,2026-12-08
+5cde4e3f-799e-4d57-b089-8f0a1374818b,について,について,about,exp,N3,,False,2026-12-08
+53a88086-5024-432c-ba07-c36977ebec33,恩恵,おんけい,"grace, favor",n,N1,,False,2026-12-08
+81225069-a5e8-48cc-abf2-f41bff53e593,責任,せきにん,responsibility,n,N3,,False,2026-12-08
+b97796d5-3016-4efc-9747-4a83ed5beed4,狂う,くるう,"to go mad, to get out of order",v,N2,,False,2026-12-08
+2937fa13-e69f-4302-b71b-1be303a9ac3e,倒れる,たおれる,"to fall, to collapse",v,N4,,False,2026-12-08
+f69af3ac-44f1-4a22-bb18-fdc782857afd,崩壊,ほうかい,collapse,n,N1,,False,2026-12-08
+a2ed63e7-69b3-42c4-b0b7-a2d17163b3ff,植物園,しょくぶつえん,botanical garden,n,N2,,False,2026-12-08
+687247d7-9f3f-476b-b156-9ad31cfb038d,造園,ぞうえん,landscaping,n,N1,,False,2026-12-08
+c587167d-d2e2-4f11-9459-4e95d0ae08e3,宮殿,きゅうでん,palace,n,N1,,False,2026-12-08
+ecf07e41-a549-4d8b-8adf-6d21bdb8c078,天皇,てんのう,Emperor of Japan,n,N2,,False,2026-12-08
+f10361e6-c6b5-46f6-abf8-b639e3a9dafd,城,しろ,castle,n,N2,,False,2026-12-08
+a8a0e18b-28e0-4e80-b6a7-cb7792f3e030,パニック,ぱにっく,panic,n,N2,,False,2026-12-08
+30e2dc7e-a10b-4758-9bb3-3f074fcd4178,動揺,どうよう,disturbance,n,N2,,False,2026-12-08
+19f02ea6-8086-4eca-b60b-a7227f9a1a62,錯覚,さっかく,optical illusion,n,N2,,False,2026-12-08
+7b195f53-93c0-4668-840d-194eaee6d8d5,だが,だが,however,conj,N3,,False,2026-12-08
+b00f139a-4ac6-4cca-964e-236e650c9f1e,けれども,けれども,however,conj,N4,,False,2026-12-08
+25d7f9f6-1c28-4d50-9bf0-9e7cd53cb918,それにしても,それにしても,even so,conj,N2,,False,2026-12-08
+4d190823-9a43-4c98-be2f-fe8a979948a4,そして,そして,and,conj,N5,,False,2026-12-08
+b2a7b5f4-53f1-426d-8480-5b4c4a92a0d7,それに,それに,moreover,conj,N3,,False,2026-12-08
+d2d82b72-5cc7-4c13-ae16-f54dd6608842,今から,いまから,from now,adv,N4,,False,2026-12-08
+2bb93a95-fbfb-4180-95b7-0d68eaa063d1,それ以来,それいらい,since then,adv,N3,,False,2026-12-08
+458bbbc1-afa3-42df-9d4b-99876e9c53c9,だって,だって,"because, even",conj,N3,,False,2026-12-08
+7554284b-9fc0-49e5-8f77-923b4d063f6f,たとえ,たとえ,even if,adv,N3,,False,2026-12-08
+3a8f0c3f-4e68-4ac1-82d7-23784c6611d6,かつて,かつて,"once, formerly",adv,N2,,False,2026-12-08
+1333d221-5532-48df-8be0-5fd55ab2b1bf,とっくに,とっくに,long ago,adv,N2,,False,2026-12-08
+c28f9c80-bb72-48c1-96cc-7cb9841f873f,連盟,れんめい,"league, federation",n,N1,,False,2026-12-08
+1de4804d-e9d2-402d-8088-6667d4e0d26e,秘書,ひしょ,secretary,n,N1,,False,2026-12-08
+85adf8ee-24e9-4fb3-8269-b4ca917fd445,史料,しりょう,historical materials,n,N1,,False,2026-12-08
+96ded0d4-f4b9-498e-a201-fc9ed61aa656,生前,せいぜん,in one's lifetime,n,N1,,False,2026-12-08
+0d259273-152d-4eff-8272-871120182cf7,本人,ほんにん,the person himself/herself,n,N2,,False,2026-12-08
+651c001a-5a2b-459e-a8a3-7204ac116e12,寄贈,きぞう,"donation, presentation",n,N1,,False,2026-12-08
+6f9c06d5-b24f-4ecc-ae9e-dc4aa3e11dc1,突如,とつじょ,"suddenly, abruptly",adv,N1,,False,2026-12-08
+a2f0f2c9-b9cc-4bde-9af5-8aab723f8aa3,返還,はんかん,"restoration, return",n,N1,,False,2026-12-08
+b117060d-8126-472b-b031-86150a348684,起こし,おこし,"awakening, raising, starting",n,N3,,False,2026-12-08
+257dc7c0-d1e3-4c17-9af6-ecd73c99b989,意向,いこう,"intention, idea, direction",n,N1,,False,2026-12-08
+3daee483-6dc1-4732-9657-c6eceaf21292,保持,ほじ,"retention, maintenance, preservation",n,N1,,False,2026-12-08
+acf9b621-f4b5-4d1e-ad74-d44fd2e36330,若き,わかき,young,adj,N2,,False,2026-12-08
+c83a284c-8269-4ac8-9dc3-c86d32468e0f,数千万,すうせんまん,tens of millions,num,N2,,False,2026-12-08
+ca4c5335-02ef-43c4-b8ad-62633b6b0f8c,成長,せいちょう,"growth, development",n,N3,,False,2026-12-08
+b5baca53-2aca-4a17-aaf2-6f6d99b873b0,万々歳,ばんばんざい,"magnificent, wonderful, highly successful",n,N1,,False,2026-12-08
+2eb7f64d-548c-42cb-9dab-06ec1d45d81d,自ら,みずから,"oneself, personally",adv,N2,,False,2026-12-08
+eb7a711f-71a1-448f-8614-010c310d7969,訴訟,そしょう,lawsuit,n,N1,,False,2026-12-08
+e102d403-238c-4a69-8052-c5f56f5242be,検察官,けんさつかん,prosecutor,n,N1,,False,2026-12-08
+04ab5f6f-0ded-4bfd-9792-ea0bc011a311,組織,そしき,organization,n,N2,,False,2026-12-08
+7ba9bfb3-f4cf-4f45-ac0f-b7a8e3e83ed2,協会,きょうかい,association,n,N3,,False,2026-12-08
+8db29f87-2761-4114-a454-90506dd07d23,加盟,かめい,joining an association,n,N1,,False,2026-12-08
+1a5f8bee-4c05-49b7-852f-85e148ccc5ca,上司,じょうし,"boss, superior",n,N3,,False,2026-12-08
+edd4ec59-5e7b-49db-acbc-02419df0c90d,書類,しょるい,documents,n,N3,,False,2026-12-08
+fa9fc6fc-c6ff-4f74-8f9c-690315e47774,文献,ぶんけん,"literature, books",n,N1,,False,2026-12-08
+b5c53c2f-ff0a-4415-968f-3bcbcb4e82c6,死後,しご,after death,n,N2,,False,2026-12-08
+d1b6f422-0cde-49d4-b74c-ae3502ea924e,遺言,ゆいごん,"will, testament",n,N1,,False,2026-12-08
+9bf1ffc9-c13a-4f73-943e-9621cba4d02a,故人,こじん,the deceased,n,N1,,False,2026-12-08
+2d159d74-82e8-4ba7-9cc1-f23b07bd6b0c,関係者,かんけいしゃ,related person,n,N2,,False,2026-12-08
+dce6454e-f410-474a-9a73-91c3f23f221e,寄付,きふ,"contribution, donation",n,N2,,False,2026-12-08
+bde9bb27-f12d-4df4-9083-df33369f3720,提供,ていきょう,"offering, providing",n,N2,,False,2026-12-08
+f7ac35f6-3abe-4cea-be7a-ee5a119f6bf3,贈る,おくる,"to give, to present",v,N3,,False,2026-12-08
+4b6c5856-5097-4eab-af09-a2922a7bf9aa,思わず,おもわず,"unintentionally, involuntarily",adv,N2,,False,2026-12-08
+a4319335-5f94-4087-98ed-71f261f14875,返す,かえす,to return something,v,N4,,False,2026-12-08
+dc5ced97-67f6-4add-bea0-0d75a1913530,回収,かいしゅう,"collection, recovery",n,N2,,False,2026-12-08
+8358043d-fd4a-409e-ac4b-61a321dcacea,返却,へんきゃく,returning something,n,N3,,False,2026-12-08
+7b21dcaf-fb66-4b7c-9f00-6dca0d92d4a8,世界中,せかいじゅう,all over the world,n,N3,,False,2026-12-08
+257c891a-ae00-424f-999f-50cbeb30b92c,全国的,ぜんこくてき,"nationwide, national",adj-na,N3,,False,2026-12-08
+9fbf4464-05ff-4e31-8e7c-479e7108fd11,世界的,せかいてき,"worldwide, global, world",adj-na,N3,,False,2026-12-08
+0000b9a8-5f0b-415b-9adb-2f0559e4610d,引越し,ひっこし,moving (house),n,N3,,False,2026-12-08
+b2d79404-979d-4fcc-94ee-1e3f10bf26d4,ホームシック,ホームシック,homesickness,n,N2,,False,2026-12-08
