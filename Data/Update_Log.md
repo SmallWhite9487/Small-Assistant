@@ -1,5 +1,5 @@
-## 2026-12-07
-*Build.261209.01*  
+## 2026-12-09
+*Build.261209.03*  
 > [zh-TW] 1. 新增了聆聽練習，現在可以讓 AI 生成聆聽練習，也有對應的題目以供作答。  
 > [zh-CN] 1. 新增了听力练习，现在可以让 AI 生成听力练习，也有对应的题目供作答。  
 > [en] 1. Added listening practice. AI can now generate listening exercises with corresponding questions to answer.  
