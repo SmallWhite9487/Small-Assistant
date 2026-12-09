@@ -46,4 +46,4 @@ def jlpt_level(data: dict) -> str:
     value = data.get("jlpt_level", "")
     if not isinstance(value, str) or value.strip().upper() not in {"", "N5", "N4", "N3", "N2", "N1"}:
         raise ApiError("JLPT level must be N5, N4, N3, N2, N1, or empty.")
-    return value.strip().upper()
+    return value.strip().upper() or "N5"

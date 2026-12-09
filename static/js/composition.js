@@ -4,6 +4,7 @@
   const KEY = "sa.composition.v2";
   const LEGACY_KEY = "sa.composition";
   const CATEGORIES = ["adj", "n", "v", "adv"];
+  const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
   const state = {
     mode: "free",
     words: [],
@@ -16,6 +17,7 @@
     loaded: false,
     pending: false,
     revision: 0,
+    levelRange: null,
   };
   const $ = (id) => document.getElementById(id);
   const tooltip = document.createElement("div");
@@ -90,6 +92,8 @@
         wordCounts: Object.fromEntries(state.wordCounts),
         grammarCount: $("grammar-count").value,
         text: $("comp-text").value,
+        title: $("comp-title").value,
+        levelRange: state.levelRange,
         feedback: state.feedback,
         feedbackLanguage: state.feedbackLanguage,
       }));
@@ -112,6 +116,19 @@
 
   function paintMode() {
     $("challenge-settings").hidden = state.mode !== "challenge";
+    const titleField = $("composition-title-field");
+    const settingsGrid = $("composition-settings");
+    if (titleField) titleField.hidden = state.mode !== "free";
+    if (settingsGrid) settingsGrid.classList.toggle("challenge", state.mode === "challenge");
+  }
+
+  function renderLevelFilter() {
+    $("comp-level-all").hidden = Boolean(state.levelRange);
+    $("comp-level-range").hidden = !state.levelRange;
+    if (state.levelRange) {
+      $("comp-level-from").value = state.levelRange[0];
+      $("comp-level-to").value = state.levelRange[1];
+    }
     for (const button of $("mode-group").querySelectorAll("[data-mode]")) {
       const active = button.dataset.mode === state.mode;
       button.classList.toggle("active", active);
@@ -392,6 +409,97 @@
     return block;
   }
 
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    })[char]);
+  }
+
+  function correctedMarkup(text) {
+    const source = String(text);
+    const pattern = /\{([^{}]*)\}\[([^\[\]]*)\]/g;
+    let output = "";
+    let cursor = 0;
+    let match;
+    while ((match = pattern.exec(source))) {
+      output += escapeHtml(source.slice(cursor, match.index)).replace(/\n/g, "<br>");
+      let revised = match[1];
+      let original = match[2];
+      if (revised.startsWith("<") && revised.endsWith(">")
+          && (original === "" || (original.startsWith("<") && original.endsWith(">")))) {
+        revised = revised.slice(1, -1);
+        if (original) original = original.slice(1, -1);
+      }
+      output += `<mark class="composition-correction" data-original="${escapeHtml(original)}" tabindex="0">${escapeHtml(revised)}</mark>`;
+      cursor = pattern.lastIndex;
+    }
+    output += escapeHtml(source.slice(cursor)).replace(/\n/g, "<br>");
+    return output;
+  }
+
+  function bindCorrectionMarks(box) {
+    box.querySelectorAll(".composition-correction").forEach((mark) => {
+      mark.addEventListener("mouseenter", () => showTooltip(mark, [["composition.original", mark.dataset.original || SA.t("composition.added")]]));
+      mark.addEventListener("focus", () => showTooltip(mark, [["composition.original", mark.dataset.original || SA.t("composition.added")]]));
+      mark.addEventListener("mouseleave", () => hideTooltip());
+      mark.addEventListener("blur", () => hideTooltip());
+    });
+  }
+
+  function renderOriginalPreview(text, corrections) {
+    let preview = $("composition-original-preview");
+    if (!preview) {
+      preview = document.createElement("div");
+      preview.id = "composition-original-preview";
+      preview.className = "composition-original-preview";
+    }
+    preview.replaceChildren();
+    const heading = document.createElement("span");
+    heading.className = "feedback-label";
+    heading.textContent = SA.t("composition.original_text");
+    preview.append(heading);
+    let rest = text;
+    const unique = [];
+    for (const item of corrections || []) {
+      if (typeof item.original === "string" && item.original && !unique.includes(item.original)) unique.push(item.original);
+    }
+    let cursor = 0;
+    for (const original of unique) {
+      const index = rest.indexOf(original, cursor);
+      if (index < 0) continue;
+      if (index > cursor) preview.append(document.createTextNode(rest.slice(cursor, index)));
+      const mark = document.createElement("mark");
+      mark.className = "composition-original-mark";
+      mark.dataset.original = original;
+      mark.textContent = original;
+      preview.append(mark);
+      cursor = index + original.length;
+    }
+    if (cursor < rest.length) preview.append(document.createTextNode(rest.slice(cursor)));
+    return preview;
+  }
+
+  function locateOriginalCorrection(item) {
+    const textarea = $("comp-text");
+    const preview = $("composition-original-preview");
+    if (!item || typeof item.original !== "string") return;
+    const start = textarea.value.indexOf(item.original);
+    if (start >= 0) {
+      textarea.focus();
+      textarea.setSelectionRange(start, start + item.original.length);
+      const lineHeight = Number.parseFloat(getComputedStyle(textarea).lineHeight) || 28;
+      const before = textarea.value.slice(0, start).split("\n").length - 1;
+      textarea.scrollTop = Math.max(0, before * lineHeight - textarea.clientHeight / 3);
+    }
+    if (preview) {
+      preview.scrollIntoView({ behavior: "smooth", block: "center" });
+      for (const mark of preview.querySelectorAll(".composition-original-mark")) {
+        const active = mark.dataset.original === item.original;
+        mark.classList.toggle("active", active);
+      }
+    }
+  }
+
   function renderFeedback() {
     const box = $("feedback");
     box.replaceChildren();
@@ -403,7 +511,18 @@
       return;
     }
     const feedback = state.feedback;
-    box.append(feedbackBlock(SA.t("composition.corrected"), feedback.corrected));
+    const corrected = document.createElement("div");
+    corrected.className = "feedback-block";
+    const correctedHeading = document.createElement("span");
+    correctedHeading.className = "feedback-label";
+    correctedHeading.textContent = SA.t("composition.corrected");
+    const correctedBody = document.createElement("div");
+    correctedBody.className = "composition-corrected";
+    correctedBody.innerHTML = correctedMarkup(feedback.corrected);
+    corrected.append(correctedHeading, correctedBody);
+    bindCorrectionMarks(correctedBody);
+    box.append(corrected);
+    box.append(renderOriginalPreview($("comp-text").value, feedback.corrections));
     box.append(feedbackBlock(SA.t("composition.evaluation"), feedback.evaluation));
     if (Array.isArray(feedback.corrections)) {
       const block = document.createElement("div");
@@ -418,7 +537,21 @@
       for (const item of feedback.corrections) {
         const entry = document.createElement("div");
         entry.className = "feedback-correction";
-        entry.textContent = item.original + " → " + item.revised + "\n" + item.explanation;
+        entry.tabIndex = 0;
+        entry.setAttribute("role", "button");
+        entry.innerHTML = "";
+        entry.append(document.createTextNode(item.original + " → " + item.revised));
+        const explanation = document.createElement("div");
+        explanation.className = "feedback-correction-explanation";
+        explanation.textContent = item.explanation;
+        entry.append(explanation);
+        entry.addEventListener("click", () => locateOriginalCorrection(item));
+        entry.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            locateOriginalCorrection(item);
+          }
+        });
         block.append(entry);
       }
       box.append(block);
@@ -515,6 +648,9 @@
     const revision = state.revision;
     const feedbackLanguage = SA.language();
     const body = {
+      title: $("comp-title").value.trim(),
+      level: state.levelRange ? state.levelRange[1] : "N5",
+      level_range: state.levelRange,
       words: state.mode === "challenge" ? state.drawn.map((item) => item.word) : [],
       grammar_points: state.mode === "challenge" ? state.drawnGrammar.map((item) => ({
         pattern: item.pattern, connection: item.connection, meaning: item.meaning,
@@ -567,12 +703,18 @@
       needsReview = restoreWordCounts(saved);
       $("grammar-count").value = saved.grammarCount ?? (saved.count === 10 ? 5 : 3);
       if (typeof saved.text === "string") $("comp-text").value = saved.text;
+      if (typeof saved.title === "string") $("comp-title").value = saved.title;
+      if (Array.isArray(saved.levelRange) && saved.levelRange.length === 2
+          && saved.levelRange.every((level) => LEVELS.includes(level))) {
+        state.levelRange = saved.levelRange.slice().sort((a, b) => LEVELS.indexOf(a) - LEVELS.indexOf(b));
+      }
       if (saved.feedbackLanguage === SA.language() && saved.feedback && typeof saved.feedback.corrected === "string" && typeof saved.feedback.evaluation === "string") {
         state.feedback = saved.feedback;
         state.feedbackLanguage = saved.feedbackLanguage;
       }
     }
     paintMode();
+    renderLevelFilter();
     updateCount();
     renderChips();
     renderFeedback();
@@ -580,7 +722,7 @@
     renderWordCounts();
     if (needsReview) setDrawStatus(SA.t("composition.migrated_counts"));
     if (saved) saveState();
-    for (const control of document.querySelectorAll("#mode-group button, #grammar-count, #draw-words, #comp-text, #submit-composition")) {
+    for (const control of document.querySelectorAll("#mode-group button, #grammar-count, #draw-words, #comp-text, #comp-title, #comp-level-all, #comp-level-from, #comp-level-to, #comp-level-reset, #submit-composition")) {
       control.disabled = false;
     }
     try {
@@ -610,6 +752,28 @@
     setDrawStatus("");
     saveState();
   });
+  $("comp-title").addEventListener("input", () => {
+    changed();
+  });
+  $("comp-level-all").addEventListener("click", () => {
+    state.levelRange = ["N5", "N1"];
+    renderLevelFilter();
+    changed();
+  });
+  $("comp-level-reset").addEventListener("click", () => {
+    state.levelRange = null;
+    renderLevelFilter();
+    changed();
+  });
+  for (const id of ["comp-level-from", "comp-level-to"]) {
+    $(id).addEventListener("change", () => {
+      const range = [$("comp-level-from").value, $("comp-level-to").value];
+      if (!range.every((level) => LEVELS.includes(level))) return;
+      state.levelRange = range.sort((a, b) => LEVELS.indexOf(a) - LEVELS.indexOf(b));
+      renderLevelFilter();
+      changed();
+    });
+  }
   $("draw-words").addEventListener("click", drawItems);
   $("submit-composition").addEventListener("click", submit);
   $("comp-text").addEventListener("input", () => {

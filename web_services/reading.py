@@ -57,7 +57,7 @@ def _plan(level: str, total: int, items: list[dict], field: str, rotation: int, 
     seen = set()
     for item in items:
         item_id = item.get("id")
-        name = str(item.get("jlpt_level", "")).strip().upper()
+        name = str(item.get("jlpt_level", "")).strip().upper() or "N5"
         if (isinstance(item_id, str) and item_id and item_id not in seen
                 and name in pools and isinstance(item.get(field), str) and item[field].strip()):
             pools[name].append(item)
@@ -228,22 +228,7 @@ class ReadingService:
             raise ApiError("Could not read the reading exercise.", 500) from error
         if not isinstance(record, dict) or record.get("id") != record_id or record.get("version") != 1:
             raise ApiError("The reading exercise is invalid.", 500)
-        progress_path = self._progress_path(profile, record_id)
-        try:
-            with progress_path.open(encoding="utf-8") as file:
-                progress = json.load(file)
-        except FileNotFoundError:
-            progress = {"progress": [None] * len(record["questions"]), "finished": False, "last_score": None}
-        except (OSError, ValueError) as error:
-            raise ApiError("Could not read reading progress.", 500) from error
-        if (not isinstance(progress, dict) or not isinstance(progress.get("progress"), list)
-                or len(progress["progress"]) != len(record["questions"])
-                or any(answer is not None and (type(answer) is not int or answer not in range(4))
-                       for answer in progress["progress"])
-                or type(progress.get("finished")) is not bool
-                or "last_score" not in progress):
-            raise ApiError("The reading progress is invalid.", 500)
-        record.update(progress)
+        record.update(progress=[None] * len(record["questions"]), finished=False, last_score=None)
         return record
 
     def _write(self, profile: str, record: dict) -> None:
@@ -254,14 +239,6 @@ class ReadingService:
                            if key not in ("progress", "finished", "last_score")}, file, ensure_ascii=False, indent=2)
         except OSError as error:
             raise ApiError("Could not save the reading exercise.", 500) from error
-
-    def _write_progress(self, profile: str, record: dict) -> None:
-        try:
-            with atomic_text_writer(self._progress_path(profile, record["id"])) as file:
-                json.dump({key: record[key] for key in ("progress", "finished", "last_score")},
-                          file, ensure_ascii=False, indent=2)
-        except OSError as error:
-            raise ApiError("Could not save reading progress.", 500) from error
 
     def _records(self, profile: str) -> list[dict]:
         directory = self.directory
@@ -400,7 +377,6 @@ class ReadingService:
                     "correct": sum(answer == question["answer"] for answer, question in zip(answers, record["questions"])),
                     "total": len(answers),
                 }
-            self._write_progress(profile, record)
             return self._public(record)
 
     def retake(self, code: str, record_id: str) -> dict:
@@ -411,7 +387,6 @@ class ReadingService:
                 raise ApiError("This exercise cannot be restarted.", 409)
             record["finished"] = False
             record["progress"] = [None] * len(record["questions"])
-            self._write_progress(profile, record)
             return self._public(record)
 
     def delete(self, code: str, record_id: str) -> None:

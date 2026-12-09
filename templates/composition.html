@@ -16,6 +16,26 @@
         <button class="seg-btn active" type="button" data-mode="free" aria-pressed="true" data-i18n="composition.free" disabled>Free writing</button>
         <button class="seg-btn" type="button" data-mode="challenge" aria-pressed="false" data-i18n="composition.challenge" disabled>Word challenge</button>
       </div>
+      <div class="composition-settings-grid" id="composition-settings">
+        <label class="composition-title-field" id="composition-title-field">
+          <span class="side-label" data-i18n="composition.title_label">Article title</span>
+          <input class="input" id="comp-title" type="text" maxlength="200"
+                 data-i18n-placeholder="composition.title_placeholder" placeholder="Optional">
+        </label>
+        <div class="composition-level-field">
+          <span class="side-label" data-i18n="composition.level">JLPT level</span>
+          <button class="btn sm" id="comp-level-all" type="button" data-i18n="reading.all_levels">All levels</button>
+          <div class="composition-level-range" id="comp-level-range" hidden>
+            <select class="input composition-level-select" id="comp-level-from" aria-label="Starting JLPT level" data-i18n-aria-label="revision.level_from">
+              <option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option>
+            </select>
+            <button class="btn sm composition-level-reset" id="comp-level-reset" type="button" aria-label="Show all levels" data-i18n-aria-label="revision.level_all">~</button>
+            <select class="input composition-level-select" id="comp-level-to" aria-label="Target JLPT level" data-i18n-aria-label="revision.level_to">
+              <option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option>
+            </select>
+          </div>
+        </div>
+      </div>
     </section>
     <section class="card" id="challenge-settings" hidden>
       <div class="card-head">
@@ -103,5 +123,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/composition.js') }}"></script>
+<script src="{{ url_for('static', filename='js/composition.js', v=3) }}"></script>
 {% endblock %}

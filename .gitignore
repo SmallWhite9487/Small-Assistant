@@ -254,3 +254,6 @@ tests/*
 !tests/test_info.py
 !tests/test_listening.py
 !tests/test_listening.js
+!tests/test_composition.js
+!tests/test_exercise_attempts.py
+!tests/test_listening_attempts.js

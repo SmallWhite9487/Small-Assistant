@@ -1,3 +1,12 @@
+## 2026-12-10
+*Build.261210.01*  
+> [zh-TW] 1. 優化了作文練習，現在可以輸入文章標題和選擇詞語的 JLPT 等級。優化了作文練習中 AI 評語的可讀性，現在可以點擊卡片來快速了解可改進的地方。  
+> [zh-CN] 1. 优化了作文练习，现在可以输入文章标题和选择词语的 JLPT 等级。优化了作文练习中 AI 评语的可读性，现在可以点击卡片快速了解可以改进的地方。  
+> [en] 1. Improved composition practice: you can now enter a title and select the JLPT level of vocabulary. AI feedback is easier to read, and you can click a card to quickly see what can be improved.  
+> [ko] 1. 작문 연습을 개선하여 글 제목을 입력하고 단어의 JLPT 등급을 선택할 수 있습니다. AI 평가의 가독성을 높였으며, 카드를 클릭하면 개선할 부분을 빠르게 확인할 수 있습니다.  
+> [ja] 1. 作文練習を改善し、文章のタイトルを入力して単語のJLPTレベルを選べるようにしました。AIによる講評も読みやすくなり、カードをクリックすると改善点をすばやく確認できます。  
+> [ja-Hani] 1. 作文練習改善。文章題名入力及単語JLPT等級選択可能。AI講評可読性改善、札押下後改善点迅速確認可能。  
+
 ## 2026-12-09
 *Build.261209.03*  
 > [zh-TW] 1. 新增了聆聽練習，現在可以讓 AI 生成聆聽練習，也有對應的題目以供作答。  

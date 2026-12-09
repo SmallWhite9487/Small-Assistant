@@ -14,7 +14,6 @@ from mutagen import MutagenError
 from mutagen.mp3 import MP3
 
 from modules.ai_service import AIService
-from modules.atomic import atomic_text_writer
 from modules.data_paths import DATA_DIR
 from modules.prompts import load_prompt
 from .common import ApiError
@@ -145,21 +144,11 @@ class ListeningService(ReadingService):
 
     def _read(self, profile: str, record_id: str) -> dict:
         record = super()._read(profile, record_id)
-        played = record.setdefault("audio_played", False)
-        if type(played) is not bool:
-            raise ApiError("The listening progress is invalid.", 500)
+        record["audio_played"] = False
         return record
 
     def _write(self, profile: str, record: dict) -> None:
         super()._write(profile, {key: value for key, value in record.items() if key != "audio_played"})
-
-    def _write_progress(self, profile: str, record: dict) -> None:
-        try:
-            with atomic_text_writer(self._progress_path(profile, record["id"])) as file:
-                json.dump({key: record[key] for key in ("progress", "finished", "last_score", "audio_played")},
-                          file, ensure_ascii=False, indent=2)
-        except OSError as error:
-            raise ApiError("Could not save listening progress.", 500) from error
 
     @staticmethod
     def _public(record: dict) -> dict:
@@ -260,14 +249,10 @@ class ListeningService(ReadingService):
             path = self._audio_path(record_id)
             if record["status"] != "ready" or not path.is_file():
                 raise ApiError("Listening audio is not available.", 404)
-            if record["audio_played"]:
-                raise ApiError("This attempt's audio has already been played.", 409)
             try:
                 audio = path.read_bytes()
             except OSError as error:
                 raise ApiError("Could not read listening audio.", 500) from error
-            record["audio_played"] = True
-            self._write_progress(profile, record)
             return audio
 
     def hint(self, code: str, record_id: str) -> list[dict]:
@@ -277,18 +262,6 @@ class ListeningService(ReadingService):
             if record["status"] != "ready":
                 raise ApiError("The listening hint is not available.", 409)
             return record["article"]["lines"]
-
-    def retake(self, code: str, record_id: str) -> dict:
-        profile = self._profile(code)
-        with self.lock:
-            record = self._read(profile, record_id)
-            if record["status"] != "ready":
-                raise ApiError("This exercise cannot be restarted.", 409)
-            record["finished"] = False
-            record["progress"] = [None] * len(record["questions"])
-            record["audio_played"] = False
-            self._write_progress(profile, record)
-            return self._public(record)
 
     def delete(self, code: str, record_id: str) -> None:
         with self.lock:

@@ -49,7 +49,8 @@ class GrammarService:
         with self.path.open(newline="", encoding="utf-8") as file:
             return [
                 {field: (row.get(field) or "") for field in GRAMMAR_FIELDS}
-                | {"check_ai": "False" if row.get("check_ai") == "False" else "True"}
+                | {"check_ai": "False" if row.get("check_ai") == "False" else "True",
+                   "jlpt_level": str(row.get("jlpt_level", "")).strip().upper() or "N5"}
                 for row in csv.DictReader(file)
                 if row.get("id")
             ]

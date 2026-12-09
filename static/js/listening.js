@@ -151,6 +151,7 @@
         busy(true);
         try {
           const data = await SA.api("/api/listening/" + encodeURIComponent(item.id));
+          stopAudio();
           show(data.listening);
           status("");
         } catch (error) { status(error.message, true); } finally { busy(false); }

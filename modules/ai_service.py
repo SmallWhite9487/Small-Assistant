@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+import re
 import time
 from urllib.request import Request, urlopen
 
@@ -286,6 +287,9 @@ class AIService:
         provider: str,
         language: str = "English",
         grammar_points: list[dict[str, str]] | None = None,
+        level: str = "N5",
+        level_range: list[str] | None = None,
+        title: str = "",
     ) -> dict:
         schema: dict[str, object] = {
             "type": "object",
@@ -314,6 +318,9 @@ class AIService:
         prompt = json.dumps(
             {
                 "evaluation_language": language,
+                "jlpt_level": level,
+                "jlpt_level_range": level_range,
+                "title": title,
                 "required_words": words,
                 "required_grammar_points": grammar_points or [],
                 "composition": text,
@@ -352,6 +359,9 @@ class AIService:
                    for item in result["unused_grammar"])
         ):
             raise ValueError("The AI returned unknown challenge items. Please try again.")
+        marked = re.findall(r"\{<([\s\S]*?)>\}\[<([\s\S]*?)>\]", result["corrected"])
+        if marked and len(marked) != len(result["corrections"]):
+            raise ValueError("The AI returned mismatched correction markers. Please try again.")
         return {key: result[key] for key in ("corrected", "evaluation", "corrections", "unused_words", "unused_grammar")}
 
     @classmethod

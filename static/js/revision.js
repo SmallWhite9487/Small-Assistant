@@ -63,7 +63,7 @@
     return state.words.filter((word) => {
       if (state.posFilter && !state.posFilter.matches(word)) return false;
       if (state.levelRange) {
-        const index = LEVELS.indexOf(String(word.jlpt_level || "").trim().toUpperCase());
+        const index = LEVELS.indexOf(String(word.jlpt_level || "N5").trim().toUpperCase());
         if (index < LEVELS.indexOf(state.levelRange[0]) || index > LEVELS.indexOf(state.levelRange[1])) return false;
       }
       if (state.dateRange === "all") return true;

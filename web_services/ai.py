@@ -77,6 +77,17 @@ class AIChecker:
             raise ApiError("The drawn grammar points are invalid.")
         if not isinstance(text, str) or not text.strip():
             raise ApiError("Write something first.")
+        level = data.get("level", "N5")
+        if not isinstance(level, str) or level not in {"N5", "N4", "N3", "N2", "N1"}:
+            raise ApiError("Choose a JLPT level.")
+        level_range = data.get("level_range")
+        if level_range is not None:
+            if (not isinstance(level_range, list) or len(level_range) != 2
+                    or not all(isinstance(item, str) and item in {"N5", "N4", "N3", "N2", "N1"} for item in level_range)):
+                raise ApiError("Choose a valid JLPT level range.")
+        title = data.get("title", "")
+        if not isinstance(title, str) or len(title) > 200:
+            raise ApiError("The composition title is too long.")
         provider = cls.provider(data)
         language_code = data.get("language")
         if not isinstance(language_code, str):
@@ -91,6 +102,9 @@ class AIChecker:
                 provider,
                 language,
                 grammar_points=grammar_points,
+                level=level,
+                level_range=level_range,
+                title=title.strip(),
             )
         except ValueError as error:
             raise ApiError(str(error)) from error

@@ -58,7 +58,13 @@ class WordService:
 
     @staticmethod
     def _with_meanings(words: list[dict[str, str]], meanings: dict[str, dict[str, str]]) -> list[dict]:
-        return MeaningsStore.attach(words, meanings)
+        normalized = [
+            {**word, "jlpt_level": str(word.get("jlpt_level", "")).strip().upper() or "N5"}
+            if str(word.get("jlpt_level", "")).strip().upper() in {"", "N5", "N4", "N3", "N2", "N1"}
+            else word
+            for word in words
+        ]
+        return MeaningsStore.attach(normalized, meanings)
 
     def all(self) -> list[dict]:
         with self.lock:
