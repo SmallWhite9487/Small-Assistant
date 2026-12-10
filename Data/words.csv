@@ -1306,7 +1306,6 @@ eaa2a3d1-43c2-4a16-886a-d1f8b794a148,都合がいい,つごうがいい,convenie
 d997d6bf-9deb-481d-a76d-10f0ce67bc16,調整する,ちょうせいする,to adjust,v,N3,,False,2026-12-04
 f9ed4ec5-6ece-4b4a-b7c0-ea8b2fd2639e,打ち合わせ,うちあわせ,meeting; consultation,n,N3,,False,2026-12-04
 87b94c23-b995-4a0a-80c7-7886fc66a9f8,変更,へんこう,change,n,N3,,False,2026-12-04
-33479911-fdb5-46a7-ba4e-7035b39c6350,期間,きかん,period,n,N3,,False,2026-12-04
 9afaefd3-0477-4d8c-b2bb-4f6fe785aa4e,計画,けいかく,plan,n,N3,,False,2026-12-04
 7d84f461-4741-44cc-aff3-cf13e3cda0b5,合わせる,あわせる,to match; to adjust,v,N4,,False,2026-12-04
 c0d6d3a8-9207-4a39-b4bd-ac9cfa0beb29,整理,せいり,arrangement,n,N3,,False,2026-12-04
@@ -1615,3 +1614,13 @@ dc5ced97-67f6-4add-bea0-0d75a1913530,回収,かいしゅう,"collection, recover
 9fbf4464-05ff-4e31-8e7c-479e7108fd11,世界的,せかいてき,"worldwide, global, world",adj-na,N3,,False,2026-12-08
 0000b9a8-5f0b-415b-9adb-2f0559e4610d,引越し,ひっこし,moving (house),n,N3,,False,2026-12-08
 b2d79404-979d-4fcc-94ee-1e3f10bf26d4,ホームシック,ホームシック,homesickness,n,N2,,False,2026-12-08
+1b77dffe-5a9f-4fd7-ac4e-483b6f14f51f,期間,きかん,period; term; interval,n,N3,,False,2026-12-10
+c69e2f90-88c9-4248-9d9f-866ca1e46232,限定,げんてい,limit; restriction; limitation,n,N2,,False,2026-12-10
+9c8e7321-11ef-4390-86c9-319b85a4b47c,検定的,,,,N5,,False,2026-12-10
+17b21397-8817-4634-ab5c-b767e22a6d73,期間限定,きかんげんてい,limited time; for a limited period,n,N2,,False,2026-12-10
+79daf25c-d6c3-47d9-98ef-b22d609babea,長期間,ちょうきかん,long period of time,n,N2,,False,2026-12-10
+953b21e0-44fa-42b6-9279-767f5edb6057,短期間,たんきかん,short period of time,n,N2,,False,2026-12-10
+197bd92d-16ef-4b8f-84cd-31e439de1b05,限定する,げんていする,to limit; to restrict,v,N2,,False,2026-12-10
+32bdb113-6ed6-44b5-aead-e4d6cb10c074,制限,せいげん,restriction; restraint; limitation,n,N3,,False,2026-12-10
+7742c2e8-7e86-4f68-8be3-3223f93f9e7a,限定的,げんていてき,limited; restrictive,adj-na,N1,,False,2026-12-10
+85706878-4ce9-4bbe-b1c1-01845e9bd65a,数量限定,すうりょうげんてい,limited quantity,n,N2,,False,2026-12-10
