@@ -439,7 +439,7 @@
     "japanese_word_required": "词语 *",
     "kana_reading": "假名读音",
     "meaning_required": "意思 *",
-    "pos_example": "只填一个：名词 n、动词 v、形容词 adj、副词 adv、代名词 pron、固定表达 exp。な形容词可填 adj-na；不确定可留空。",
+    "pos_example": "只填一个：名词 n、动词 v、形容词 adj、副词 adv、代词 pron、固定表达 exp。い形容词和な形容词都填 adj；不确定可留空。",
     "notes": "备注",
     "optional": "（选填）",
     "check_ai_aria": "标记待检查词语",

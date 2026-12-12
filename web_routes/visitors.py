@@ -1,5 +1,4 @@
 from flask import Blueprint, g, jsonify
-
 from .common import visitors
 
 
@@ -12,3 +11,8 @@ def api_presence():
     if error is not None:
         raise error
     return jsonify(visitors.summary())
+
+
+@bp.get("/api/health")
+def api_health():
+    return jsonify(status="ok")

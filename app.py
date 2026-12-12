@@ -163,6 +163,8 @@ def csrf_token() -> str:
 
 
 def require_access():
+    if request.endpoint == "visitors.api_health":
+        return None
     if request.method not in {"GET", "HEAD", "OPTIONS"}:
         origin = request.headers.get("Origin")
         if origin and urlsplit(origin).netloc != request.host:
@@ -283,7 +285,7 @@ def access_log(response):
 
 
 def identify_device():
-    if request.endpoint == "static":
+    if request.endpoint in {"static", "visitors.api_health"}:
         return
     code = request.cookies.get("sa_device", "")
     g.new_device = not UserDataService.valid_code(code)
@@ -291,7 +293,7 @@ def identify_device():
 
 
 def track_visit():
-    if request.endpoint == "static":
+    if request.endpoint in {"static", "visitors.api_health"}:
         return
     try:
         visitors = current_app.extensions["small_assistant"]["visitors"]

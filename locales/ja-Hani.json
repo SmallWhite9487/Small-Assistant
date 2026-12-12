@@ -443,7 +443,7 @@
     "japanese_word_required": "語彙 *",
     "kana_reading": "仮名読音",
     "meaning_required": "意味 *",
-    "pos_example": "主要品詞一個限定：名詞 n、動詞 v、形容詞 adj、副詞 adv、代名詞 pron、定型表現 exp。な形容詞 adj-na。不明時空欄可。",
+    "pos_example": "主要品詞一個限定：名詞 n、動詞 v、形容詞 adj、副詞 adv、代名詞 pron、定型表現 exp。い形容詞及びな形容詞は共に adj。不明時空欄可。",
     "notes": "備考",
     "optional": "（任意）",
     "check_ai_aria": "検査対象印付",

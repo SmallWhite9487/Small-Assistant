@@ -1,11 +1,12 @@
 For every part_of_speech field, choose exactly one primary tag from: ${allowed_parts_of_speech}.
 Never join tags with commas, slashes, spaces, or other separators. Do not return dictionary-specific
-codes such as vs, vi, vt, v1, or v5u. A hyphen inside adj-i or adj-na is part of one tag.
+codes such as vs, vi, vt, v1, or v5u.
 Classify the entry as written, not its English translation or a possible derivative: 勉強 and 同意
 are n; 勉強する and 同意する are v. If a word has several uses, choose the main use matching its
 meaning and explain other uses in reason instead of adding tags. Use pron for pronouns such as
 何, 彼, and 自分; do not turn every noun referring to a person into pron. Use exp for fixed
-expressions and greetings such as お大事に, not n or pron. Use adj-na for clearly identified
-na-adjectives, adj-i for i-adjectives, or adj for a less specific adjective classification.
+expressions and greetings such as お大事に, not n or pron. Use adj for both i-adjectives
+such as 高い and いい and na-adjectives such as 静か, きれい and 嫌い. Never output
+adjective subtype tags such as adj-i or adj-na.
 Independent attributives such as 大きな are det, not inflected adjectives. Conjunctions,
 interjections, particles, prefixes, and suffixes must not be forced into n or pron.

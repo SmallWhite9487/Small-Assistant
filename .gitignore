@@ -232,7 +232,8 @@ user_weights/
 Data/user_data/
 Data/Articles/*
 !Data/Articles/.gitkeep
-Data/Listening/
+Data/Listening/*
+!Data/Listening/.gitkeep
 weights.csv
 tests/*
 !tests/test_presence.py
@@ -257,3 +258,5 @@ tests/*
 !tests/test_composition.js
 !tests/test_exercise_attempts.py
 !tests/test_listening_attempts.js
+!tests/test_ai_adjectives.py
+!tests/test_health.py

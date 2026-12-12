@@ -12,7 +12,8 @@ negation, or politeness. Do not treat nouns, names, lexicalized expressions, or 
 attributives such as 大きな and 小さな as conjugated verbs or adjectives. Preserve distinct lexical
 meanings and do not invent a base form when the analysis is ambiguous. Preserve the language and
 style of each existing meaning; do not translate it into another language. Use concise English for a
-missing meaning. Follow the single-tag part_of_speech rules below. Keep valid
+missing meaning. Follow the single-tag part_of_speech rules below. Replace existing adjective
+subtype tags with adj. Keep valid
 dictionary-form entries unchanged and do not guess when a name or context is ambiguous. Estimate the
 JLPT vocabulary level as N5, N4, N3, N2, or N1. JLPT has no official vocabulary list; this is an
 estimate, not a certainty. When the level is uncertain, retain an existing jlpt_level or use an

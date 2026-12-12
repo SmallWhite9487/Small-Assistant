@@ -443,7 +443,7 @@
     "japanese_word_required": "어휘 *",
     "kana_reading": "가나 읽기",
     "meaning_required": "뜻 *",
-    "pos_example": "하나만 입력하세요: 명사 n, 동사 v, 형용사 adj, 부사 adv, 대명사 pron, 관용 표현 exp. な형용사는 adj-na를 사용하세요. 확실하지 않으면 비워 두세요.",
+    "pos_example": "하나만 입력하세요: 명사 n, 동사 v, 형용사 adj, 부사 adv, 대명사 pron, 관용 표현 exp. い형용사와 な형용사 모두 adj를 사용하세요. 확실하지 않으면 비워 두세요.",
     "notes": "메모",
     "optional": "(선택)",
     "check_ai_aria": "검사 대상으로 표시",

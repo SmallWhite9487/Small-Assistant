@@ -443,7 +443,7 @@
     "japanese_word_required": "Word *",
     "kana_reading": "Kana reading",
     "meaning_required": "Meaning *",
-    "pos_example": "Enter one tag: noun n, verb v, adjective adj, adverb adv, pronoun pron, or fixed expression exp. Use adj-na for na-adjectives. Leave blank if unsure.",
+    "pos_example": "Enter one tag: noun n, verb v, adjective adj, adverb adv, pronoun pron, or fixed expression exp. Use adj for both i-adjectives and na-adjectives. Leave blank if unsure.",
     "notes": "Notes",
     "optional": "(optional)",
     "check_ai_aria": "Flag word for checking",

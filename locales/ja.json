@@ -443,7 +443,7 @@
     "japanese_word_required": "語彙 *",
     "kana_reading": "読み（かな）",
     "meaning_required": "意味 *",
-    "pos_example": "1つだけ入力：名詞 n、動詞 v、形容詞 adj、副詞 adv、代名詞 pron、決まった表現 exp。な形容詞は adj-na。不明な場合は空欄で構いません。",
+    "pos_example": "1つだけ入力：名詞 n、動詞 v、形容詞 adj、副詞 adv、代名詞 pron、決まった表現 exp。い形容詞もな形容詞も adj。不明な場合は空欄で構いません。",
     "notes": "メモ",
     "optional": "（任意）",
     "check_ai_aria": "チェック対象としてマーク",
