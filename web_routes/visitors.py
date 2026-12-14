@@ -12,7 +12,8 @@ def api_presence():
         raise error
     return jsonify(visitors.summary())
 
-
 @bp.get("/api/health")
 def api_health():
-    return jsonify(status="ok")
+    response = jsonify(status="ok")
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    return response
