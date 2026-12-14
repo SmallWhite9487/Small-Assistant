@@ -873,7 +873,6 @@ ef8ee93d-a41f-4ef1-a22f-72ed9bc7e266,頭,头,head,머리,首から上の部分
 cdb9fa59-0eaa-40f3-a3cd-15bb20a775cc,眼睛,眼睛,eye,눈,物を見るための器官
 80ed4f20-0a95-43f8-8cd2-3e5811b64efb,禮物,礼物,"gift, present",선물,人に贈る品物
 ba85667a-e49b-4d0f-afea-ea32ec44fd3e,特徵；特色,特征；特点,"feature, characteristic",특징,他と区別できる目立った性質
-36c7baa2-848d-4fdb-bb98-1f5e4cd99d01,介紹,介绍,introduction,소개,人や物事を他の人に知らせること
 2a42eec8-df58-49a2-8ab4-cd78b596b983,出生地；故鄉,出生地；故乡,"birthplace, hometown",출신지; 고향,生まれ育った土地
 82a3e0c4-54b0-4a3f-86f5-6b602f79f9cb,詳細地；仔細地,详细地；仔细地,in detail,자세히,細かい点まで詳しく
 5b3c1915-27f1-4760-bdf7-bab6102acf50,搭乘；乘坐,乘坐；搭乘,"to ride, to get on",타다; 올라타다,乗り物などの上に乗る
@@ -1267,7 +1266,6 @@ d40449e8-64fc-4ee3-b0c4-3dbb3f084ff8,僅僅、稍微,仅仅、稍微,only a litt
 cd537659-7fbe-43d1-a59f-26bb71c85a0d,麵食類,面食类,noodles,면류,うどん、そば、ラーメンなどの総称
 b62b5321-8557-4429-b5ae-919de60fddcf,情況、緣由,情况、缘由,circumstances,사정,物事の成り行きや理由
 07f2477f-ddc7-4c60-92ac-6c4bbaf710e0,經過、過程,经过、过程,"progress, passage of time",경과,時間がたつこと、物事の推移
-cf625c65-56e3-4b2a-ae94-03da0a2ece94,說明,说明,explanation,설명,物事の内容を相手にわかるように話すこと
 ef5e8bbd-d1b1-4b27-a32a-b9223154fcb7,過程,过程,process,과정,物事が変化・進行していく道筋
 c17674bd-ae4a-407c-bbea-f4ef20e4ee75,軍事,军事,military affairs,군사,軍事
 e0788d85-d420-4757-9037-a1a15a410a27,兵器,兵器,weapon,병기,武器
@@ -1661,3 +1659,21 @@ f36ec1a9-b6a7-4fdd-a2a5-b8fed0a963f2,存款,存款,savings,저금,金銭を蓄�
 d0ad9cb3-f0d0-4c05-a1c2-5d716851cd42,淺薄的,浅薄的,shallow-minded,경솔하다,考えが浅いこと
 0586878b-080e-429d-9197-f38030a8a4ea,呼吸,呼吸,breath,숨,呼吸によって吸ったり吐いたりする空気
 8e43805f-4a91-43fd-9682-d8469291f82d,吐出,吐出,to exhale,내뱉다,口から息や物を出す
+5ad5df04-007d-4d86-bfc1-f8ab393e4776,給（我/我們）,给（我/我们）,to give (to me/us),주다,相手が自分や自分の身内に何かをしてくれる
+fdef4233-388b-46b2-ba34-0ba4388d5add,,,,,
+01b8d6b2-e07d-4d46-8d92-faa055eb52db,帶去,带去,to take (someone) along,데리고 가다,人を伴って行く
+6978c948-1587-42ca-af10-b9f61c8f4152,帶領,带领,to take along,데리고 가다,人を伴う
+0d841cc9-eccf-428d-9573-e1eed91eae0b,帶來,带来,to bring (someone) along,데리고 오다,人を伴って来る
+9bc10d49-a7fe-4628-a8a5-771566c3ce08,介紹,介绍,introduction,소개,人や物事を他人に知らせること
+53db5a16-759a-49d7-a66e-a58c228f00a9,導覽、引導,向导、引导,guidance,안내,道や場所を教えること
+ae9bd100-9a37-46d7-885d-3c6c4b97533c,說明,说明,explanation,설명,物事の内容を相手にわかるように話すこと
+aa9d5ee1-d1ab-4d2b-b988-3de86a7dfe23,爺爺、老先生,爷爷、老先生,grandfather / elderly man,할아버지,祖父の敬称、または高齢の男性
+d8f327e1-b21d-47cb-ba81-ce6bec2382ef,奶奶、老太太,奶奶、老太太,grandmother / elderly woman,할머니,祖母の敬称、または高齢の女性
+ce6f1839-e179-4644-8b4d-b73429cb4ce9,準備,准备,preparation,준비,準備
+e3999c33-fb95-48ee-9341-6998cfd21e70,搬家,搬家,moving house,이사,引っ越し
+f21485fa-f3ea-4ba6-b82c-3b4b14cbd35e,點心、零食,点心、零食,"snack, sweets",과자,お菓子
+8c8df78f-812c-47b3-bd91-0106c0c00736,此外、另外,此外、另外,"besides, in addition",그 밖에,他に
+24bd80fa-2137-4c2b-b601-3ba3cfc13f9d,遷移、搬遷,迁移、搬迁,relocation,이전,場所を他へ移すこと
+f13a7e12-2703-48b8-b5b2-dbdbf610a821,打包行李,打包行李,packing,짐 꾸리기,荷物をまとめること
+708650da-a42d-4eb6-a40b-4693b821aada,其他,其他,other,그 외,それ以外のこと
+2b97b2ea-b163-4823-99e6-961647add572,以外,以外,except,이외,その範囲の外
