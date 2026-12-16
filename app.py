@@ -180,7 +180,19 @@ def require_access():
     public_login_locale = (request.endpoint == "tools.api_locale"
                            and request.method in {"GET", "HEAD"}
                            and request.args.get("page") == "login")
-    if request.endpoint in {"login", "static", "visitors.api_presence"} or public_login_locale or session.get("authenticated"):
+    if request.endpoint in {"login", "static", "visitors.api_presence"} or public_login_locale:
+        return None
+    if session.get("authenticated"):
+        profile_bootstrap = {
+            "study.api_profiles", "study.api_profile_create", "study.api_profile_select",
+            "tools.api_locale", "tools.api_update_log",
+        }
+        if (
+            request.path.startswith("/api/")
+            and request.endpoint not in profile_bootstrap
+            and not current_app.extensions["small_assistant"]["user_data"].profile_for_device(g.device_code)
+        ):
+            return jsonify(error="Choose or create a learning profile first."), 403
         return None
     if request.path.startswith("/api/"):
         return jsonify(error="Please sign in first."), 401

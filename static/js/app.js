@@ -4,6 +4,11 @@
 
   const SA = {};
   let translations = {};
+  const profileDialog = document.getElementById("profile-dialog");
+  let releaseProfile;
+  const profileReady = profileDialog
+    ? new Promise((resolve) => { releaseProfile = resolve; })
+    : Promise.resolve();
   const localeRevision = document.querySelector('meta[name="locale-revision"]').content;
   const localePage = document.querySelector('meta[name="locale-page"]')?.content;
   function initialLanguage() {
@@ -53,6 +58,9 @@
     });
   };
   SA.api = async function (path, options) {
+    if (!/^\/api\/(?:profiles(?:\/select)?(?:\?|$)|locales\/|update-log(?:\?|$))/.test(path)) {
+      await profileReady;
+    }
     const config = Object.assign({ method: "GET" }, options || {});
     config.headers = Object.assign({ Accept: "application/json" }, config.headers || {});
     if (config.body !== undefined && typeof config.body !== "string") {
@@ -278,13 +286,15 @@
 
   /* ---- learning profile ------------------------------------------------ */
 
-  const profileDialog = document.getElementById("profile-dialog");
   if (profileDialog) {
     const nameInput = document.getElementById("profile-name");
     const createButton = document.getElementById("profile-create");
     const error = document.getElementById("profile-error");
     const existing = document.getElementById("profile-existing");
     const list = document.getElementById("profile-list");
+    const retry = document.getElementById("profile-retry");
+
+    profileDialog.addEventListener("cancel", (event) => event.preventDefault());
 
     function showProfileError(message) {
       error.textContent = message;
@@ -306,7 +316,15 @@
     async function loadProfileDialog() {
       try {
         const data = await SA.api("/api/profiles");
-        if (data.profile) return;
+        if (data.profile) {
+          releaseProfile();
+          if (profileDialog.open) profileDialog.close();
+          return;
+        }
+        error.hidden = true;
+        retry.hidden = true;
+        list.replaceChildren();
+        existing.hidden = true;
         if (data.profiles.length) {
           existing.hidden = false;
           data.profiles.forEach((name) => {
@@ -324,13 +342,17 @@
         while (infoDialog && infoDialog.open) {
           await new Promise((resolve) => infoDialog.addEventListener("close", resolve, { once: true }));
         }
-        profileDialog.showModal();
+        if (!profileDialog.open) profileDialog.showModal();
         nameInput.focus();
       } catch (requestError) {
-        SA.toast(SA.t("error.profile_load", { message: requestError.message }), "error");
+        await SA.ready;
+        if (!profileDialog.open) profileDialog.showModal();
+        showProfileError(SA.t("error.profile_load", { message: requestError.message }));
+        retry.hidden = false;
       }
     }
 
+    retry.addEventListener("click", loadProfileDialog);
     createButton.addEventListener("click", () => chooseProfile("/api/profiles", nameInput.value.trim()));
     nameInput.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {

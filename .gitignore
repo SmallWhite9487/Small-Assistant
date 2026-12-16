@@ -260,3 +260,5 @@ tests/*
 !tests/test_listening_attempts.js
 !tests/test_ai_adjectives.py
 !tests/test_health.py
+!tests/test_profile_required.py
+!tests/test_profile_required.js
